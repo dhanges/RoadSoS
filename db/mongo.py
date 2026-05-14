@@ -1,7 +1,8 @@
 from motor.motor_asyncio import AsyncIOMotorClient
 from bson import ObjectId
 import os
-
+from dotenv import load_dotenv
+load_dotenv(dotenv_path=os.path.join(os.path.dirname(__file__), "../.env"))
 MONGO_URL = os.getenv("MONGO_URL", "mongodb://localhost:27017")
 client = AsyncIOMotorClient(MONGO_URL)
 db = client["roadsos"]

@@ -1,6 +1,11 @@
 import asyncio
+from dotenv import load_dotenv
+load_dotenv(dotenv_path="../.env")  # .env is one level up from db/
+
 from mongo import create_report
-from postgres import get_conn, create_services_table
+from postgres import get_conn, create_services_table, create_dispatch_log_table
+
+
 
 SERVICES = [
     # AMBULANCE
@@ -52,6 +57,7 @@ FAKE_REPORT = {
 async def seed():
     # --- Postgres ---
     await create_services_table()
+    await create_dispatch_log_table()
     conn = await get_conn()
 
     # clear existing
