@@ -28,8 +28,9 @@ export default function ChatPage() {
       }
     }
     fetchReport();
+    const interval = setInterval(fetchReport, 5000);
+    return () => clearInterval(interval);
   }, [reportId]);
-
   useEffect(() => {
     bottomRef.current?.scrollIntoView({ behavior: 'smooth' });
   }, [messages]);

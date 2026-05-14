@@ -10,6 +10,7 @@ from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 from datetime import datetime, timedelta,timezone 
 import sys
+import asyncio
 
 
 sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "..")))
@@ -202,6 +203,14 @@ async def get_response_times():
         return {"response_times": [dict(r) for r in rows]}
     except Exception as e:
         return {"response_times": [], "error": str(e)}
+
+async def run_orchestrator(report_id: str, bystander: dict, location: dict, answers: dict):
+    try:
+        from orchestrator import run as orchestrator_run
+        await orchestrator_run(answers, bystander, location, report_id=report_id)
+    except Exception as e:
+        print(f"[Orchestrator] Error: {e}")
+           
 from pydantic import BaseModel
 from typing import Optional
 
@@ -246,7 +255,78 @@ async def submit_report(req: ReportRequest):
         "chat_history": []
     }
     report_id = await create_report(report_data)
+    asyncio.create_task(run_orchestrator(report_id, req.bystander, req.location, req.answers))
     return {"report_id": report_id}
+
+from fastapi import UploadFile, File, Form
+import base64
+
+@app.post("/api/report/image")
+async def analyze_image(report_id: str = Form(...), file: UploadFile = File(...)):
+    # read the image
+    image_bytes = await file.read()
+    image_b64 = base64.b64encode(image_bytes).decode("utf-8")
+    media_type = file.content_type 
+    #send to vision model
+    from openai import AsyncOpenAI
+    ai = AsyncOpenAI()
+    response = await ai.chat.completions.create(
+        model="gpt-4o-mini",
+        messages=[
+            {
+                "role": "user",
+                "content": [
+                    {
+                        "type": "image_url",
+                        "image_url": {
+                            "url": f"data:{media_type};base64,{image_b64}"
+                        }
+                    },
+                    {
+                        "type": "text",
+                        "text": "You are an emergency analyst. Describe what you see in this accident scene. Note: number of victims, visible injuries, fire, hazards, vehicle damage. Be concise and factual."
+                    }
+                ]
+            }
+        ],
+        max_tokens=300
+    )
+
+    cv_notes = response.choices[0].message.content.strip()
+
+    # save cv_notes to the report in MongoDB
+    await reports.update_one(
+        {"_id": ObjectId(report_id)},
+        {"$set": {"assessment.cv_notes": cv_notes}}
+    )
+
+    return {"cv_notes": cv_notes}
+
+from agents.mcp import MCPServerStdio
+
+class ChatRequest(BaseModel):
+    report_id: str
+    message: str
+
+@app.post("/api/chat")
+async def chat(req: ChatRequest):
+    from roadsos_agents.firstaid_agent import init, chat_turn
+
+    async with MCPServerStdio(params={"command": "python3", "args": ["mcp_servers/emergency_db/server.py"]}) as db_server, \
+               MCPServerStdio(params={"command": "python3", "args": ["mcp_servers/firstaid/server.py"]}) as firstaid_server:
+
+        # load report context + system prompt
+        _, _, system_prompt = await init(req.report_id, db_server, firstaid_server)
+
+        response = await chat_turn(
+            report_id=req.report_id,
+            user_message=req.message,
+            system_prompt=system_prompt,
+            db_server=db_server,
+            firstaid_server=firstaid_server
+        )
+
+    return {"response": response}
 
 if __name__ == "__main__":
     import uvicorn

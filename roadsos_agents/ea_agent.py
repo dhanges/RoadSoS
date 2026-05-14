@@ -16,7 +16,7 @@ EA_PROMPT = """You are a knowledgeable emergency analyst. Given the bystander's 
 
 Assess the situation and respond ONLY in JSON, no preamble:
 {{
-  "category":       "TRAUMA | FIRE | THREAT | MULTI",
+  "category": "one of: TRAUMA, FIRE, THREAT, or MULTI",
   "severity_score": 1-10,
   "victim_count":   int,
   "conscious":      boolean,
@@ -38,15 +38,7 @@ def _parse_json_response(raw: str) -> dict:
     return json.loads(raw.strip())
 
 
-async def run(answers: dict, bystander: dict, location: dict) -> str:
-    """
-    Run the EA Agent.
-    answers:   bystander's form responses
-    bystander: {"name": str, "phone": str}
-    location:  {"lat": float, "lng": float, "address": str}
-    Returns report_id string.
-    """
-
+async def run(answers: dict, bystander: dict, location: dict, report_id: str = None) -> str:
     prompt = EA_PROMPT.format(answers=json.dumps(answers, indent=2))
 
     response = await client.chat.completions.create(
@@ -59,61 +51,73 @@ async def run(answers: dict, bystander: dict, location: dict) -> str:
     assessment = _parse_json_response(raw)
     print(f"[EA] Assessment: {json.dumps(assessment, indent=2)}")
 
-    # apply escalation rules
-    escalation_police = False  
-    # severity >= 8 adds police regardless of category
+    escalation_police = False
     if assessment["severity_score"] >= 8:
         print("[EA] Severity >= 8 — flagging police escalation")
         escalation_police = True
 
-    # victim count >= 4 overrides category to MULTI regardless of what was selected
     if assessment["victim_count"] >= 4:
         print("[EA] Victim count >= 4 — escalating to MULTI")
         assessment["category"] = "MULTI"
 
-    # build a full report document
-    report_data = {
-        "status": "ACTIVE",
-        "bystander": bystander,
-        "location": location,
-        "assessment": {
-            "category":          assessment["category"],
-            "severity_score":    assessment["severity_score"],
-            "victim_count":      assessment["victim_count"],
-            "conscious":         assessment["conscious"],
-            "escalation_police": escalation_police,   
-            "answers":           answers,
-            "image_url":         None,
-            "cv_notes":          assessment.get("cv_notes"),
-        },
-        "report_summary": assessment["report_summary"],
-        "dispatch": {
-            "locked":             False,
-            "services_notified":  [],
-            "services_accepted":  [],
-            "services_declined":  [],
-            "services_timed_out": []            
-        },
-        "memory": {
-            "bystander_stress_level":  None,
-            "last_instruction_given":  None,
-            "victim_condition_update": None,
-            "language_preference":     None
-        },
-        "chat_history": []
-    }
-
-    # call create_report on emergency-db MCP server
     async with MCPServerStdio(
         params={
             "command": "python3",
             "args": ["mcp_servers/emergency_db/server.py"]
         }
     ) as server:
-        result = await server.call_tool("tool_create_report", {"report_data": report_data})
-        report_id = result.content[0].text.strip()
+        if report_id:
+            # update only the assessment fields — don't overwrite the whole doc
+            await server.call_tool("tool_update_report", {
+                "report_id": report_id,
+                "patch": {
+                    "assessment": {
+                        "category":          assessment["category"],
+                        "severity_score":    assessment["severity_score"],
+                        "victim_count":      assessment["victim_count"],
+                        "conscious":         assessment["conscious"],
+                        "escalation_police": escalation_police,
+                        "answers":           answers,
+                        "image_url":         None,
+                        "cv_notes":          assessment.get("cv_notes"),
+                    },
+                    "report_summary": assessment["report_summary"],
+                }
+            })
+            print(f"[EA] Report updated: {report_id}")
+        else:
+            report_data = {
+                "status": "ACTIVE",
+                "bystander": bystander,
+                "location": location,
+                "assessment": {
+                    "category":          assessment["category"],
+                    "severity_score":    assessment["severity_score"],
+                    "victim_count":      assessment["victim_count"],
+                    "conscious":         assessment["conscious"],
+                    "escalation_police": escalation_police,
+                    "answers":           answers,
+                    "image_url":         None,
+                    "cv_notes":          assessment.get("cv_notes"),
+                },
+                "report_summary": assessment["report_summary"],
+                "dispatch": {
+                    "locked":             False,
+                    "services_notified":  [],
+                    "services_accepted":  [],
+                    "services_declined":  [],
+                    "services_timed_out": []
+                },
+                "memory": {
+                    "bystander_stress_level":  None,
+                    "last_instruction_given":  None,
+                    "victim_condition_update": None,
+                    "language_preference":     None
+                },
+                "chat_history": []
+            }
+            result = await server.call_tool("tool_create_report", {"report_data": report_data})
+            report_id = result.content[0].text.strip()
+            print(f"[EA] Report created: {report_id}")
 
-    print(f"[EA] Report created: {report_id}")
     return report_id
-
-

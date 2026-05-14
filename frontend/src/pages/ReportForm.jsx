@@ -58,6 +58,7 @@ export default function ReportForm() {
   const [bystander, setBystander] = useState({ name: '', phone: '' });
   const [location, setLocation] = useState({ lat: '', lng: '', address: '' });
   const [answers, setAnswers] = useState({});
+  const [image, setImage] = useState(null);
 
   function selectAnswer(key, value) {
     setAnswers(prev => ({ ...prev, [key]: value }));
@@ -117,6 +118,16 @@ export default function ReportForm() {
     try {
       const res = await createReport(reportData);
       const reportId = res.data.report_id;
+
+      if (image) {
+        const formData = new FormData();
+        formData.append('file', image);
+        formData.append('report_id', reportId);
+        await fetch('http://localhost:8000/api/report/image', {
+          method: 'POST',
+          body: formData,
+        });
+      }
       navigate(`/chat/${reportId}`);
     } catch (e) {
       setError('Could not submit report. Is the API running at localhost:8000?');
@@ -251,7 +262,15 @@ export default function ReportForm() {
               </div>
             </div>
           ))}
-
+        <div className="form-group" style={{ marginTop: '1rem' }}>
+          <label className="form-label">📷 Photo of the scene (optional)</label>
+          <input
+            type="file"
+            accept="image/*"
+            className="form-input"
+            onChange={e => setImage(e.target.files[0])}
+          />
+        </div>
           <div style={{ display: 'flex', gap: '1rem', marginTop: '1rem' }}>
             <button className="btn-secondary" onClick={() => { setStep(1); setError(''); }}>
               ← Back

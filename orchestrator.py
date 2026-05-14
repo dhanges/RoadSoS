@@ -12,7 +12,7 @@ from roadsos_agents.dispatch_agent import run as dispatch_run
 from roadsos_agents.firstaid_agent import run as firstaid_run
 
 
-async def run(answers: dict, bystander: dict, location: dict) -> str:
+async def run(answers: dict, bystander: dict, location: dict, report_id: str = None) -> str:
     """
     Full pipeline:
     1. EA Agent — assess, create report, return report_id
@@ -23,7 +23,7 @@ async def run(answers: dict, bystander: dict, location: dict) -> str:
     print("\n[Orchestrator] Starting pipeline...")
 
     # 1. EA Agent — single assessment call, creates report in MongoDB
-    report_id = await ea_run(answers, bystander, location)
+    report_id = await ea_run(answers, bystander, location, report_id=report_id)
     print(f"[Orchestrator] Report created: {report_id}")
 
     print("[Orchestrator] Fanning out Dispatch + FirstAid in parallel...")
@@ -31,7 +31,6 @@ async def run(answers: dict, bystander: dict, location: dict) -> str:
     # 2. parallel fan-out
     await asyncio.gather(
         dispatch_run(report_id),
-        firstaid_run(report_id)
     )
 
     print(f"\n[Orchestrator] Pipeline complete for report: {report_id}")
