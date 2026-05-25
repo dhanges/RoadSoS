@@ -1,4 +1,4 @@
-# db/postgres.py
+# db/postgres.py (MODIFIED - users table added)
 import asyncpg
 import os
 from dotenv import load_dotenv
@@ -10,6 +10,35 @@ PG_URL = os.getenv("PG_URL", "postgresql://postgres:postgres@localhost/roadsos")
 
 async def get_conn():
     return await asyncpg.connect(PG_URL)
+
+
+# ═══════════════════════════════════════════════════════════════════
+# NEW: USERS TABLE FOR AUTHENTICATION
+# ═══════════════════════════════════════════════════════════════════
+
+async def create_users_table():
+    """Create users table - phone is unique identity, no password"""
+    conn = await get_conn()
+    
+    await conn.execute("""
+        CREATE TABLE IF NOT EXISTS users (
+            id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+            full_name VARCHAR(255) NOT NULL,
+            phone VARCHAR(20) UNIQUE NOT NULL,
+            is_verified BOOLEAN DEFAULT FALSE,
+            created_at TIMESTAMPTZ DEFAULT NOW()
+        )
+    """)
+    
+    await conn.execute("CREATE INDEX IF NOT EXISTS idx_users_phone ON users(phone)")
+    
+    print("✅ Users table created")
+    await conn.close()
+
+
+# ═══════════════════════════════════════════════════════════════════
+# EXISTING SERVICES TABLE (UNCHANGED)
+# ═══════════════════════════════════════════════════════════════════
 
 async def create_services_table():
     """Create services table with proper constraints and indexes"""
@@ -69,8 +98,9 @@ async def create_dispatch_log_table():
         )
     """)
     
-    await conn.execute("CREATE INDEX idx_dispatch_report ON dispatch_log(report_id)")
-    await conn.execute("CREATE INDEX idx_dispatch_service ON dispatch_log(service_id)")
+    await conn.execute("CREATE INDEX IF NOT EXISTS idx_services_category ON services(category)")
+    await conn.execute("CREATE INDEX IF NOT EXISTS idx_services_available ON services(is_available)")
+    await conn.execute("CREATE INDEX IF NOT EXISTS idx_services_location ON services(lat, lng)")
     
     print("✅ Dispatch log table created")
     await conn.close()

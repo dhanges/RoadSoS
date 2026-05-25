@@ -1,9 +1,10 @@
+# db/seed.py (MODIFIED - adds test user)
 import asyncio
 from dotenv import load_dotenv
 load_dotenv(dotenv_path="../.env")  # .env is one level up from db/
 
 from mongo import create_report
-from postgres import get_conn, create_services_table, create_dispatch_log_table
+from postgres import get_conn, create_services_table, create_dispatch_log_table, create_users_table
 
 
 
@@ -54,13 +55,33 @@ FAKE_REPORT = {
     "chat_history": []
 }
 
+# ═══════════════════════════════════════════════════════════════════
+# NEW: TEST USER FOR AUTH
+# ═══════════════════════════════════════════════════════════════════
+
+TEST_USER = {
+    "full_name": "Test Bystander",
+    "phone": "+917823953966",  # Use your actual phone for testing OTP
+    "is_verified": False
+}
+
+
 async def seed():
     # --- Postgres ---
+    await create_users_table()  # NEW: Create users table
     await create_services_table()
     await create_dispatch_log_table()
     conn = await get_conn()
 
-    # clear existing
+    # NEW: Seed test user
+    await conn.execute("DELETE FROM users")
+    await conn.execute("""
+        INSERT INTO users (full_name, phone, is_verified)
+        VALUES ($1, $2, $3)
+    """, TEST_USER["full_name"], TEST_USER["phone"], TEST_USER["is_verified"])
+    print(f"✅ Seeded test user: {TEST_USER['full_name']} ({TEST_USER['phone']})")
+
+    # clear existing services
     await conn.execute("DELETE FROM services")
 
     # insert all services
@@ -69,12 +90,12 @@ async def seed():
         VALUES ($1, $2, $3, $4, $5, $6, $7)
     """, [(s["name"], s["category"], s["lat"], s["lng"], s["phone"], s["is_available"], s["response_time"]) for s in SERVICES])
 
-    print(f"Seeded {len(SERVICES)} services into Postgres")
+    print(f"✅ Seeded {len(SERVICES)} services into Postgres")
     await conn.close()
 
     # --- MongoDB ---
     report_id = await create_report(FAKE_REPORT)
-    print(f"Seeded fake report into MongoDB: {report_id}")
+    print(f"✅ Seeded fake report into MongoDB: {report_id}")
 
     # --- Verify query_services ---
     from postgres import query_services

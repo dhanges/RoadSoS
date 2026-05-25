@@ -8,16 +8,19 @@ import os
 load_dotenv(dotenv_path=os.path.join(os.path.dirname(__file__), "../.env"))
 from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
-from datetime import datetime, timedelta,timezone 
+from datetime import datetime, timedelta, timezone 
 import sys
 import asyncio
-
 
 sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "..")))
 
 from db.mongo import reports, db
 from db.postgres import get_conn
 from bson import ObjectId
+
+# Import auth routes
+from api.auth_routes import router as auth_router
+from api.responder_routes import router as responder_router
 
 app = FastAPI(title="RoadSOS Tracer API")
 
@@ -29,6 +32,11 @@ app.add_middleware(
     allow_methods=["*"],
     allow_headers=["*"],
 )
+
+# Register auth routes
+app.include_router(auth_router)
+app.include_router(responder_router)
+
 
 
 @app.get("/")
@@ -330,4 +338,4 @@ async def chat(req: ChatRequest):
 
 if __name__ == "__main__":
     import uvicorn
-    uvicorn.run(app, host="0.0.0.0", port=8000)
+    uvicorn.run(app, host="127.0.0.1", port=8000)
