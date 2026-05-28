@@ -16,7 +16,7 @@ BYSTANDER_JWT_EXPIRY_HOURS = int(os.getenv("BYSTANDER_JWT_EXPIRY_HOURS", "24"))
 RESPONDER_JWT_EXPIRY_HOURS = int(os.getenv("RESPONDER_JWT_EXPIRY_HOURS", "2"))
 
 
-def create_jwt(user_id: str, name: str, phone: str) -> str:
+def create_jwt(user_id: str, name: str, phone: str, is_admin: bool = False) -> str:
     """
     Create bystander session JWT
     Payload: user_id, name, phone, exp
@@ -29,6 +29,7 @@ def create_jwt(user_id: str, name: str, phone: str) -> str:
         "user_id": user_id,
         "name": name,
         "phone": phone,
+        "is_admin": is_admin,
         "exp": datetime.now(timezone.utc) + timedelta(hours=BYSTANDER_JWT_EXPIRY_HOURS)
     }
     

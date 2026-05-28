@@ -31,6 +31,7 @@ async def create_users_table():
             full_name VARCHAR(255) NOT NULL,
             phone VARCHAR(20) UNIQUE NOT NULL,
             is_verified BOOLEAN DEFAULT FALSE,
+            is_admin BOOLEAN DEFAULT FALSE,
             created_at TIMESTAMPTZ DEFAULT NOW()
         )
     """)
@@ -68,7 +69,7 @@ async def get_user_by_phone(phone: str) -> Optional[dict]:
     conn = await get_conn()
     
     row = await conn.fetchrow("""
-        SELECT id, full_name, phone, is_verified, created_at
+        SELECT id, full_name, phone, is_verified, is_admin, created_at
         FROM users
         WHERE phone = $1
     """, phone)
@@ -83,6 +84,7 @@ async def get_user_by_phone(phone: str) -> Optional[dict]:
         "full_name": row['full_name'],
         "phone": row['phone'],
         "is_verified": row['is_verified'],
+        "is_admin": row['is_admin'],
         "created_at": row['created_at']
     }
 

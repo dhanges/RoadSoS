@@ -1,6 +1,6 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { createReport } from '../api/index';
+import { createReport, getMe } from '../api/index';
 
 const TRIAGE_QUESTIONS = [
   {
@@ -46,6 +46,15 @@ const TRIAGE_QUESTIONS = [
       { label: 'No / unsure', value: 'no' },
     ],
   },
+  {
+    key: 'needs_towing',
+    question: 'Does the vehicle need to be towed?',
+    onlyFor: 'TRAUMA',
+    options: [
+      { label: 'Yes', value: 'yes' },
+      { label: 'No', value: 'no' },
+    ],
+  },
 ];
 
 export default function ReportForm() {
@@ -56,6 +65,13 @@ export default function ReportForm() {
   const [error, setError] = useState('');
 
   const [bystander, setBystander] = useState({ name: '', phone: '' });
+  // Pre-fill from session on load
+  useEffect(() => {
+    getMe()
+    .then(res => setBystander({ name: res.data.name, phone: res.data.phone }))
+    .catch(() => {});
+  }, []);
+
   const [location, setLocation] = useState({ lat: '', lng: '', address: '' });
   const [answers, setAnswers] = useState({});
   const [image, setImage] = useState(null);
@@ -84,6 +100,7 @@ export default function ReportForm() {
 
   function validateStep2() {
     for (const q of TRIAGE_QUESTIONS) {
+      if (q.onlyFor && answers.category !== q.onlyFor) continue;
       if (!answers[q.key]) return `Please answer: "${q.question}"`;
     }
     return '';
@@ -123,14 +140,14 @@ export default function ReportForm() {
         const formData = new FormData();
         formData.append('file', image);
         formData.append('report_id', reportId);
-        await fetch('http://localhost:8000/api/report/image', {
+        await fetch(`${process.env.REACT_APP_API_URL || 'http://localhost:8000'}/api/report/image`, {
           method: 'POST',
           body: formData,
         });
       }
       navigate(`/chat/${reportId}`);
     } catch (e) {
-      setError('Could not submit report. Is the API running at localhost:8000?');
+      setError('Could not submit report. Is the API running?');
     } finally {
       setLoading(false);
     }
@@ -244,7 +261,7 @@ export default function ReportForm() {
             Answer quickly — this helps us dispatch the right services immediately.
           </p>
 
-          {TRIAGE_QUESTIONS.map(q => (
+          {TRIAGE_QUESTIONS.filter(q => !q.onlyFor || answers.category === q.onlyFor).map(q => (
             <div key={q.key} style={{ marginBottom: '1.5rem' }}>
               <div style={{ fontSize: '14px', fontWeight: '500', marginBottom: '8px' }}>
                 {q.question}

@@ -32,7 +32,7 @@ export default function Dashboard() {
       setIncidents(incRes.data.incidents || []);
       setTimeline(timeRes.data.timeline || []);
     } catch (e) {
-      setError('Could not connect to API at localhost:8000. Make sure the tracer API is running.');
+      setError('Could not connect to the API. Please try again.');
     } finally {
       setLoading(false);
     }

@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RoadSOS — Emergency</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background: #f5f5f5;
+      color: #1a1a1a;
+      min-height: 100vh;
+    }
+
+    .navbar {
+      background: white;
+      border-bottom: 1px solid #e5e5e5;
+      padding: 0 1.5rem;
+      height: 56px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 18px;
+      font-weight: 700;
+    }
+
+    .brand-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #e24b4a;
+      animation: pulse 1.8s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.3; }
+    }
+
+    .offline-badge {
+      background: #fff3cd;
+      color: #856404;
+      border: 1px solid #ffc107;
+      border-radius: 20px;
+      padding: 4px 12px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .main {
+      padding: 1.5rem;
+      max-width: 480px;
+      margin: 0 auto;
+    }
+
+    .alert-offline {
+      background: #fff3cd;
+      border: 1px solid #ffc107;
+      border-radius: 10px;
+      padding: 1rem;
+      font-size: 13px;
+      color: #856404;
+      margin-bottom: 1.5rem;
+    }
+
+    .card {
+      background: white;
+      border: 1px solid #e5e5e5;
+      border-radius: 12px;
+      padding: 1.5rem;
+      margin-bottom: 1rem;
+    }
+
+    .section-title {
+      font-size: 15px;
+      font-weight: 600;
+      margin-bottom: 1rem;
+    }
+
+    .form-group { margin-bottom: 1.25rem; }
+
+    .form-label {
+      display: block;
+      font-size: 13px;
+      color: #555;
+      margin-bottom: 6px;
+      font-weight: 500;
+    }
+
+    .form-input {
+      width: 100%;
+      padding: 10px 14px;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      font-size: 14px;
+      font-family: inherit;
+      background: white;
+    }
+
+    .form-input:focus {
+      outline: none;
+      border-color: #e24b4a;
+      box-shadow: 0 0 0 3px rgba(226,75,74,0.1);
+    }
+
+    .option-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .option-btn {
+      padding: 8px 16px;
+      border-radius: 20px;
+      border: 1px solid #ddd;
+      background: white;
+      font-size: 13px;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .option-btn:hover { border-color: #e24b4a; color: #e24b4a; }
+
+    .option-btn.selected {
+      background: #fff0f0;
+      border-color: #e24b4a;
+      color: #c0392b;
+      font-weight: 600;
+    }
+
+    .btn-primary {
+      background: #e24b4a;
+      color: white;
+      border: none;
+      padding: 14px 24px;
+      border-radius: 8px;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      width: 100%;
+      margin-top: 0.5rem;
+    }
+
+    .btn-primary:disabled { opacity: 0.5; cursor: not-allowed; }
+
+    .emergency-numbers {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .number-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 0;
+      border-bottom: 1px solid #f0f0f0;
+    }
+
+    .number-row:last-child { border-bottom: none; }
+
+    .number-label { font-size: 13px; color: #888; }
+
+    .number-call {
+      font-size: 18px;
+      font-weight: 700;
+      color: #e24b4a;
+      text-decoration: none;
+    }
+
+    .alert-success {
+      background: #eafaf1;
+      border: 1px solid #a9dfbf;
+      border-radius: 10px;
+      padding: 1rem;
+      color: #1e8449;
+      font-size: 14px;
+      margin-top: 1rem;
+      display: none;
+    }
+
+    .alert-error {
+      background: #fff0f0;
+      border: 1px solid #f5c6cb;
+      border-radius: 10px;
+      padding: 1rem;
+      color: #c0392b;
+      font-size: 14px;
+      margin-bottom: 1rem;
+      display: none;
+    }
+
+    .location-row {
+      display: flex;
+      gap: 8px;
+      align-items: flex-end;
+    }
+
+    .location-row .form-group { flex: 1; margin-bottom: 0; }
+
+    .btn-gps {
+      padding: 10px 14px;
+      background: #f5f5f5;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      font-size: 13px;
+      cursor: pointer;
+      white-space: nowrap;
+      height: 42px;
+    }
+
+    .gps-status {
+      font-size: 11px;
+      color: #888;
+      margin-top: 4px;
+    }
+  </style>
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="brand">
+    <div class="brand-dot"></div>
+    RoadSOS
+  </div>
+  <div class="offline-badge">⚡ Offline Mode</div>
+</nav>
+
+<div class="main">
+
+  <div class="alert-offline">
+    ⚠️ You appear to be offline. Fill this form and tap Send — your report will be sent via SMS to our emergency line.
+  </div>
+
+  <div id="errorBox" class="alert-error"></div>
+
+  <!-- EMERGENCY NUMBERS CARD -->
+  <div class="card">
+    <div class="section-title">🆘 Emergency numbers</div>
+    <div class="emergency-numbers" id="emergencyNumbers">
+      <div class="number-row">
+        <span class="number-label">Universal</span>
+        <a class="number-call" href="tel:112">112</a>
+      </div>
+      <div class="number-row">
+        <span class="number-label">Ambulance</span>
+        <a class="number-call" href="tel:108">108</a>
+      </div>
+      <div class="number-row">
+        <span class="number-label">Police</span>
+        <a class="number-call" href="tel:100">100</a>
+      </div>
+      <div class="number-row">
+        <span class="number-label">Fire</span>
+        <a class="number-call" href="tel:101">101</a>
+      </div>
+    </div>
+    <div style="font-size:11px;color:#aaa;margin-top:0.75rem;" id="countryLabel">
+      📍 Detecting your location...
+    </div>
+  </div>
+
+  <!-- REPORT FORM -->
+  <div class="card">
+    <div class="section-title">Send emergency report via SMS</div>
+
+    <div class="form-group">
+      <label class="form-label">Your name</label>
+      <input class="form-input" type="text" id="name" placeholder="e.g. Priya Sharma" />
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">Your phone</label>
+      <input class="form-input" type="tel" id="phone" placeholder="+919876543210" />
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">Location / landmark</label>
+      <div class="location-row">
+        <div class="form-group">
+          <input class="form-input" type="text" id="address" placeholder="e.g. Sitabuldi, Nagpur" />
+        </div>
+        <button class="btn-gps" onclick="getGPS()">📍 GPS</button>
+      </div>
+      <div class="gps-status" id="gpsStatus"></div>
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">What kind of emergency?</label>
+      <div class="option-group">
+        <button class="option-btn" onclick="select('category', 'TRAUMA', this)">🚗 Road accident</button>
+        <button class="option-btn" onclick="select('category', 'FIRE', this)">🔥 Fire</button>
+        <button class="option-btn" onclick="select('category', 'THREAT', this)">⚠️ Threat</button>
+        <button class="option-btn" onclick="select('category', 'MULTI', this)">🚨 Multiple</button>
+        <button class="option-btn" onclick="select('category', 'TOWING', this)">🚜 Breakdown</button>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">How many victims?</label>
+      <div class="option-group">
+        <button class="option-btn" onclick="select('victims', '1', this)">1</button>
+        <button class="option-btn" onclick="select('victims', '2-3', this)">2–3</button>
+        <button class="option-btn" onclick="select('victims', '4+', this)">4 or more</button>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">Is the victim conscious?</label>
+      <div class="option-group">
+        <button class="option-btn" onclick="select('conscious', 'yes', this)">Yes</button>
+        <button class="option-btn" onclick="select('conscious', 'no', this)">No / unsure</button>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">Is there visible bleeding?</label>
+      <div class="option-group">
+        <button class="option-btn" onclick="select('bleeding', 'yes', this)">Yes</button>
+        <button class="option-btn" onclick="select('bleeding', 'no', this)">No</button>
+      </div>
+    </div>
+
+    <button class="btn-primary" id="sendBtn" onclick="sendReport()">
+      🚨 Send Emergency Report via SMS
+    </button>
+
+    <div class="alert-success" id="successBox">
+      ✅ SMS app opened — tap Send to dispatch your report. Help is on the way.
+    </div>
+  </div>
+
+</div>
+
+<script>
+  const answers = {};
+  let lat = null, lng = null;
+
+  const COUNTRY_BOUNDS = {
+    IN: { lat_min: 8,  lat_max: 37,  lng_min: 68,   lng_max: 97,   name: "India" },
+    GB: { lat_min: 49, lat_max: 61,  lng_min: -8,   lng_max: 2,    name: "UK" },
+    US: { lat_min: 24, lat_max: 49,  lng_min: -125, lng_max: -66,  name: "USA" },
+    AE: { lat_min: 22, lat_max: 26.5,lng_min: 51,   lng_max: 56.5, name: "UAE" },
+  };
+
+  const EMERGENCY_NUMBERS = {
+    IN: { universal: "112", ambulance: "108", police: "100", fire: "101" },
+    GB: { universal: "999", ambulance: "999", police: "999", fire: "999" },
+    US: { universal: "911", ambulance: "911", police: "911", fire: "911" },
+    AE: { universal: "999", ambulance: "998", police: "999", fire: "997" },
+  };
+
+  let twilioNumber = localStorage.getItem("roadsos_sms_number") || "";
+
+  async function fetchTwilioNumber() {
+    try {
+      const res = await fetch("/api/config/sms-number");
+      if (res.ok) {
+        const data = await res.json();
+        twilioNumber = data.number;
+        localStorage.setItem("roadsos_sms_number", twilioNumber);
+      }
+    } catch (e) {
+    }
+  }
+
+  // ── DETECT COUNTRY ─────────────────────────────────────────────────
+  function detectCountry(lat, lng) {
+    for (const [code, b] of Object.entries(COUNTRY_BOUNDS)) {
+      if (lat >= b.lat_min && lat <= b.lat_max && lng >= b.lng_min && lng <= b.lng_max) {
+        return code;
+      }
+    }
+    return null;
+  }
+
+  function updateEmergencyNumbers(country) {
+    const nums = EMERGENCY_NUMBERS[country];
+    const bounds = COUNTRY_BOUNDS[country];
+    if (!nums) return;
+
+    document.getElementById("emergencyNumbers").innerHTML = Object.entries(nums).map(([type, number]) => `
+      <div class="number-row">
+        <span class="number-label">${type.charAt(0).toUpperCase() + type.slice(1)}</span>
+        <a class="number-call" href="tel:${number}">${number}</a>
+      </div>
+    `).join("");
+
+    document.getElementById("countryLabel").textContent = `📍 Detected: ${bounds.name}`;
+  }
+
+  // ── GPS ────────────────────────────────────────────────────────────
+  function getGPS() {
+    document.getElementById("gpsStatus").textContent = "Detecting...";
+    if (!navigator.geolocation) {
+      document.getElementById("gpsStatus").textContent = "GPS not available";
+      return;
+    }
+    navigator.geolocation.getCurrentPosition(pos => {
+      lat = pos.coords.latitude.toFixed(4);
+      lng = pos.coords.longitude.toFixed(4);
+      document.getElementById("gpsStatus").textContent = `✅ ${lat}, ${lng}`;
+
+      const country = detectCountry(parseFloat(lat), parseFloat(lng));
+      if (country) updateEmergencyNumbers(country);
+    }, () => {
+      document.getElementById("gpsStatus").textContent = "Could not get GPS. Enter location manually.";
+    });
+  }
+
+  // ── OPTION SELECTION ───────────────────────────────────────────────
+  function select(key, value, btn) {
+    answers[key] = value;
+    // deselect siblings
+    btn.parentElement.querySelectorAll(".option-btn").forEach(b => b.classList.remove("selected"));
+    btn.classList.add("selected");
+  }
+
+  // ── VALIDATION ─────────────────────────────────────────────────────
+  function validate() {
+    const name = document.getElementById("name").value.trim();
+    const phone = document.getElementById("phone").value.trim();
+    const address = document.getElementById("address").value.trim();
+
+    if (!name) return "Please enter your name.";
+    if (!phone) return "Please enter your phone number.";
+    if (!address && !lat) return "Please enter your location or use GPS.";
+    if (!answers.category) return "Please select the type of emergency.";
+    return null;
+  }
+
+  // ── SEND REPORT ────────────────────────────────────────────────────
+  function sendReport() {
+    const error = validate();
+    if (error) {
+      const box = document.getElementById("errorBox");
+      box.textContent = error;
+      box.style.display = "block";
+      return;
+    }
+    document.getElementById("errorBox").style.display = "none";
+
+    const name    = document.getElementById("name").value.trim();
+    const phone   = document.getElementById("phone").value.trim();
+    const address = document.getElementById("address").value.trim() || "Unknown";
+
+    // compose pipe-separated message
+    const coords  = lat && lng ? `${lat},${lng}` : "0,0";
+    const message = [
+      "ROADSOS",
+      answers.category  || "TRAUMA",
+      address,
+      coords,
+      answers.victims   || "1",
+      answers.conscious || "unknown",
+      answers.bleeding  || "unknown",
+      name,
+      phone
+    ].join("|");
+
+    if (!twilioNumber) {
+      // no number cached — show error with fallback
+      const box = document.getElementById("errorBox");
+      box.textContent = "SMS number not available. Please call 112 directly.";
+      box.style.display = "block";
+      return;
+    }
+
+    // open native SMS app
+    const smsUri = `sms:${twilioNumber}?body=${encodeURIComponent(message)}`;
+    window.location.href = smsUri;
+
+    document.getElementById("successBox").style.display = "block";
+    document.getElementById("sendBtn").disabled = true;
+  }
+
+  // ── INIT ───────────────────────────────────────────────────────────
+  fetchTwilioNumber();
+  getGPS(); // auto-detect on load
+</script>
+
+</body>
+</html>

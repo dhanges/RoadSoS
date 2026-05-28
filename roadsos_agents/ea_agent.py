@@ -20,12 +20,14 @@ Assess the situation and respond ONLY in JSON, no preamble:
   "severity_score": 1-10,
   "victim_count":   int,
   "conscious":      boolean,
-  "cv_notes":       "string | null",
+  "cv_notes":       "string | null — describe what you see in the image if provided",
+  "vehicle_disabled": true/false — is the vehicle visibly wrecked or undriveable,
   "report_summary": "2-3 sentence plain english summary"
 }}
 
-Severity guide: 1-3 minor, 4-6 moderate, 7-8 serious, 9-10 critical"""
-
+Severity guide: 1-3 minor, 4-6 moderate, 7-8 serious, 9-10 critical
+If an image is provided, use it to assess injury severity and vehicle condition.
+vehicle_disabled should be true if the vehicle appears wrecked, deployed airbags, or undriveable."""
 
 def _parse_json_response(raw: str) -> dict:
     """Strip markdown fences and parse JSON robustly."""
@@ -38,12 +40,23 @@ def _parse_json_response(raw: str) -> dict:
     return json.loads(raw.strip())
 
 
-async def run(answers: dict, bystander: dict, location: dict, report_id: str = None) -> str:
+async def run(answers: dict, bystander: dict, location: dict, report_id: str = None, image_base64: str = None) -> str:
     prompt = EA_PROMPT.format(answers=json.dumps(answers, indent=2))
 
+    if image_base64:
+        messages = [{
+            "role": "user",
+            "content": [
+                {"type": "text", "text": prompt},
+                {"type": "image_url", "image_url": {"url": f"data:image/jpeg;base64,{image_base64}"}}
+            ]
+        }]
+    else:
+        messages = [{"role": "user", "content": prompt}]
+
     response = await client.chat.completions.create(
-        model="gpt-4o-mini",
-        messages=[{"role": "user", "content": prompt}],
+        model="gpt-4o",  # vision requires gpt-4o, not mini
+        messages=messages,
         max_tokens=1000
     )
 
@@ -60,10 +73,24 @@ async def run(answers: dict, bystander: dict, location: dict, report_id: str = N
         print("[EA] Victim count >= 4 — escalating to MULTI")
         assessment["category"] = "MULTI"
 
+    if answers.get("needs_towing") == "yes":
+        needs_towing = True
+    elif answers.get("needs_towing") == "no":
+        needs_towing = False
+    elif assessment.get("vehicle_disabled") and assessment["category"] == "TRAUMA":
+        needs_towing = True
+    else:
+        needs_towing = False
+
+    if needs_towing:
+        print("[EA] Towing flagged")
+
+    BASE_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
+
     async with MCPServerStdio(
         params={
             "command": "python3",
-            "args": ["mcp_servers/emergency_db/server.py"]
+            "args": [os.path.join(BASE_DIR, "mcp_servers/emergency_db/server.py")]
         }
     ) as server:
         if report_id:
@@ -80,6 +107,7 @@ async def run(answers: dict, bystander: dict, location: dict, report_id: str = N
                         "answers":           answers,
                         "image_url":         None,
                         "cv_notes":          assessment.get("cv_notes"),
+                        "needs_towing": needs_towing,
                     },
                     "report_summary": assessment["report_summary"],
                 }
@@ -99,6 +127,7 @@ async def run(answers: dict, bystander: dict, location: dict, report_id: str = N
                     "answers":           answers,
                     "image_url":         None,
                     "cv_notes":          assessment.get("cv_notes"),
+                    "needs_towing": needs_towing,
                 },
                 "report_summary": assessment["report_summary"],
                 "dispatch": {

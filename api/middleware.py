@@ -102,3 +102,27 @@ async def verify_responder_token(
             status_code=401,
             detail="Invalid dispatch token."
         )
+async def require_admin(
+    session: Optional[str] = Cookie(None, alias="roadsos_session")
+) -> dict:
+    """
+    FastAPI dependency - requires is_admin=True in JWT
+    """
+    if not session:
+        raise HTTPException(status_code=401, detail="Authentication required.")
+    try:
+        payload = decode_jwt(session)
+    except jwt.ExpiredSignatureError:
+        raise HTTPException(status_code=401, detail="Session expired.")
+    except jwt.InvalidTokenError:
+        raise HTTPException(status_code=401, detail="Invalid session token.")
+
+    if not payload.get("is_admin", False):
+        raise HTTPException(status_code=403, detail="Admin access required.")
+
+    return {
+        "user_id": payload["user_id"],
+        "name": payload["name"],
+        "phone": payload["phone"],
+        "is_admin": True
+    }

@@ -139,11 +139,19 @@ async def accept_dispatch(
             detail="This incident has already been resolved"
         )
     
-    # Update dispatch log
+    # Update dispatch log in Postgres
     try:
         await update_dispatch_response(report_id, service_id, 'accepted')
     except Exception as e:
         raise HTTPException(status_code=500, detail=f"Failed to update dispatch: {str(e)}")
+
+    # Update MongoDB report
+    from db.mongo import db
+    from bson import ObjectId
+    await db.reports.update_one(
+        {"_id": ObjectId(report_id)},
+        {"$addToSet": {"dispatch.services_accepted": service_id}}
+    )
     
     # Return bystander contact info for State 2
     bystander = report.get("bystander", {})
@@ -191,12 +199,16 @@ async def decline_dispatch(
             detail="Token report_id does not match requested report"
         )
     
-    # Update dispatch log
+    # Update dispatch log in Postgres
     try:
         await update_dispatch_response(report_id, service_id, 'declined')
     except Exception as e:
         raise HTTPException(status_code=500, detail=f"Failed to update dispatch: {str(e)}")
-    
-    return {
-        "message": "Marked unavailable. Bystander will be notified."
-    }
+
+    # Update MongoDB report
+    from db.mongo import db
+    from bson import ObjectId
+    await db.reports.update_one(
+        {"_id": ObjectId(report_id)},
+        {"$addToSet": {"dispatch.services_declined": service_id}}
+    )

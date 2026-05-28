@@ -52,7 +52,8 @@ async def create_services_table():
         CREATE TABLE IF NOT EXISTS services (
             id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
             name VARCHAR(255) NOT NULL,
-            category VARCHAR(50) NOT NULL CHECK (category IN ('AMBULANCE', 'FIRE', 'POLICE', 'HOSPITAL')),
+            category VARCHAR(50) NOT NULL CHECK (category IN ('AMBULANCE', 'FIRE', 'POLICE', 'HOSPITAL', 'TOWING')),
+            country VARCHAR(10) DEFAULT 'IN',
             lat FLOAT NOT NULL CHECK (lat BETWEEN -90 AND 90),
             lng FLOAT NOT NULL CHECK (lng BETWEEN -180 AND 180),
             phone VARCHAR(20) NOT NULL,
@@ -134,21 +135,15 @@ async def create_service_performance_view():
     await conn.close()
 
 
-async def query_services(category: str, lat: float, lng: float, limit: int = 3) -> list[dict]:
-    """
-    Find nearest available services using Haversine formula
-    Returns services sorted by: availability > distance > response_time
-    """
+async def query_services(category: str, lat: float, lng: float, limit: int = 3, country: str = None) -> list[dict]:
     conn = await get_conn()
     rows = await conn.fetch("""
         SELECT *,
-            -- Haversine distance calculation (in kilometers)
             (6371 * acos(
                 cos(radians($2)) * cos(radians(lat)) *
                 cos(radians(lng) - radians($3)) +
                 sin(radians($2)) * sin(radians(lat))
             )) AS distance_km,
-            -- Calculate score (lower is better)
             (CASE 
                 WHEN is_available AND current_load < capacity THEN 0
                 WHEN is_available AND current_load >= capacity THEN 1
@@ -156,12 +151,13 @@ async def query_services(category: str, lat: float, lng: float, limit: int = 3) 
             END) as availability_score
         FROM services
         WHERE category = $1
+          AND ($4::varchar IS NULL OR country = $4)
         ORDER BY
             availability_score ASC,
             distance_km ASC,
             response_time ASC
-        LIMIT $4
-    """, category, lat, lng, limit)
+        LIMIT $5
+    """, category, lat, lng, country, limit)
     await conn.close()
     return [dict(r) for r in rows]
 

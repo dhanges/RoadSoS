@@ -1,6 +1,6 @@
 import { useState, useEffect, useRef } from 'react';
 import { useParams } from 'react-router-dom';
-import { getIncidentById } from '../api/index';
+import { getIncidentById, getServicesByIds } from '../api/index';
 
 export default function ChatPage() {
   const { reportId } = useParams();
@@ -13,6 +13,7 @@ export default function ChatPage() {
   ]);
   const [input, setInput] = useState('');
   const [loading, setLoading] = useState(false);
+  const [serviceNames, setServiceNames] = useState({});
   const [loadingReport, setLoadingReport] = useState(true);
   const bottomRef = useRef(null);
 
@@ -21,6 +22,16 @@ export default function ChatPage() {
       try {
         const res = await getIncidentById(reportId);
         setReport(res.data);
+        // fetch service names for all known IDs
+        const allIds = [
+          ...(res.data.dispatch?.services_notified || []),
+          ...(res.data.dispatch?.services_accepted || []),
+          ...(res.data.dispatch?.services_declined || []),
+        ];
+        if (allIds.length > 0) {
+          const svcRes = await getServicesByIds(allIds);
+          setServiceNames(svcRes.data.services);
+        }
       } catch (e) {
         console.error('Could not load report:', e);
       } finally {
@@ -45,7 +56,7 @@ export default function ChatPage() {
     setLoading(true);
 
     try {
-      const res = await fetch('http://localhost:8000/api/chat', {
+      const res = await fetch(`${process.env.REACT_APP_API_URL || 'http://localhost:8000'}/api/chat`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ report_id: reportId, message: text }),
@@ -75,6 +86,8 @@ export default function ChatPage() {
   const severity = report?.assessment?.severity_score || '—';
   const bystanderName = report?.bystander?.name || 'Bystander';
   const address = report?.location?.address || '—';
+  const emergencyNumbers = report?.emergency_numbers || {};
+  const country = report?.location?.country || '';
 
   return (
     <div className="grid2" style={{ alignItems: 'start' }}>
@@ -141,33 +154,84 @@ export default function ChatPage() {
               </tr>
             </tbody>
           </table>
+          
         </div>
+        {country && (
+          <div className="card">
+            <div className="section-title">🆘 Emergency numbers — {country}</div>
+            <div style={{ fontSize: '14px', display: 'flex', flexDirection: 'column', gap: '6px' }}>
+              {Object.entries(emergencyNumbers).map(([type, number]) => (
+                <div key={type} style={{ display: 'flex', justifyContent: 'space-between' }}>
+                  <span style={{ color: '#888', textTransform: 'capitalize' }}>{type}</span>
+                  <strong>{number}</strong>
+                </div>
+              ))}
+            </div>
+          </div>
+        )}
 
         <div className="card">
           <div className="section-title">Dispatch status</div>
-          <div style={{ fontSize: '14px', display: 'flex', flexDirection: 'column', gap: '10px' }}>
-            <div style={{ display: 'flex', justifyContent: 'space-between' }}>
-              <span style={{ color: '#888' }}>Services notified</span>
-              <span style={{ fontWeight: '600' }}>
-                {report?.dispatch?.services_notified?.length ?? 0}
-              </span>
-            </div>
-            <div style={{ display: 'flex', justifyContent: 'space-between' }}>
-              <span style={{ color: '#888' }}>Services accepted</span>
-              <span style={{ fontWeight: '600', color: '#1e8449' }}>
-                {report?.dispatch?.services_accepted?.length ?? 0}
-              </span>
-            </div>
-            <div style={{ display: 'flex', justifyContent: 'space-between' }}>
-              <span style={{ color: '#888' }}>Services declined</span>
-              <span style={{ fontWeight: '600', color: '#c0392b' }}>
-                {report?.dispatch?.services_declined?.length ?? 0}
-              </span>
-            </div>
-            <div style={{ display: 'flex', justifyContent: 'space-between' }}>
+          {report?.dispatch?.locked_categories?.length > 0 && (
+           <div className="alert-success" style={{ marginBottom: '1rem', fontSize: '13px' }}>
+           {report.dispatch.locked_categories.join(', ')} en route!
+          </div>
+          )}
+          <div style={{ fontSize: '14px', display: 'flex', flexDirection: 'column', gap: '8px' }}>
+
+            {/* NOTIFIED */}
+            {report?.dispatch?.services_notified?.length > 0 && (
+              <div>
+                <div style={{ color: '#888', fontSize: '12px', marginBottom: '4px' }}>Notified</div>
+                {report.dispatch.services_notified.map(id => (
+                  <div key={id} style={{ display: 'flex', alignItems: 'center', gap: '8px', padding: '6px 0', borderBottom: '1px solid #f0f0f0' }}>
+                    <span style={{ width: '8px', height: '8px', borderRadius: '50%', background: '#e67e22', flexShrink: 0, display: 'inline-block' }} />
+                    <span style={{ fontSize: '13px' }}>{serviceNames[id]?.name || id.slice(0, 8) + '...'}</span>
+                    <span className="badge" style={{ background: '#fff8e1', color: '#b7770d', marginLeft: 'auto' }}>Notified</span>
+                  </div>
+                ))}
+              </div>
+            )}
+
+            {/* ACCEPTED */}
+            {report?.dispatch?.services_accepted?.length > 0 && (
+              <div>
+                <div style={{ color: '#888', fontSize: '12px', marginBottom: '4px' }}>Accepted</div>
+                {report.dispatch.services_accepted.map(id => (
+                  <div key={id} style={{ display: 'flex', alignItems: 'center', gap: '8px', padding: '6px 0', borderBottom: '1px solid #f0f0f0' }}>
+                    <span style={{ width: '8px', height: '8px', borderRadius: '50%', background: '#1e8449', flexShrink: 0, display: 'inline-block' }} />
+                    <span style={{ fontSize: '13px' }}>{serviceNames[id]?.name || id.slice(0, 8) + '...'}</span>
+                    <span className="badge badge-resolved" style={{ marginLeft: 'auto' }}>✅ En route</span>
+                  </div>
+                ))}
+              </div>
+            )}
+
+            {/* DECLINED */}
+            {report?.dispatch?.services_declined?.length > 0 && (
+              <div>
+                <div style={{ color: '#888', fontSize: '12px', marginBottom: '4px' }}>Declined</div>
+                {report.dispatch.services_declined.map(id => (
+                  <div key={id} style={{ display: 'flex', alignItems: 'center', gap: '8px', padding: '6px 0' }}>
+                    <span style={{ width: '8px', height: '8px', borderRadius: '50%', background: '#c0392b', flexShrink: 0, display: 'inline-block' }} />
+                    <span style={{ fontSize: '13px' }}>{serviceNames[id]?.name || id.slice(0, 8) + '...'}</span>
+                    <span className="badge badge-cancelled" style={{ marginLeft: 'auto' }}>Unavailable</span>
+                  </div>
+                ))}
+              </div>
+            )}
+
+            {/* NOTHING YET */}
+            {!report?.dispatch?.services_notified?.length && (
+              <div className="empty">Dispatching services...</div>
+            )}
+
+            <div style={{ display: 'flex', justifyContent: 'space-between', paddingTop: '8px', borderTop: '1px solid #f0f0f0', fontSize: '13px' }}>
               <span style={{ color: '#888' }}>Dispatch locked</span>
               <span style={{ fontWeight: '600' }}>
-                {report?.dispatch?.locked ? 'Yes' : 'No'}
+                {report?.dispatch?.locked_categories?.length > 0 
+                  ? report.dispatch.locked_categories.join(', ') 
+                  : 'No'}
               </span>
             </div>
           </div>

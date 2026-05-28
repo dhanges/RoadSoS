@@ -35,15 +35,12 @@ async def start_acceptance_timer(report_id: str, service_id: str, timeout_minute
         report = await get_report(report_id)
         if not report:
             return
-        # skip timed_out write if service already accepted
         accepted = report.get("dispatch", {}).get("services_accepted", [])
         if service_id in accepted:
             return
-        # atomically push to timed_out 
         await mongo_push(report_id, "dispatch.services_timed_out", service_id)
         print(f"[TIMER] Timed out: service {service_id} for report {report_id}")
 
-    # cancel any existing timer for this report before starting a new one
     if report_id in _timers:
         _timers[report_id].cancel()
 
@@ -79,9 +76,7 @@ async def lock_category(report_id: str) -> bool:
 
 @mcp.tool()
 async def push_to_report(report_id: str, field: str, value: str) -> bool:
-    """Atomically push a value to an array field in MongoDB.
-    e.g. field='dispatch.services_notified', value='some-service-id'
-    """
+    """Atomically push a value to an array field in MongoDB."""
     return await mongo_push(report_id, field, value)
 
 
@@ -112,10 +107,7 @@ async def get_next_service(report_id: str) -> dict:
             if sid not in contacted:
                 return {k: str(v) if isinstance(v, uuid.UUID) else v for k, v in s.items()}
 
-    return {}  # all services exhausted
-
-
-# ── ENTRY POINT ────────────────────────────────────────────────────────────────
+    return {}
 
 if __name__ == "__main__":
     mcp.run()

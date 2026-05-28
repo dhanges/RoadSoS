@@ -22,7 +22,7 @@ export default function Services() {
       setAvailability(availRes.data.availability || []);
       setPerformance(perfRes.data.services || []);
     } catch (e) {
-      setError('Could not connect to API at localhost:8000. Make sure the tracer API is running.');
+      setError('Could not connect to the API. Please try again.');
     } finally {
       setLoading(false);
     }

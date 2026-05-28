@@ -128,11 +128,10 @@ async def chat_turn(
 async def run(report_id: str) -> None:
     """Run the FirstAid Agent chat loop."""
 
-    async with MCPServerStdio(params={"command": "python3", "args": ["mcp_servers/emergency_db/server.py"]}) as db_server, \
-               MCPServerStdio(params={"command": "python3", "args": ["mcp_servers/firstaid/server.py"]}) as firstaid_server:
-
+    BBASE_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
+    async with MCPServerStdio(params={"command": "python3", "args": [os.path.join(BASE_DIR, "mcp_servers/emergency_db/server.py")]}) as db_server, \
+               MCPServerStdio(params={"command": "python3", "args": [os.path.join(BASE_DIR, "mcp_servers/firstaid/server.py")]}) as firstaid_server:
         bystander_name, category, system_prompt = await init(report_id, db_server, firstaid_server)
-
         print(f"\n[FirstAid] Starting chat session for {bystander_name} — {category} incident")
         print("[FirstAid] Type 'quit' to end session\n")
 

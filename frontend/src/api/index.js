@@ -1,7 +1,8 @@
 import axios from 'axios';
 
 const API = axios.create({
-  baseURL: 'http://localhost:8000',
+  baseURL: process.env.REACT_APP_API_URL || 'http://localhost:8000',
+  withCredentials: true,
 });
 
 // ── INCIDENTS ──────────────────────────────────────
@@ -23,6 +24,9 @@ export const createReport = (reportData) =>
 export const getServiceAvailability = () =>
   API.get('/api/services/availability');
 
+export const getServicesByIds = (ids) =>
+  API.post('/api/services/by-ids', { ids });
+
 export const getServicePerformance = () =>
   API.get('/api/services/performance');
 
@@ -38,3 +42,19 @@ export const getResponseTimes = () =>
 
 export const getActiveIncidentsMap = () =>
   API.get('/api/map/active');
+
+// ── AUTH ───────────────────────────────────────────
+export const getMe = () =>
+  API.get('/auth/me', { withCredentials: true });
+
+export const register = (full_name, phone) =>
+  API.post('/auth/register', { full_name, phone });
+
+export const login = (phone) =>
+  API.post('/auth/login', { phone });
+
+export const verifyOtp = (phone, code) =>
+  API.post('/auth/verify-otp', { phone, code }, { withCredentials: true });
+
+export const logout = () =>
+  API.post('/auth/logout', {}, { withCredentials: true });

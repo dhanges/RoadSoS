@@ -3,7 +3,7 @@
 RoadSoS Authentication Routes
 Passwordless phone OTP flow
 """
-from fastapi import APIRouter, HTTPException, Response
+from fastapi import APIRouter, HTTPException, Response, Depends
 from pydantic import BaseModel
 import sys
 import os
@@ -42,6 +42,7 @@ async def register(req: RegisterRequest):
     3. Send OTP via Twilio Verify
     4. Return success message
     """
+    req.phone = req.phone.replace(" ", "")
     # Check if user already exists
     existing_user = await get_user_by_phone(req.phone)
     
@@ -108,7 +109,7 @@ async def verify_otp_endpoint(req: VerifyOTPRequest, response: Response):
     await set_verified(req.phone)
     
     # Generate JWT
-    token = create_jwt(user["id"], user["full_name"], user["phone"])
+    token = create_jwt(user["id"], user["full_name"], user["phone"], user.get("is_admin", False))
     
     # Set httpOnly cookie (24h expiry)
     response.set_cookie(
@@ -170,7 +171,7 @@ async def logout(response: Response):
 
 
 @router.get("/me")
-async def get_current_user(user: dict = require_bystander):
+async def get_current_user(user: dict = Depends(require_bystander)):
     """
     Get current authenticated user from JWT
     Used to pre-fill name and phone on bystander form
@@ -180,5 +181,6 @@ async def get_current_user(user: dict = require_bystander):
     return {
         "id": user["user_id"],
         "name": user["name"],
-        "phone": user["phone"]
+        "phone": user["phone"],
+        "is_admin": user.get("is_admin", False)
     }

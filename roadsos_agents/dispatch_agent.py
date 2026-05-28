@@ -9,6 +9,7 @@ from dotenv import load_dotenv
 load_dotenv()
 from agents.mcp import MCPServerStdio
 from openai import AsyncOpenAI
+from auth.utils import create_responder_token
 
 client = AsyncOpenAI()
 
@@ -35,50 +36,61 @@ CATEGORY_TO_SERVICES = {
 
 async def run(report_id: str) -> None:
 
-    async with MCPServerStdio(params={"command": "python3", "args": ["mcp_servers/emergency_db/server.py"]}) as db_server, \
-               MCPServerStdio(params={"command": "python3", "args": ["mcp_servers/dispatch/server.py"]}) as dispatch_server:
-
+    BASE_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
+    async with MCPServerStdio(params={"command": "python3", "args": [os.path.join(BASE_DIR, "mcp_servers/emergency_db/server.py")]}) as db_server, \
+               MCPServerStdio(params={"command": "python3", "args": [os.path.join(BASE_DIR, "mcp_servers/dispatch/server.py")]}) as dispatch_server:
         # load report
         result = await db_server.call_tool("tool_get_report", {"report_id": report_id})
         report = json.loads(result.content[0].text)
 
-        # duplicate dispatch guard
-        if report.get("dispatch", {}).get("locked"):
-            print("[Dispatch] Category already locked — aborting duplicate dispatch")
+        category = report["assessment"]["category"]
+
+        # duplicate dispatch guard — check if all required categories already locked
+        locked_categories = set(report.get("dispatch", {}).get("locked_categories", []))
+        required_categories = set(CATEGORY_TO_SERVICES.get(category, ["AMBULANCE"]))
+        if required_categories and required_categories.issubset(locked_categories):
+            print("[Dispatch] All required categories already locked — aborting duplicate dispatch")
             return
 
-        category       = report["assessment"]["category"]
         severity       = report["assessment"]["severity_score"]
         location       = report["location"]
         bystander      = report["bystander"]
         report_summary = report["report_summary"]
 
-        # build service list
-        service_categories = CATEGORY_TO_SERVICES.get(category, ["AMBULANCE"])
+        # build service category list
+        service_categories = list(CATEGORY_TO_SERVICES.get(category, ["AMBULANCE"]))
         if report["assessment"].get("escalation_police") and "POLICE" not in service_categories:
-            print("[Dispatch] Police escalation flag set — adding POLICE to dispatch list")
+            print("[Dispatch] Police escalation flag set — adding POLICE")
             service_categories.append("POLICE")
+        if report["assessment"].get("needs_towing"):
+            print("[Dispatch] Towing flagged — adding TOWING")
+            service_categories.append("TOWING")
+
+        # skip already locked categories
+        service_categories = [c for c in service_categories if c not in locked_categories]
 
         print(f"[Dispatch] Report loaded — category: {category}, severity: {severity}")
         print(f"[Dispatch] Querying service categories: {service_categories}")
 
-        # query ranked services for all relevant categories
-        all_services = []
+        # query ranked services per category filtered by country
+        country = location.get("country")
+        services_by_category = {}
         for svc_cat in service_categories:
             result = await db_server.call_tool("tool_query_services", {
                 "category": svc_cat,
                 "lat": location["lat"],
-                "lng": location["lng"]
+                "lng": location["lng"],
+                "country": country
             })
             if result.content:
                 services = [json.loads(item.text) for item in result.content]
-                all_services.extend(services)
+                services_by_category[svc_cat] = services
 
-        if not all_services:
+        if not services_by_category:
             print("[Dispatch] No services available. Aborting.")
             return
 
-        print(f"[Dispatch] {len(all_services)} services found")
+        print(f"[Dispatch] {sum(len(v) for v in services_by_category.values())} services found across {len(services_by_category)} categories")
 
         # generate base SMS
         prompt = DISPATCH_SMS_PROMPT.format(
@@ -89,7 +101,6 @@ async def run(report_id: str) -> None:
             bystander_name=bystander["name"],
             bystander_phone=bystander["phone"]
         )
-
         response = await client.chat.completions.create(
             model="gpt-4o-mini",
             messages=[{"role": "user", "content": prompt}],
@@ -98,60 +109,75 @@ async def run(report_id: str) -> None:
         base_sms = response.choices[0].message.content.strip()
         print(f"[Dispatch] Base SMS drafted: {base_sms}")
 
-        # dispatch loop, send SMS and poll for acceptance, retry on timeout
-        for service in all_services:
-            service_id   = str(service["id"])
-            service_name = service["name"]
-            phone        = service["phone"]
-            svc_type     = service.get("category", category)
+        frontend_url = os.getenv("FRONTEND_URL", "http://localhost:3000")
 
-            sms_message = base_sms.replace(category, svc_type) if svc_type != category else base_sms
+        # dispatch each category independently and in parallel
+        async def dispatch_category(svc_list, svc_cat):
+            for service in svc_list:
+                service_id   = str(service["id"])
+                service_name = service["name"]
+                phone        = service["phone"]
 
-            print(f"\n[Dispatch] Contacting: {service_name} ({phone})")
+                sms_message = base_sms.replace(category, svc_cat) if svc_cat != category else base_sms
+                token = create_responder_token(service_id, report_id)
+                respond_url = f"{frontend_url}/respond/{token}"
+                sms_with_link = f"{sms_message}\nRespond: {respond_url}"
 
-            await dispatch_server.call_tool("send_sms", {
-                "phone": phone,
-                "message": sms_message
-            })
+                print(f"\n[Dispatch] [{svc_cat}] Contacting: {service_name} ({phone})")
+                print(f"[Dispatch] [{svc_cat}] Respond URL: {respond_url}")
 
-            await db_server.call_tool("push_to_report", {
-                "report_id": report_id,
-                "field": "dispatch.services_notified",
-                "value": service_id
-            })
+                await dispatch_server.call_tool("send_sms", {"phone": phone, "message": sms_with_link})
+                await db_server.call_tool("push_to_report", {
+                    "report_id": report_id,
+                    "field": "dispatch.services_notified",
+                    "value": service_id
+                })
+                await dispatch_server.call_tool("start_acceptance_timer", {
+                    "report_id": report_id,
+                    "service_id": service_id,
+                    "timeout_minutes": ACCEPTANCE_TIMEOUT_MINUTES
+                })
 
-            await dispatch_server.call_tool("start_acceptance_timer", {
-                "report_id": report_id,
-                "service_id": service_id,
-                "timeout_minutes": ACCEPTANCE_TIMEOUT_MINUTES
-            })
+                print(f"[Dispatch] [{svc_cat}] Polling for acceptance (max {ACCEPTANCE_TIMEOUT_MINUTES} min)...")
+                deadline = ACCEPTANCE_TIMEOUT_MINUTES * 60
+                elapsed = 0
+                accepted_flag = False
 
-            print(f"[Dispatch] Polling for acceptance (max {ACCEPTANCE_TIMEOUT_MINUTES} min)...")
-            deadline      = ACCEPTANCE_TIMEOUT_MINUTES * 60
-            elapsed       = 0
-            accepted_flag = False
+                while elapsed < deadline:
+                    await asyncio.sleep(10)
+                    elapsed += 10
+                    status_result = await dispatch_server.call_tool("get_dispatch_status", {"report_id": report_id})
+                    status = json.loads(status_result.content[0].text)
+                    if service_id in status.get("services_accepted", []):
+                        accepted_flag = True
+                        break
+                    if service_id in status.get("services_timed_out", []):
+                        break
 
-            while elapsed < deadline:
-                await asyncio.sleep(10)
-                elapsed += 10
-                status_result = await dispatch_server.call_tool("get_dispatch_status", {"report_id": report_id})
-                status = json.loads(status_result.content[0].text)
+                if accepted_flag:
+                    print(f"[Dispatch] [{svc_cat}] ✓ {service_name} accepted — locking {svc_cat}")
+                    await dispatch_server.call_tool("cancel_timer", {"report_id": report_id})
+                    await db_server.call_tool("push_to_report", {
+                        "report_id": report_id,
+                        "field": "dispatch.locked_categories",
+                        "value": svc_cat
+                    })
+                    return True
 
-                if service_id in status.get("services_accepted", []):
-                    accepted_flag = True
-                    break
-                if service_id in status.get("services_timed_out", []):
-                    break
+                print(f"[Dispatch] [{svc_cat}] ✗ {service_name} timed out — trying next")
 
-            if accepted_flag:
-                print(f"[Dispatch] ✓ {service_name} accepted — locking category")
-                await dispatch_server.call_tool("cancel_timer", {"report_id": report_id})
-                await dispatch_server.call_tool("lock_category", {"report_id": report_id})
-                return
+            print(f"[Dispatch] [{svc_cat}] All services exhausted")
+            return False
 
-            print(f"[Dispatch] ✗ {service_name} timed out — trying next service")
+        # run all categories in parallel
+        tasks = [
+            dispatch_category(svc_list, svc_cat)
+            for svc_cat, svc_list in services_by_category.items()
+        ]
+        results = await asyncio.gather(*tasks)
 
-        print("[Dispatch] All services exhausted — no acceptance received")
-
-
-
+        accepted_count = sum(1 for r in results if r)
+        if accepted_count > 0:
+            print(f"[Dispatch] ✓ {accepted_count}/{len(results)} categories accepted — dispatch complete")
+        else:
+            print("[Dispatch] All categories exhausted — no acceptance received")
