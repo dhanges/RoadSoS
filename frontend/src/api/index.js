@@ -30,6 +30,9 @@ export const getServicesByIds = (ids) =>
 export const getServicePerformance = () =>
   API.get('/api/services/performance');
 
+export const getAllServices = () =>
+  API.get('/api/services/all');
+
 // ── STATS ──────────────────────────────────────────
 
 export const getTimeline = (days = 7) =>

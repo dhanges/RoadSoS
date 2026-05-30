@@ -292,6 +292,16 @@ async def get_sms_number():
     number = os.getenv("TWILIO_FROM_NUMBER", "")
     return {"number": number}
 
+@app.get("/api/services/all")
+async def get_all_services():
+    conn = await get_conn()
+    rows = await conn.fetch("""
+        SELECT name, category, country, is_available, response_time
+        FROM services
+        ORDER BY country, category, response_time ASC
+    """)
+    await conn.close()
+    return {"services": [dict(r) for r in rows]}
 if __name__ == "__main__":
     import uvicorn
     uvicorn.run(app, host="127.0.0.1", port=8000)

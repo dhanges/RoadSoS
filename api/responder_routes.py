@@ -150,7 +150,10 @@ async def accept_dispatch(
     from bson import ObjectId
     await db.reports.update_one(
         {"_id": ObjectId(report_id)},
-        {"$addToSet": {"dispatch.services_accepted": service_id}}
+        {
+            "$addToSet": {"dispatch.services_accepted": service_id},
+            "$set": {"status": "DISPATCHED"}
+        }
     )
     
     # Return bystander contact info for State 2
@@ -212,3 +215,9 @@ async def decline_dispatch(
         {"_id": ObjectId(report_id)},
         {"$addToSet": {"dispatch.services_declined": service_id}}
     )
+    # Mark service as unavailable in Postgres
+    conn = await get_conn()
+    await conn.execute("""
+        UPDATE services SET is_available = FALSE WHERE id = $1::uuid
+    """, service_id)
+    await conn.close()

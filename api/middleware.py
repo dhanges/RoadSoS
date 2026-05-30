@@ -39,7 +39,8 @@ async def require_bystander(
         return {
             "user_id": payload["user_id"],
             "name": payload["name"],
-            "phone": payload["phone"]
+            "phone": payload["phone"],
+            "is_admin": payload.get("is_admin", False)
         }
     
     except jwt.ExpiredSignatureError:

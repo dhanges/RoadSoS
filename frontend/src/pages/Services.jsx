@@ -1,10 +1,10 @@
 import { useState, useEffect } from 'react';
-import { getServiceAvailability, getServicePerformance } from '../api/index';
-
+import { getServiceAvailability, getServicePerformance, getAllServices } from '../api/index';
 export default function Services() {
   const [availability, setAvailability] = useState([]);
   const [performance, setPerformance] = useState([]);
   const [loading, setLoading] = useState(true);
+  const [allServices, setAllServices] = useState([]);
   const [error, setError] = useState('');
 
   useEffect(() => {
@@ -15,31 +15,20 @@ export default function Services() {
     setLoading(true);
     setError('');
     try {
-      const [availRes, perfRes] = await Promise.all([
+      const [availRes, perfRes, allRes] = await Promise.all([
         getServiceAvailability(),
         getServicePerformance(),
+        getAllServices(),
       ]);
       setAvailability(availRes.data.availability || []);
       setPerformance(perfRes.data.services || []);
+      setAllServices(allRes.data.services || []);
     } catch (e) {
       setError('Could not connect to the API. Please try again.');
     } finally {
       setLoading(false);
     }
   }
-
-  const SEED_SERVICES = [
-    { name: 'Nagpur Ambulance Central',  category: 'AMBULANCE', response_time: 8,  is_available: true  },
-    { name: 'Mayo Hospital Ambulance',   category: 'AMBULANCE', response_time: 10, is_available: true  },
-    { name: 'AIIMS Nagpur Ambulance',    category: 'AMBULANCE', response_time: 12, is_available: false },
-    { name: 'Orange City Ambulance',     category: 'AMBULANCE', response_time: 7,  is_available: true  },
-    { name: 'Nagpur Fire Station Central',category: 'FIRE',     response_time: 9,  is_available: true  },
-    { name: 'Dharampeth Fire Station',   category: 'FIRE',      response_time: 11, is_available: true  },
-    { name: 'Hingna Fire Station',       category: 'FIRE',      response_time: 18, is_available: true  },
-    { name: 'Sitabuldi Police Station',  category: 'POLICE',    response_time: 6,  is_available: true  },
-    { name: 'Dhantoli Police Station',   category: 'POLICE',    response_time: 8,  is_available: true  },
-    { name: 'Pratap Nagar Police',       category: 'POLICE',    response_time: 14, is_available: false },
-  ];
 
   function getCategoryColor(cat) {
     const colors = {
@@ -113,7 +102,7 @@ export default function Services() {
             </tr>
           </thead>
           <tbody>
-            {SEED_SERVICES.map((s, i) => (
+            {allServices.map((s, i) => (
               <tr key={i}>
                 <td style={{ fontWeight: '500' }}>{s.name}</td>
                 <td>

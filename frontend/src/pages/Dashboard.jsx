@@ -313,7 +313,9 @@ export default function Dashboard() {
                     ['Services accepted', selectedIncident.dispatch?.services_accepted?.length ?? 0],
                     ['Services declined', selectedIncident.dispatch?.services_declined?.length ?? 0],
                     ['Services timed out', selectedIncident.dispatch?.services_timed_out?.length ?? 0],
-                    ['Dispatch locked', selectedIncident.dispatch?.locked ? 'Yes' : 'No'],
+                    ['Dispatch locked', selectedIncident.dispatch?.locked_categories?.length > 0 
+                      ? selectedIncident.dispatch.locked_categories.join(', ') 
+                      : 'No'],
                     ['Stress level', selectedIncident.memory?.bystander_stress_level || '—'],
                     ['Confused', selectedIncident.memory?.bystander_confused || '—'],
                     ['Last instruction', selectedIncident.memory?.last_instruction_given || '—'],
