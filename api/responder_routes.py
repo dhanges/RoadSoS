@@ -139,22 +139,25 @@ async def accept_dispatch(
             detail="This incident has already been resolved"
         )
     
-    # Update dispatch log in Postgres
-    try:
-        await update_dispatch_response(report_id, service_id, 'accepted')
-    except Exception as e:
-        raise HTTPException(status_code=500, detail=f"Failed to update dispatch: {str(e)}")
-
-    # Update MongoDB report
+    # Update MongoDB report FIRST, conditionally — makes accept idempotent
     from db.mongo import db
     from bson import ObjectId
-    await db.reports.update_one(
-        {"_id": ObjectId(report_id)},
+    result = await db.reports.update_one(
+        {"_id": ObjectId(report_id), "dispatch.services_accepted": {"$ne": service_id}},
         {
             "$addToSet": {"dispatch.services_accepted": service_id},
             "$set": {"status": "DISPATCHED"}
         }
     )
+    if result.modified_count == 0:
+        # this service already accepted — don't touch Postgres again
+        return {"status": "already_accepted"}
+
+    # Update dispatch log in Postgres (only on the first accept)
+    try:
+        await update_dispatch_response(report_id, service_id, 'accepted')
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=f"Failed to update dispatch: {str(e)}")
     
     # Return bystander contact info for State 2
     bystander = report.get("bystander", {})
@@ -202,19 +205,23 @@ async def decline_dispatch(
             detail="Token report_id does not match requested report"
         )
     
-    # Update dispatch log in Postgres
+    # Update MongoDB report FIRST, conditionally — makes decline idempotent
+    from db.mongo import db
+    from bson import ObjectId
+    result = await db.reports.update_one(
+        {"_id": ObjectId(report_id), "dispatch.services_declined": {"$ne": service_id}},
+        {"$addToSet": {"dispatch.services_declined": service_id}}
+    )
+    if result.modified_count == 0:
+        # this service already declined — don't touch Postgres again
+        return {"status": "already_declined"}
+
+    # Update dispatch log in Postgres (only on the first decline)
     try:
         await update_dispatch_response(report_id, service_id, 'declined')
     except Exception as e:
         raise HTTPException(status_code=500, detail=f"Failed to update dispatch: {str(e)}")
 
-    # Update MongoDB report
-    from db.mongo import db
-    from bson import ObjectId
-    await db.reports.update_one(
-        {"_id": ObjectId(report_id)},
-        {"$addToSet": {"dispatch.services_declined": service_id}}
-    )
     # Mark service as unavailable in Postgres
     conn = await get_conn()
     await conn.execute("""
