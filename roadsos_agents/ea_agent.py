@@ -40,6 +40,47 @@ def _parse_json_response(raw: str) -> dict:
     return json.loads(raw.strip())
 
 
+EA_TIMEOUT_SECONDS = 15
+VALID_CATEGORIES = {"TRAUMA", "FIRE", "THREAT", "MULTI"}
+
+
+def _victims_from_answer(value) -> int:
+    """Map the tapped victims option ('1', '2-3', '4+') or a number to an int."""
+    v = str(value or "1").strip()
+    if v == "2-3":
+        return 3
+    if v.endswith("+"):
+        v = v[:-1]
+    try:
+        return max(1, int(v))
+    except ValueError:
+        return 1
+
+
+def _fallback_assessment(answers: dict) -> dict:
+    """Deterministic assessment built only from the bystander's tapped answers."""
+    category = str(answers.get("category") or "TRAUMA").upper()
+    if category not in VALID_CATEGORIES:
+        category = "TRAUMA"
+    unconscious = answers.get("conscious") == "no"
+    bleeding = answers.get("bleeding") == "yes"
+    victims = _victims_from_answer(answers.get("victims"))
+    return {
+        "category": category,
+        "severity_score": 8 if (unconscious or bleeding) else 5,
+        "victim_count": victims,
+        "conscious": answers.get("conscious") == "yes",
+        "cv_notes": None,
+        "vehicle_disabled": False,
+        "report_summary": (
+            f"Automated fallback assessment (AI unavailable). Category: {category}, "
+            f"victims: {answers.get('victims', 'unknown')}, conscious: {answers.get('conscious', 'unknown')}, "
+            f"bleeding: {answers.get('bleeding', 'unknown')}."
+        ),
+        "source": "fallback",
+    }
+
+
 async def run(answers: dict, bystander: dict, location: dict, report_id: str = None, image_base64: str = None) -> str:
     prompt = EA_PROMPT.format(answers=json.dumps(answers, indent=2))
 
@@ -54,14 +95,24 @@ async def run(answers: dict, bystander: dict, location: dict, report_id: str = N
     else:
         messages = [{"role": "user", "content": prompt}]
 
-    response = await client.chat.completions.create(
-        model="gpt-4o",  # vision requires gpt-4o, not mini
-        messages=messages,
-        max_tokens=1000
-    )
-
-    raw = response.choices[0].message.content
-    assessment = _parse_json_response(raw)
+    try:
+        response = await client.chat.completions.create(
+            model="gpt-4o",  # vision requires gpt-4o, not mini
+            messages=messages,
+            max_tokens=1000,
+            timeout=EA_TIMEOUT_SECONDS,
+        )
+        raw = response.choices[0].message.content
+        assessment = _parse_json_response(raw)
+        # fail over if required fields are missing/invalid, rather than crash later
+        assessment["severity_score"] = int(assessment["severity_score"])
+        assessment["victim_count"] = int(assessment["victim_count"])
+        assessment["category"] = str(assessment["category"]).upper()
+        _ = assessment["conscious"], assessment["report_summary"]  # KeyError -> fallback
+        assessment["source"] = "llm"
+    except Exception as e:
+        print(f"[EA] OpenAI assessment failed ({type(e).__name__}: {e}) — using deterministic fallback")
+        assessment = _fallback_assessment(answers)
     print(f"[EA] Assessment: {json.dumps(assessment, indent=2)}")
 
     escalation_police = False
@@ -108,6 +159,7 @@ async def run(answers: dict, bystander: dict, location: dict, report_id: str = N
                         "image_url":         None,
                         "cv_notes":          assessment.get("cv_notes"),
                         "needs_towing": needs_towing,
+                        "source":       assessment["source"],
                     },
                     "report_summary": assessment["report_summary"],
                 }
@@ -128,6 +180,7 @@ async def run(answers: dict, bystander: dict, location: dict, report_id: str = N
                     "image_url":         None,
                     "cv_notes":          assessment.get("cv_notes"),
                     "needs_towing": needs_towing,
+                    "source":       assessment["source"],
                 },
                 "report_summary": assessment["report_summary"],
                 "dispatch": {

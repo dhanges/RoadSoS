@@ -101,12 +101,19 @@ async def run(report_id: str) -> None:
             bystander_name=bystander["name"],
             bystander_phone=bystander["phone"]
         )
-        response = await client.chat.completions.create(
-            model="gpt-4o-mini",
-            messages=[{"role": "user", "content": prompt}],
-            max_tokens=200
-        )
-        base_sms = response.choices[0].message.content.strip()
+        try:
+            response = await client.chat.completions.create(
+                model="gpt-4o-mini",
+                messages=[{"role": "user", "content": prompt}],
+                max_tokens=200,
+                timeout=15,
+            )
+            base_sms = response.choices[0].message.content.strip()
+        except Exception as e:
+            # never block dispatch on the LLM — fall back to a plain template
+            print(f"[Dispatch] SMS draft failed ({type(e).__name__}: {e}) — using template")
+            base_sms = (f"ROADSOS {category} emergency, severity {severity}/10 at {location['address']}. "
+                        f"Contact: {bystander['name']} {bystander['phone']}")
         print(f"[Dispatch] Base SMS drafted: {base_sms}")
 
         frontend_url = os.getenv("FRONTEND_URL", "http://localhost:3000")
