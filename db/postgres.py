@@ -139,11 +139,11 @@ async def query_services(category: str, lat: float, lng: float, limit: int = 3, 
     conn = await get_conn()
     rows = await conn.fetch("""
         SELECT *,
-            (6371 * acos(
+            (6371 * acos(LEAST(1, GREATEST(-1,
                 cos(radians($2)) * cos(radians(lat)) *
                 cos(radians(lng) - radians($3)) +
                 sin(radians($2)) * sin(radians(lat))
-            )) AS distance_km,
+            )))) AS distance_km,
             (CASE 
                 WHEN is_available AND current_load < capacity THEN 0
                 WHEN is_available AND current_load >= capacity THEN 1
