@@ -448,9 +448,11 @@
     }
     document.getElementById("errorBox").style.display = "none";
 
-    const name    = document.getElementById("name").value.trim();
-    const phone   = document.getElementById("phone").value.trim();
-    const address = document.getElementById("address").value.trim() || "Unknown";
+    // "|" is the SMS field separator — never let user input contain it
+    const clean   = v => v.replace(/\|/g, "/");
+    const name    = clean(document.getElementById("name").value.trim());
+    const phone   = clean(document.getElementById("phone").value.trim());
+    const address = clean(document.getElementById("address").value.trim()) || "Unknown";
 
     // compose pipe-separated message
     const coords  = lat && lng ? `${lat},${lng}` : "0,0";
