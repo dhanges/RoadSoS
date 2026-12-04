@@ -32,7 +32,6 @@ async def create_users_table():
     
     await conn.execute("CREATE INDEX IF NOT EXISTS idx_users_phone ON users(phone)")
     
-    print("✅ Users table created")
     await conn.close()
 
 

@@ -133,7 +133,6 @@ async def run(report_id: str) -> None:
                MCPServerStdio(params={"command": "python3", "args": [os.path.join(BASE_DIR, "mcp_servers/firstaid/server.py")]}) as firstaid_server:
         bystander_name, category, system_prompt = await init(report_id, db_server, firstaid_server)
         print(f"\n[FirstAid] Starting chat session for {bystander_name} — {category} incident")
-        print("[FirstAid] Type 'quit' to end session\n")
 
         while True:
             user_input = input(f"{bystander_name.split()[0]}: ").strip()
@@ -142,7 +141,6 @@ async def run(report_id: str) -> None:
                 continue
 
             if user_input.lower() == "quit":
-                print("[FirstAid] Session ended.")
                 break
 
             response = await chat_turn(
@@ -153,6 +151,5 @@ async def run(report_id: str) -> None:
                 firstaid_server=firstaid_server
             )
 
-            print(f"\nFirstAid Agent: {response}\n")
 
 

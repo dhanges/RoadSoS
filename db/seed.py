@@ -229,23 +229,6 @@ async def seed():
         VALUES ($1, $2, $3, $4, $5, $6, $7, $8)
     """, [(s["name"], s["category"], s["country"], s["lat"], s["lng"], s["phone"], s["is_available"], s["response_time"]) for s in SERVICES])
 
-    print(f"✅ Seeded {len(SERVICES)} services into Postgres")
-    await conn.close()
-
-    report_id = await create_report(FAKE_REPORT)
-    print(f"✅ Seeded fake report into MongoDB: {report_id}")
-
-    from postgres import query_services
-    results = await query_services("AMBULANCE", 30.9639, 76.5195, country="IN")
-    print("\nTop 3 AMBULANCE services near Ropar:")
-    for i, r in enumerate(results, 1):
-        print(f"  {i}. {r['name']} — {r['distance_km']:.2f}km — {r['response_time']}min")
-
-    results = await query_services("TOWING", 51.5074, -0.1278, country="GB")
-    print("\nTop 3 TOWING services near London:")
-    for i, r in enumerate(results, 1):
-        print(f"  {i}. {r['name']} — {r['distance_km']:.2f}km — {r['response_time']}min")
-
 
 if __name__ == "__main__":
     asyncio.run(seed())
