@@ -109,7 +109,6 @@ async def verify_otp_endpoint(req: VerifyOTPRequest, response: Response):
     await set_verified(req.phone)
     
     user = await get_user_by_phone(req.phone)
-    print(f"[Auth] is_admin from DB: {user.get('is_admin')} for {req.phone}")
     # Generate JWT
     token = create_jwt(user["id"], user["full_name"], user["phone"], user.get("is_admin", False))
     

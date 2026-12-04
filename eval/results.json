@@ -1,0 +1,5244 @@
+{
+  "generated_at": "2026-12-04T08:11:39.455532+00:00",
+  "args": {
+    "only": null,
+    "runs": 3,
+    "limit": null,
+    "points": 100,
+    "fallback_n": 10,
+    "seed": 42,
+    "keep_reports": false
+  },
+  "n_scenarios": 30,
+  "scenario_country_check": {
+    "T01": true,
+    "T02": true,
+    "T03": true,
+    "T04": true,
+    "T05": true,
+    "T06": true,
+    "T07": true,
+    "T08": true,
+    "F01": true,
+    "F02": true,
+    "F03": true,
+    "F04": true,
+    "F05": true,
+    "F06": true,
+    "H01": true,
+    "H02": true,
+    "H03": true,
+    "H04": true,
+    "H05": true,
+    "M01": true,
+    "M02": true,
+    "M03": true,
+    "M04": true,
+    "M05": true,
+    "P01": true,
+    "P02": true,
+    "P03": true,
+    "W01": true,
+    "W02": true,
+    "W03": true
+  },
+  "sms": {
+    "summary": {
+      "messages": 30,
+      "length_min": 79,
+      "length_median": 90.0,
+      "length_max": 103,
+      "over_160_chars": 0,
+      "parsed_correctly_pct": 100.0,
+      "pipe_in_address_cases": [
+        {
+          "id": "W03",
+          "sms": "ROADSOS|TRAUMA|NH-24 / Sector 62 exit, Noida|28.5355,77.3910|1|yes|no|RoadSOS Eval|+10000000000",
+          "parsed_ok": true,
+          "mismatched_fields": [],
+          "parsed": {
+            "category": "TRAUMA",
+            "address": "NH-24 / Sector 62 exit, Noida",
+            "lat": 28.5355,
+            "lng": 77.391,
+            "victims": "1",
+            "conscious": "yes",
+            "bleeding": "no",
+            "name": "RoadSOS Eval",
+            "phone": "+10000000000",
+            "country": "IN"
+          }
+        }
+      ],
+      "legacy_unsanitized_pipe_cases": [
+        {
+          "id": "W03",
+          "sms": "ROADSOS|TRAUMA|NH-24 | Sector 62 exit, Noida|28.5355,77.3910|1|yes|no|RoadSOS Eval|+10000000000",
+          "length": 95,
+          "parsed_ok": true,
+          "mismatched_fields": [],
+          "parsed": {
+            "category": "TRAUMA",
+            "address": "NH-24 / Sector 62 exit, Noida",
+            "lat": 28.5355,
+            "lng": 77.391,
+            "victims": "1",
+            "conscious": "yes",
+            "bleeding": "no",
+            "name": "RoadSOS Eval",
+            "phone": "+10000000000",
+            "country": "IN"
+          },
+          "address_contains_pipe": true,
+          "client_sanitized": false
+        }
+      ]
+    },
+    "scenarios": [
+      {
+        "id": "T01",
+        "sms": "ROADSOS|TRAUMA|Sector 17, Chandigarh|30.7333,76.7794|1|yes|no|RoadSOS Eval|+10000000000",
+        "length": 87,
+        "parsed_ok": true,
+        "mismatched_fields": [],
+        "parsed": {
+          "category": "TRAUMA",
+          "address": "Sector 17, Chandigarh",
+          "lat": 30.7333,
+          "lng": 76.7794,
+          "victims": "1",
+          "conscious": "yes",
+          "bleeding": "no",
+          "name": "RoadSOS Eval",
+          "phone": "+10000000000",
+          "country": "IN"
+        },
+        "address_contains_pipe": false,
+        "client_sanitized": true
+      },
+      {
+        "id": "T02",
+        "sms": "ROADSOS|TRAUMA|Western Express Highway, Mumbai|19.0760,72.8777|2-3|yes|no|RoadSOS Eval|+10000000000",
+        "length": 99,
+        "parsed_ok": true,
+        "mismatched_fields": [],
+        "parsed": {
+          "category": "TRAUMA",
+          "address": "Western Express Highway, Mumbai",
+          "lat": 19.076,
+          "lng": 72.8777,
+          "victims": "2-3",
+          "conscious": "yes",
+          "bleeding": "no",
+          "name": "RoadSOS Eval",
+          "phone": "+10000000000",
+          "country": "IN"
+        },
+        "address_contains_pipe": false,
+        "client_sanitized": true
+      },
+      {
+        "id": "T03",
+        "sms": "ROADSOS|TRAUMA|Trafalgar Square, London|51.5074,-0.1278|1|yes|no|RoadSOS Eval|+10000000000",
+        "length": 90,
+        "parsed_ok": true,
+        "mismatched_fields": [],
+        "parsed": {
+          "category": "TRAUMA",
+          "address": "Trafalgar Square, London",
+          "lat": 51.5074,
+          "lng": -0.1278,
+          "victims": "1",
+          "conscious": "yes",
+          "bleeding": "no",
+          "name": "RoadSOS Eval",
+          "phone": "+10000000000",
+          "country": "GB"
+        },
+        "address_contains_pipe": false,
+        "client_sanitized": true
+      },
+      {
+        "id": "T04",
+        "sms": "ROADSOS|TRAUMA|Broadway & Chambers St, New York|40.7128,-74.0060|1|yes|no|RoadSOS Eval|+10000000000",
+        "length": 99,
+        "parsed_ok": true,
+        "mismatched_fields": [],
+        "parsed": {
+          "category": "TRAUMA",
+          "address": "Broadway & Chambers St, New York",
+          "lat": 40.7128,
+          "lng": -74.006,
+          "victims": "1",
+          "conscious": "yes",
+          "bleeding": "no",
+          "name": "RoadSOS Eval",
+          "phone": "+10000000000",
+          "country": "US"
+        },
+        "address_contains_pipe": false,
+        "client_sanitized": true
+      },
+      {
+        "id": "T05",
+        "sms": "ROADSOS|TRAUMA|Sheikh Zayed Road, Dubai|25.2048,55.2708|2-3|yes|no|RoadSOS Eval|+10000000000",
+        "length": 92,
+        "parsed_ok": true,
+        "mismatched_fields": [],
+        "parsed": {
+          "category": "TRAUMA",
+          "address": "Sheikh Zayed Road, Dubai",
+          "lat": 25.2048,
+          "lng": 55.2708,
+          "victims": "2-3",
+          "conscious": "yes",
+          "bleeding": "no",
+          "name": "RoadSOS Eval",
+          "phone": "+10000000000",
+          "country": "AE"
+        },
+        "address_contains_pipe": false,
+        "client_sanitized": true
+      },
+      {
+        "id": "T06",
+        "sms": "ROADSOS|TRAUMA|MG Road, Bengaluru|12.9716,77.5946|1|yes|no|RoadSOS Eval|+10000000000",
+        "length": 84,
+        "parsed_ok": true,
+        "mismatched_fields": [],
+        "parsed": {
+          "category": "TRAUMA",
+          "address": "MG Road, Bengaluru",
+          "lat": 12.9716,
+          "lng": 77.5946,
+          "victims": "1",
+          "conscious": "yes",
+          "bleeding": "no",
+          "name": "RoadSOS Eval",
+          "phone": "+10000000000",
+          "country": "IN"
+        },
+        "address_contains_pipe": false,
+        "client_sanitized": true
+      },
+      {
+        "id": "T07",
+        "sms": "ROADSOS|TRAUMA|W Adams St & S Dearborn St, Chicago|41.8781,-87.6298|1|yes|yes|RoadSOS Eval|+10000000000",
+        "length": 103,
+        "parsed_ok": true,
+        "mismatched_fields": [],
+        "parsed": {
+          "category": "TRAUMA",
+          "address": "W Adams St & S Dearborn St, Chicago",
+          "lat": 41.8781,
+          "lng": -87.6298,
+          "victims": "1",
+          "conscious": "yes",
+          "bleeding": "yes",
+          "name": "RoadSOS Eval",
+          "phone": "+10000000000",
+          "country": "US"
+        },
+        "address_contains_pipe": false,
+        "client_sanitized": true
+      },
+      {
+        "id": "T08",
+        "sms": "ROADSOS|TRAUMA|Piccadilly Gardens, Manchester|53.4808,-2.2426|1|yes|no|RoadSOS Eval|+10000000000",
+        "length": 96,
+        "parsed_ok": true,
+        "mismatched_fields": [],
+        "parsed": {
+          "category": "TRAUMA",
+          "address": "Piccadilly Gardens, Manchester",
+          "lat": 53.4808,
+          "lng": -2.2426,
+          "victims": "1",
+          "conscious": "yes",
+          "bleeding": "no",
+          "name": "RoadSOS Eval",
+          "phone": "+10000000000",
+          "country": "GB"
+        },
+        "address_contains_pipe": false,
+        "client_sanitized": true
+      },
+      {
+        "id": "F01",
+        "sms": "ROADSOS|FIRE|Rajpath, New Delhi|28.6139,77.2090|1|yes|no|RoadSOS Eval|+10000000000",
+        "length": 82,
+        "parsed_ok": true,
+        "mismatched_fields": [],
+        "parsed": {
+          "category": "FIRE",
+          "address": "Rajpath, New Delhi",
+          "lat": 28.6139,
+          "lng": 77.209,
+          "victims": "1",
+          "conscious": "yes",
+          "bleeding": "no",
+          "name": "RoadSOS Eval",
+          "phone": "+10000000000",
+          "country": "IN"
+        },
+        "address_contains_pipe": false,
+        "client_sanitized": true
+      },
+      {
+        "id": "F02",
+        "sms": "ROADSOS|FIRE|Main St, Downtown Houston|29.7604,-95.3698|1|yes|no|RoadSOS Eval|+10000000000",
+        "length": 90,
+        "parsed_ok": true,
+        "mismatched_fields": [],
+        "parsed": {
+          "category": "FIRE",
+          "address": "Main St, Downtown Houston",
+          "lat": 29.7604,
+          "lng": -95.3698,
+          "victims": "1",
+          "conscious": "yes",
+          "bleeding": "no",
+          "name": "RoadSOS Eval",
+          "phone": "+10000000000",
+          "country": "US"
+        },
+        "address_contains_pipe": false,
+        "client_sanitized": true
+      },
+      {
+        "id": "F03",
+        "sms": "ROADSOS|FIRE|Victoria Square, Birmingham|52.4862,-1.8904|1|yes|no|RoadSOS Eval|+10000000000",
+        "length": 91,
+        "parsed_ok": true,
+        "mismatched_fields": [],
+        "parsed": {
+          "category": "FIRE",
+          "address": "Victoria Square, Birmingham",
+          "lat": 52.4862,
+          "lng": -1.8904,
+          "victims": "1",
+          "conscious": "yes",
+          "bleeding": "no",
+          "name": "RoadSOS Eval",
+          "phone": "+10000000000",
+          "country": "GB"
+        },
+        "address_contains_pipe": false,
+        "client_sanitized": true
+      },
+      {
+        "id": "F04",
+        "sms": "ROADSOS|FIRE|Corniche Road, Abu Dhabi|24.4539,54.3773|1|yes|no|RoadSOS Eval|+10000000000",
+        "length": 88,
+        "parsed_ok": true,
+        "mismatched_fields": [],
+        "parsed": {
+          "category": "FIRE",
+          "address": "Corniche Road, Abu Dhabi",
+          "lat": 24.4539,
+          "lng": 54.3773,
+          "victims": "1",
+          "conscious": "yes",
+          "bleeding": "no",
+          "name": "RoadSOS Eval",
+          "phone": "+10000000000",
+          "country": "AE"
+        },
+        "address_contains_pipe": false,
+        "client_sanitized": true
+      },
+      {
+        "id": "F05",
+        "sms": "ROADSOS|TRAUMA|Abids Road, Hyderabad|17.3850,78.4867|1|yes|no|RoadSOS Eval|+10000000000",
+        "length": 87,
+        "parsed_ok": true,
+        "mismatched_fields": [],
+        "parsed": {
+          "category": "TRAUMA",
+          "address": "Abids Road, Hyderabad",
+          "lat": 17.385,
+          "lng": 78.4867,
+          "victims": "1",
+          "conscious": "yes",
+          "bleeding": "no",
+          "name": "RoadSOS Eval",
+          "phone": "+10000000000",
+          "country": "IN"
+        },
+        "address_contains_pipe": false,
+        "client_sanitized": true
+      },
+      {
+        "id": "F06",
+        "sms": "ROADSOS|FIRE|N Spring St, Los Angeles|34.0522,-118.2437|1|yes|no|RoadSOS Eval|+10000000000",
+        "length": 90,
+        "parsed_ok": true,
+        "mismatched_fields": [],
+        "parsed": {
+          "category": "FIRE",
+          "address": "N Spring St, Los Angeles",
+          "lat": 34.0522,
+          "lng": -118.2437,
+          "victims": "1",
+          "conscious": "yes",
+          "bleeding": "no",
+          "name": "RoadSOS Eval",
+          "phone": "+10000000000",
+          "country": "US"
+        },
+        "address_contains_pipe": false,
+        "client_sanitized": true
+      },
+      {
+        "id": "H01",
+        "sms": "ROADSOS|THREAT|Esplanade, Kolkata|22.5726,88.3639|1|yes|no|RoadSOS Eval|+10000000000",
+        "length": 84,
+        "parsed_ok": true,
+        "mismatched_fields": [],
+        "parsed": {
+          "category": "THREAT",
+          "address": "Esplanade, Kolkata",
+          "lat": 22.5726,
+          "lng": 88.3639,
+          "victims": "1",
+          "conscious": "yes",
+          "bleeding": "no",
+          "name": "RoadSOS Eval",
+          "phone": "+10000000000",
+          "country": "IN"
+        },
+        "address_contains_pipe": false,
+        "client_sanitized": true
+      },
+      {
+        "id": "H02",
+        "sms": "ROADSOS|THREAT|W Washington St, Phoenix|33.4484,-112.0740|1|yes|no|RoadSOS Eval|+10000000000",
+        "length": 92,
+        "parsed_ok": true,
+        "mismatched_fields": [],
+        "parsed": {
+          "category": "THREAT",
+          "address": "W Washington St, Phoenix",
+          "lat": 33.4484,
+          "lng": -112.074,
+          "victims": "1",
+          "conscious": "yes",
+          "bleeding": "no",
+          "name": "RoadSOS Eval",
+          "phone": "+10000000000",
+          "country": "US"
+        },
+        "address_contains_pipe": false,
+        "client_sanitized": true
+      },
+      {
+        "id": "H03",
+        "sms": "ROADSOS|THREAT|Princes Street, Edinburgh|55.9533,-3.1883|1|yes|no|RoadSOS Eval|+10000000000",
+        "length": 91,
+        "parsed_ok": true,
+        "mismatched_fields": [],
+        "parsed": {
+          "category": "THREAT",
+          "address": "Princes Street, Edinburgh",
+          "lat": 55.9533,
+          "lng": -3.1883,
+          "victims": "1",
+          "conscious": "yes",
+          "bleeding": "no",
+          "name": "RoadSOS Eval",
+          "phone": "+10000000000",
+          "country": "GB"
+        },
+        "address_contains_pipe": false,
+        "client_sanitized": true
+      },
+      {
+        "id": "H04",
+        "sms": "ROADSOS|THREAT|Al Wahda Street, Sharjah|25.3573,55.3910|1|yes|no|RoadSOS Eval|+10000000000",
+        "length": 90,
+        "parsed_ok": true,
+        "mismatched_fields": [],
+        "parsed": {
+          "category": "THREAT",
+          "address": "Al Wahda Street, Sharjah",
+          "lat": 25.3573,
+          "lng": 55.391,
+          "victims": "1",
+          "conscious": "yes",
+          "bleeding": "no",
+          "name": "RoadSOS Eval",
+          "phone": "+10000000000",
+          "country": "AE"
+        },
+        "address_contains_pipe": false,
+        "client_sanitized": true
+      },
+      {
+        "id": "H05",
+        "sms": "ROADSOS|THREAT|MI Road, Jaipur|26.9124,75.7873|1|yes|no|RoadSOS Eval|+10000000000",
+        "length": 81,
+        "parsed_ok": true,
+        "mismatched_fields": [],
+        "parsed": {
+          "category": "THREAT",
+          "address": "MI Road, Jaipur",
+          "lat": 26.9124,
+          "lng": 75.7873,
+          "victims": "1",
+          "conscious": "yes",
+          "bleeding": "no",
+          "name": "RoadSOS Eval",
+          "phone": "+10000000000",
+          "country": "IN"
+        },
+        "address_contains_pipe": false,
+        "client_sanitized": true
+      },
+      {
+        "id": "M01",
+        "sms": "ROADSOS|MULTI|Shivajinagar, Pune|18.5204,73.8567|4+|no|yes|RoadSOS Eval|+10000000000",
+        "length": 84,
+        "parsed_ok": true,
+        "mismatched_fields": [],
+        "parsed": {
+          "category": "MULTI",
+          "address": "Shivajinagar, Pune",
+          "lat": 18.5204,
+          "lng": 73.8567,
+          "victims": "4+",
+          "conscious": "no",
+          "bleeding": "yes",
+          "name": "RoadSOS Eval",
+          "phone": "+10000000000",
+          "country": "IN"
+        },
+        "address_contains_pipe": false,
+        "client_sanitized": true
+      },
+      {
+        "id": "M02",
+        "sms": "ROADSOS|MULTI|Westminster Bridge Road, London|51.4995,-0.1248|2-3|yes|yes|RoadSOS Eval|+10000000000",
+        "length": 99,
+        "parsed_ok": true,
+        "mismatched_fields": [],
+        "parsed": {
+          "category": "MULTI",
+          "address": "Westminster Bridge Road, London",
+          "lat": 51.4995,
+          "lng": -0.1248,
+          "victims": "2-3",
+          "conscious": "yes",
+          "bleeding": "yes",
+          "name": "RoadSOS Eval",
+          "phone": "+10000000000",
+          "country": "GB"
+        },
+        "address_contains_pipe": false,
+        "client_sanitized": true
+      },
+      {
+        "id": "M03",
+        "sms": "ROADSOS|TRAUMA|NH-48, Gurugram|28.4595,77.0266|4+|yes|yes|RoadSOS Eval|+10000000000",
+        "length": 83,
+        "parsed_ok": true,
+        "mismatched_fields": [],
+        "parsed": {
+          "category": "TRAUMA",
+          "address": "NH-48, Gurugram",
+          "lat": 28.4595,
+          "lng": 77.0266,
+          "victims": "4+",
+          "conscious": "yes",
+          "bleeding": "yes",
+          "name": "RoadSOS Eval",
+          "phone": "+10000000000",
+          "country": "IN"
+        },
+        "address_contains_pipe": false,
+        "client_sanitized": true
+      },
+      {
+        "id": "M04",
+        "sms": "ROADSOS|TRAUMA|Times Square, New York|40.7580,-73.9855|4+|yes|no|RoadSOS Eval|+10000000000",
+        "length": 90,
+        "parsed_ok": true,
+        "mismatched_fields": [],
+        "parsed": {
+          "category": "TRAUMA",
+          "address": "Times Square, New York",
+          "lat": 40.758,
+          "lng": -73.9855,
+          "victims": "4+",
+          "conscious": "yes",
+          "bleeding": "no",
+          "name": "RoadSOS Eval",
+          "phone": "+10000000000",
+          "country": "US"
+        },
+        "address_contains_pipe": false,
+        "client_sanitized": true
+      },
+      {
+        "id": "M05",
+        "sms": "ROADSOS|FIRE|Downtown Boulevard, Dubai|25.1972,55.2744|2-3|no|yes|RoadSOS Eval|+10000000000",
+        "length": 91,
+        "parsed_ok": true,
+        "mismatched_fields": [],
+        "parsed": {
+          "category": "FIRE",
+          "address": "Downtown Boulevard, Dubai",
+          "lat": 25.1972,
+          "lng": 55.2744,
+          "victims": "2-3",
+          "conscious": "no",
+          "bleeding": "yes",
+          "name": "RoadSOS Eval",
+          "phone": "+10000000000",
+          "country": "AE"
+        },
+        "address_contains_pipe": false,
+        "client_sanitized": true
+      },
+      {
+        "id": "P01",
+        "sms": "ROADSOS|TRAUMA|Ferozepur Road, Ludhiana|30.9010,75.8573|1|no|yes|RoadSOS Eval|+10000000000",
+        "length": 90,
+        "parsed_ok": true,
+        "mismatched_fields": [],
+        "parsed": {
+          "category": "TRAUMA",
+          "address": "Ferozepur Road, Ludhiana",
+          "lat": 30.901,
+          "lng": 75.8573,
+          "victims": "1",
+          "conscious": "no",
+          "bleeding": "yes",
+          "name": "RoadSOS Eval",
+          "phone": "+10000000000",
+          "country": "IN"
+        },
+        "address_contains_pipe": false,
+        "client_sanitized": true
+      },
+      {
+        "id": "P02",
+        "sms": "ROADSOS|TRAUMA|Anna Salai, Chennai|13.0827,80.2707|1|no|yes|RoadSOS Eval|+10000000000",
+        "length": 85,
+        "parsed_ok": true,
+        "mismatched_fields": [],
+        "parsed": {
+          "category": "TRAUMA",
+          "address": "Anna Salai, Chennai",
+          "lat": 13.0827,
+          "lng": 80.2707,
+          "victims": "1",
+          "conscious": "no",
+          "bleeding": "yes",
+          "name": "RoadSOS Eval",
+          "phone": "+10000000000",
+          "country": "IN"
+        },
+        "address_contains_pipe": false,
+        "client_sanitized": true
+      },
+      {
+        "id": "P03",
+        "sms": "ROADSOS|TRAUMA|S Main St, Los Angeles|34.0407,-118.2468|1|no|yes|RoadSOS Eval|+10000000000",
+        "length": 90,
+        "parsed_ok": true,
+        "mismatched_fields": [],
+        "parsed": {
+          "category": "TRAUMA",
+          "address": "S Main St, Los Angeles",
+          "lat": 34.0407,
+          "lng": -118.2468,
+          "victims": "1",
+          "conscious": "no",
+          "bleeding": "yes",
+          "name": "RoadSOS Eval",
+          "phone": "+10000000000",
+          "country": "US"
+        },
+        "address_contains_pipe": false,
+        "client_sanitized": true
+      },
+      {
+        "id": "W01",
+        "sms": "ROADSOS|TRAUMA|NH-205, Ropar|30.9639,76.5195|1|yes|no|RoadSOS Eval|+10000000000",
+        "length": 79,
+        "parsed_ok": true,
+        "mismatched_fields": [],
+        "parsed": {
+          "category": "TRAUMA",
+          "address": "NH-205, Ropar",
+          "lat": 30.9639,
+          "lng": 76.5195,
+          "victims": "1",
+          "conscious": "yes",
+          "bleeding": "no",
+          "name": "RoadSOS Eval",
+          "phone": "+10000000000",
+          "country": "IN"
+        },
+        "address_contains_pipe": false,
+        "client_sanitized": true
+      },
+      {
+        "id": "W02",
+        "sms": "ROADSOS|TRAUMA|Holloway Circus, Birmingham|52.4800,-1.9000|1|yes|no|RoadSOS Eval|+10000000000",
+        "length": 93,
+        "parsed_ok": true,
+        "mismatched_fields": [],
+        "parsed": {
+          "category": "TRAUMA",
+          "address": "Holloway Circus, Birmingham",
+          "lat": 52.48,
+          "lng": -1.9,
+          "victims": "1",
+          "conscious": "yes",
+          "bleeding": "no",
+          "name": "RoadSOS Eval",
+          "phone": "+10000000000",
+          "country": "GB"
+        },
+        "address_contains_pipe": false,
+        "client_sanitized": true
+      },
+      {
+        "id": "W03",
+        "sms": "ROADSOS|TRAUMA|NH-24 / Sector 62 exit, Noida|28.5355,77.3910|1|yes|no|RoadSOS Eval|+10000000000",
+        "length": 95,
+        "parsed_ok": true,
+        "mismatched_fields": [],
+        "parsed": {
+          "category": "TRAUMA",
+          "address": "NH-24 / Sector 62 exit, Noida",
+          "lat": 28.5355,
+          "lng": 77.391,
+          "victims": "1",
+          "conscious": "yes",
+          "bleeding": "no",
+          "name": "RoadSOS Eval",
+          "phone": "+10000000000",
+          "country": "IN"
+        },
+        "address_contains_pipe": true,
+        "client_sanitized": true
+      }
+    ]
+  },
+  "ranking": {
+    "summary": {
+      "points": 100,
+      "seed": 42,
+      "categories_sampled": [
+        "AMBULANCE",
+        "FIRE",
+        "POLICE",
+        "TOWING"
+      ],
+      "top1_id_match_pct": 100.0,
+      "top1_match_within_1m_pct": 100.0,
+      "points_with_no_service_in_country_category": 0,
+      "points_with_results": 100,
+      "correct_country_pct_of_results": 100.0,
+      "points_outside_known_countries": 0
+    },
+    "points": [
+      {
+        "lat": 53.383399,
+        "lng": -2.127535,
+        "category": "FIRE",
+        "point_country": "GB",
+        "db_top": {
+          "id": "1fe56469-175f-492f-8443-7412b2fd4844",
+          "name": "Manchester Fire Station",
+          "country": "GB",
+          "distance_km": 12.6199
+        },
+        "brute_top": {
+          "id": "1fe56469-175f-492f-8443-7412b2fd4844",
+          "name": "Manchester Fire Station",
+          "country": "GB",
+          "distance_km": 12.6199
+        },
+        "id_match": true,
+        "match_within_1m": true,
+        "db_top_country_correct": true
+      },
+      {
+        "lat": 24.391861,
+        "lng": 54.280749,
+        "category": "AMBULANCE",
+        "point_country": "AE",
+        "db_top": {
+          "id": "6ff335df-43f3-4d1d-8562-76e71d01413e",
+          "name": "Abu Dhabi Ambulance",
+          "country": "AE",
+          "distance_km": 11.9643
+        },
+        "brute_top": {
+          "id": "6ff335df-43f3-4d1d-8562-76e71d01413e",
+          "name": "Abu Dhabi Ambulance",
+          "country": "AE",
+          "distance_km": 11.9643
+        },
+        "id_match": true,
+        "match_within_1m": true,
+        "db_top_country_correct": true
+      },
+      {
+        "lat": 41.876577,
+        "lng": -87.741061,
+        "category": "FIRE",
+        "point_country": "US",
+        "db_top": {
+          "id": "af62cf9c-b2c2-413a-abbe-59dab9479327",
+          "name": "CFD Engine Company 1",
+          "country": "US",
+          "distance_km": 9.2792
+        },
+        "brute_top": {
+          "id": "af62cf9c-b2c2-413a-abbe-59dab9479327",
+          "name": "CFD Engine Company 1",
+          "country": "US",
+          "distance_km": 9.2792
+        },
+        "id_match": true,
+        "match_within_1m": true,
+        "db_top_country_correct": true
+      },
+      {
+        "lat": 24.501607,
+        "lng": 54.257961,
+        "category": "FIRE",
+        "point_country": "AE",
+        "db_top": {
+          "id": "643fbf13-a74d-48eb-b55a-097dc11ff047",
+          "name": "Abu Dhabi Civil Defence",
+          "country": "AE",
+          "distance_km": 11.0214
+        },
+        "brute_top": {
+          "id": "643fbf13-a74d-48eb-b55a-097dc11ff047",
+          "name": "Abu Dhabi Civil Defence",
+          "country": "AE",
+          "distance_km": 11.0214
+        },
+        "id_match": true,
+        "match_within_1m": true,
+        "db_top_country_correct": true
+      },
+      {
+        "lat": 56.060397,
+        "lng": -3.224144,
+        "category": "TOWING",
+        "point_country": "GB",
+        "db_top": {
+          "id": "ad17f874-e580-4e2f-905a-2c9cda6177e5",
+          "name": "Edinburgh Recovery Services",
+          "country": "GB",
+          "distance_km": 12.1516
+        },
+        "brute_top": {
+          "id": "ad17f874-e580-4e2f-905a-2c9cda6177e5",
+          "name": "Edinburgh Recovery Services",
+          "country": "GB",
+          "distance_km": 12.1516
+        },
+        "id_match": true,
+        "match_within_1m": true,
+        "db_top_country_correct": true
+      },
+      {
+        "lat": 41.833457,
+        "lng": -87.48921,
+        "category": "FIRE",
+        "point_country": "US",
+        "db_top": {
+          "id": "af62cf9c-b2c2-413a-abbe-59dab9479327",
+          "name": "CFD Engine Company 1",
+          "country": "US",
+          "distance_km": 12.5925
+        },
+        "brute_top": {
+          "id": "af62cf9c-b2c2-413a-abbe-59dab9479327",
+          "name": "CFD Engine Company 1",
+          "country": "US",
+          "distance_km": 12.5925
+        },
+        "id_match": true,
+        "match_within_1m": true,
+        "db_top_country_correct": true
+      },
+      {
+        "lat": 30.952075,
+        "lng": 76.396644,
+        "category": "POLICE",
+        "point_country": "IN",
+        "db_top": {
+          "id": "a5f2ee86-18c4-44ee-80b6-898fd26eda6f",
+          "name": "Chandigarh Police Sector 3",
+          "country": "IN",
+          "distance_km": 44.3985
+        },
+        "brute_top": {
+          "id": "a5f2ee86-18c4-44ee-80b6-898fd26eda6f",
+          "name": "Chandigarh Police Sector 3",
+          "country": "IN",
+          "distance_km": 44.3985
+        },
+        "id_match": true,
+        "match_within_1m": true,
+        "db_top_country_correct": true
+      },
+      {
+        "lat": 18.377824,
+        "lng": 73.779015,
+        "category": "POLICE",
+        "point_country": "IN",
+        "db_top": {
+          "id": "a3cc787b-f78b-4f47-8f6e-3d1586a9a1d9",
+          "name": "Pune City Police",
+          "country": "IN",
+          "distance_km": 17.7392
+        },
+        "brute_top": {
+          "id": "a3cc787b-f78b-4f47-8f6e-3d1586a9a1d9",
+          "name": "Pune City Police",
+          "country": "IN",
+          "distance_km": 17.7392
+        },
+        "id_match": true,
+        "match_within_1m": true,
+        "db_top_country_correct": true
+      },
+      {
+        "lat": 51.429356,
+        "lng": -0.236965,
+        "category": "TOWING",
+        "point_country": "GB",
+        "db_top": {
+          "id": "c6274468-780d-44a8-bc51-b475bbeade08",
+          "name": "AA Roadside Recovery London",
+          "country": "GB",
+          "distance_km": 9.5185
+        },
+        "brute_top": {
+          "id": "c6274468-780d-44a8-bc51-b475bbeade08",
+          "name": "AA Roadside Recovery London",
+          "country": "GB",
+          "distance_km": 9.5185
+        },
+        "id_match": true,
+        "match_within_1m": true,
+        "db_top_country_correct": true
+      },
+      {
+        "lat": 33.987448,
+        "lng": -118.073311,
+        "category": "AMBULANCE",
+        "point_country": "US",
+        "db_top": {
+          "id": "c5b2d141-7aa5-4757-b394-cb60b4daa9f7",
+          "name": "LAFD EMS Division",
+          "country": "US",
+          "distance_km": 17.2755
+        },
+        "brute_top": {
+          "id": "c5b2d141-7aa5-4757-b394-cb60b4daa9f7",
+          "name": "LAFD EMS Division",
+          "country": "US",
+          "distance_km": 17.2755
+        },
+        "id_match": true,
+        "match_within_1m": true,
+        "db_top_country_correct": true
+      },
+      {
+        "lat": 40.637953,
+        "lng": -73.961408,
+        "category": "POLICE",
+        "point_country": "US",
+        "db_top": {
+          "id": "723f7e9c-4e56-42e0-8a8d-3f28474994f0",
+          "name": "NYPD Midtown North",
+          "country": "US",
+          "distance_km": 13.7944
+        },
+        "brute_top": {
+          "id": "723f7e9c-4e56-42e0-8a8d-3f28474994f0",
+          "name": "NYPD Midtown North",
+          "country": "US",
+          "distance_km": 13.7944
+        },
+        "id_match": true,
+        "match_within_1m": true,
+        "db_top_country_correct": true
+      },
+      {
+        "lat": 40.707687,
+        "lng": -74.129133,
+        "category": "FIRE",
+        "point_country": "US",
+        "db_top": {
+          "id": "4a63fa0c-dff3-4dee-8840-64a20b7a0785",
+          "name": "FDNY Engine Company 1",
+          "country": "US",
+          "distance_km": 10.402
+        },
+        "brute_top": {
+          "id": "4a63fa0c-dff3-4dee-8840-64a20b7a0785",
+          "name": "FDNY Engine Company 1",
+          "country": "US",
+          "distance_km": 10.402
+        },
+        "id_match": true,
+        "match_within_1m": true,
+        "db_top_country_correct": true
+      },
+      {
+        "lat": 28.645566,
+        "lng": 77.106595,
+        "category": "AMBULANCE",
+        "point_country": "IN",
+        "db_top": {
+          "id": "75930e36-78de-4f98-b926-a05fd75e4d1d",
+          "name": "Delhi Ambulance Network",
+          "country": "IN",
+          "distance_km": 10.5968
+        },
+        "brute_top": {
+          "id": "75930e36-78de-4f98-b926-a05fd75e4d1d",
+          "name": "Delhi Ambulance Network",
+          "country": "IN",
+          "distance_km": 10.5968
+        },
+        "id_match": true,
+        "match_within_1m": true,
+        "db_top_country_correct": true
+      },
+      {
+        "lat": 30.633392,
+        "lng": 76.840705,
+        "category": "POLICE",
+        "point_country": "IN",
+        "db_top": {
+          "id": "a5f2ee86-18c4-44ee-80b6-898fd26eda6f",
+          "name": "Chandigarh Police Sector 3",
+          "country": "IN",
+          "distance_km": 13.2622
+        },
+        "brute_top": {
+          "id": "a5f2ee86-18c4-44ee-80b6-898fd26eda6f",
+          "name": "Chandigarh Police Sector 3",
+          "country": "IN",
+          "distance_km": 13.2622
+        },
+        "id_match": true,
+        "match_within_1m": true,
+        "db_top_country_correct": true
+      },
+      {
+        "lat": 19.061054,
+        "lng": 72.812852,
+        "category": "POLICE",
+        "point_country": "IN",
+        "db_top": {
+          "id": "ac09bb0c-2e19-466c-a986-3ba8a6645225",
+          "name": "Colaba Police Station",
+          "country": "IN",
+          "distance_km": 17.1645
+        },
+        "brute_top": {
+          "id": "ac09bb0c-2e19-466c-a986-3ba8a6645225",
+          "name": "Colaba Police Station",
+          "country": "IN",
+          "distance_km": 17.1645
+        },
+        "id_match": true,
+        "match_within_1m": true,
+        "db_top_country_correct": true
+      },
+      {
+        "lat": 55.871421,
+        "lng": -3.159507,
+        "category": "FIRE",
+        "point_country": "GB",
+        "db_top": {
+          "id": "f95cc5fd-0c3a-40d5-b8b1-02999ac30d66",
+          "name": "Edinburgh Fire Station",
+          "country": "GB",
+          "distance_km": 8.9419
+        },
+        "brute_top": {
+          "id": "f95cc5fd-0c3a-40d5-b8b1-02999ac30d66",
+          "name": "Edinburgh Fire Station",
+          "country": "GB",
+          "distance_km": 8.9419
+        },
+        "id_match": true,
+        "match_within_1m": true,
+        "db_top_country_correct": true
+      },
+      {
+        "lat": 19.088678,
+        "lng": 72.830984,
+        "category": "FIRE",
+        "point_country": "IN",
+        "db_top": {
+          "id": "1844798d-edab-45b0-9264-167ed34c93f8",
+          "name": "Mumbai Fire Brigade HQ",
+          "country": "IN",
+          "distance_km": 13.7965
+        },
+        "brute_top": {
+          "id": "1844798d-edab-45b0-9264-167ed34c93f8",
+          "name": "Mumbai Fire Brigade HQ",
+          "country": "IN",
+          "distance_km": 13.7965
+        },
+        "id_match": true,
+        "match_within_1m": true,
+        "db_top_country_correct": true
+      },
+      {
+        "lat": 28.702856,
+        "lng": 77.2828,
+        "category": "FIRE",
+        "point_country": "IN",
+        "db_top": {
+          "id": "8042a0f4-a8bd-4d41-8659-2d04e986a7e2",
+          "name": "Delhi Fire Service Central",
+          "country": "IN",
+          "distance_km": 10.3937
+        },
+        "brute_top": {
+          "id": "8042a0f4-a8bd-4d41-8659-2d04e986a7e2",
+          "name": "Delhi Fire Service Central",
+          "country": "IN",
+          "distance_km": 10.3937
+        },
+        "id_match": true,
+        "match_within_1m": true,
+        "db_top_country_correct": true
+      },
+      {
+        "lat": 13.091514,
+        "lng": 77.570349,
+        "category": "AMBULANCE",
+        "point_country": "IN",
+        "db_top": {
+          "id": "fdc1b5dd-2330-4093-bf66-11c16cfb5071",
+          "name": "Bangalore Ambulance Service",
+          "country": "IN",
+          "distance_km": 13.5902
+        },
+        "brute_top": {
+          "id": "fdc1b5dd-2330-4093-bf66-11c16cfb5071",
+          "name": "Bangalore Ambulance Service",
+          "country": "IN",
+          "distance_km": 13.5902
+        },
+        "id_match": true,
+        "match_within_1m": true,
+        "db_top_country_correct": true
+      },
+      {
+        "lat": 22.723941,
+        "lng": 88.420154,
+        "category": "POLICE",
+        "point_country": "IN",
+        "db_top": {
+          "id": "5cf73902-d664-4c1b-86a1-429809ea614f",
+          "name": "Kolkata Police HQ",
+          "country": "IN",
+          "distance_km": 18.1965
+        },
+        "brute_top": {
+          "id": "5cf73902-d664-4c1b-86a1-429809ea614f",
+          "name": "Kolkata Police HQ",
+          "country": "IN",
+          "distance_km": 18.1965
+        },
+        "id_match": true,
+        "match_within_1m": true,
+        "db_top_country_correct": true
+      },
+      {
+        "lat": 22.646632,
+        "lng": 88.36869,
+        "category": "TOWING",
+        "point_country": "IN",
+        "db_top": {
+          "id": "edc63c2f-d0b9-413c-af6d-39838b4cc3d3",
+          "name": "Kolkata Towing Services",
+          "country": "IN",
+          "distance_km": 8.2016
+        },
+        "brute_top": {
+          "id": "edc63c2f-d0b9-413c-af6d-39838b4cc3d3",
+          "name": "Kolkata Towing Services",
+          "country": "IN",
+          "distance_km": 8.2016
+        },
+        "id_match": true,
+        "match_within_1m": true,
+        "db_top_country_correct": true
+      },
+      {
+        "lat": 19.029464,
+        "lng": 72.723988,
+        "category": "POLICE",
+        "point_country": "IN",
+        "db_top": {
+          "id": "ac09bb0c-2e19-466c-a986-3ba8a6645225",
+          "name": "Colaba Police Station",
+          "country": "IN",
+          "distance_km": 16.6534
+        },
+        "brute_top": {
+          "id": "ac09bb0c-2e19-466c-a986-3ba8a6645225",
+          "name": "Colaba Police Station",
+          "country": "IN",
+          "distance_km": 16.6534
+        },
+        "id_match": true,
+        "match_within_1m": true,
+        "db_top_country_correct": true
+      },
+      {
+        "lat": 41.87853,
+        "lng": -87.57494,
+        "category": "POLICE",
+        "point_country": "US",
+        "db_top": {
+          "id": "83e066fe-a4ba-47db-9567-eaffa8f26974",
+          "name": "CPD District 1",
+          "country": "US",
+          "distance_km": 4.3959
+        },
+        "brute_top": {
+          "id": "83e066fe-a4ba-47db-9567-eaffa8f26974",
+          "name": "CPD District 1",
+          "country": "US",
+          "distance_km": 4.3959
+        },
+        "id_match": true,
+        "match_within_1m": true,
+        "db_top_country_correct": true
+      },
+      {
+        "lat": 24.649198,
+        "lng": 54.2915,
+        "category": "TOWING",
+        "point_country": "AE",
+        "db_top": {
+          "id": "1a076304-d9e1-4599-a16c-7c2de45e9aee",
+          "name": "Abu Dhabi Towing Authority",
+          "country": "AE",
+          "distance_km": 22.4861
+        },
+        "brute_top": {
+          "id": "1a076304-d9e1-4599-a16c-7c2de45e9aee",
+          "name": "Abu Dhabi Towing Authority",
+          "country": "AE",
+          "distance_km": 22.4861
+        },
+        "id_match": true,
+        "match_within_1m": true,
+        "db_top_country_correct": true
+      },
+      {
+        "lat": 17.476735,
+        "lng": 78.608331,
+        "category": "FIRE",
+        "point_country": "IN",
+        "db_top": {
+          "id": "a1fea72d-771a-4ea8-810f-02c1d8a0ddc4",
+          "name": "Hyderabad Fire Station",
+          "country": "IN",
+          "distance_km": 15.8305
+        },
+        "brute_top": {
+          "id": "a1fea72d-771a-4ea8-810f-02c1d8a0ddc4",
+          "name": "Hyderabad Fire Station",
+          "country": "IN",
+          "distance_km": 15.8305
+        },
+        "id_match": true,
+        "match_within_1m": true,
+        "db_top_country_correct": true
+      },
+      {
+        "lat": 53.397995,
+        "lng": -2.145856,
+        "category": "AMBULANCE",
+        "point_country": "GB",
+        "db_top": {
+          "id": "252dd93d-8f3c-4a1a-8c81-0eff09c03b3e",
+          "name": "NWAS Manchester Ambulance",
+          "country": "GB",
+          "distance_km": 11.2178
+        },
+        "brute_top": {
+          "id": "252dd93d-8f3c-4a1a-8c81-0eff09c03b3e",
+          "name": "NWAS Manchester Ambulance",
+          "country": "GB",
+          "distance_km": 11.2178
+        },
+        "id_match": true,
+        "match_within_1m": true,
+        "db_top_country_correct": true
+      },
+      {
+        "lat": 30.664486,
+        "lng": 76.948836,
+        "category": "POLICE",
+        "point_country": "IN",
+        "db_top": {
+          "id": "a5f2ee86-18c4-44ee-80b6-898fd26eda6f",
+          "name": "Chandigarh Police Sector 3",
+          "country": "IN",
+          "distance_km": 17.2763
+        },
+        "brute_top": {
+          "id": "a5f2ee86-18c4-44ee-80b6-898fd26eda6f",
+          "name": "Chandigarh Police Sector 3",
+          "country": "IN",
+          "distance_km": 17.2763
+        },
+        "id_match": true,
+        "match_within_1m": true,
+        "db_top_country_correct": true
+      },
+      {
+        "lat": 40.808234,
+        "lng": -74.146556,
+        "category": "AMBULANCE",
+        "point_country": "US",
+        "db_top": {
+          "id": "dea3b24a-23aa-4461-a60f-29e65d0106b5",
+          "name": "FDNY EMS Manhattan",
+          "country": "US",
+          "distance_km": 15.8982
+        },
+        "brute_top": {
+          "id": "dea3b24a-23aa-4461-a60f-29e65d0106b5",
+          "name": "FDNY EMS Manhattan",
+          "country": "US",
+          "distance_km": 15.8982
+        },
+        "id_match": true,
+        "match_within_1m": true,
+        "db_top_country_correct": true
+      },
+      {
+        "lat": 34.175263,
+        "lng": -118.11942,
+        "category": "POLICE",
+        "point_country": "US",
+        "db_top": {
+          "id": "94c58b47-f3ff-4821-8293-0c1e0ca1fe21",
+          "name": "LAPD Central Division",
+          "country": "US",
+          "distance_km": 18.3786
+        },
+        "brute_top": {
+          "id": "94c58b47-f3ff-4821-8293-0c1e0ca1fe21",
+          "name": "LAPD Central Division",
+          "country": "US",
+          "distance_km": 18.3786
+        },
+        "id_match": true,
+        "match_within_1m": true,
+        "db_top_country_correct": true
+      },
+      {
+        "lat": 18.83805,
+        "lng": 72.697447,
+        "category": "AMBULANCE",
+        "point_country": "IN",
+        "db_top": {
+          "id": "80164206-c48c-4573-a6e0-b468331d22b5",
+          "name": "KEM Hospital Ambulance",
+          "country": "IN",
+          "distance_km": 23.7464
+        },
+        "brute_top": {
+          "id": "80164206-c48c-4573-a6e0-b468331d22b5",
+          "name": "KEM Hospital Ambulance",
+          "country": "IN",
+          "distance_km": 23.7464
+        },
+        "id_match": true,
+        "match_within_1m": true,
+        "db_top_country_correct": true
+      },
+      {
+        "lat": 25.541566,
+        "lng": 55.478589,
+        "category": "AMBULANCE",
+        "point_country": "AE",
+        "db_top": {
+          "id": "a62bf55c-0927-4502-80c7-d689bc4b4cda",
+          "name": "Sharjah Ambulance Service",
+          "country": "AE",
+          "distance_km": 22.297
+        },
+        "brute_top": {
+          "id": "a62bf55c-0927-4502-80c7-d689bc4b4cda",
+          "name": "Sharjah Ambulance Service",
+          "country": "AE",
+          "distance_km": 22.297
+        },
+        "id_match": true,
+        "match_within_1m": true,
+        "db_top_country_correct": true
+      },
+      {
+        "lat": 53.439533,
+        "lng": -2.158315,
+        "category": "FIRE",
+        "point_country": "GB",
+        "db_top": {
+          "id": "1fe56469-175f-492f-8443-7412b2fd4844",
+          "name": "Manchester Fire Station",
+          "country": "GB",
+          "distance_km": 6.6934
+        },
+        "brute_top": {
+          "id": "1fe56469-175f-492f-8443-7412b2fd4844",
+          "name": "Manchester Fire Station",
+          "country": "GB",
+          "distance_km": 6.6934
+        },
+        "id_match": true,
+        "match_within_1m": true,
+        "db_top_country_correct": true
+      },
+      {
+        "lat": 19.062174,
+        "lng": 72.698465,
+        "category": "AMBULANCE",
+        "point_country": "IN",
+        "db_top": {
+          "id": "80164206-c48c-4573-a6e0-b468331d22b5",
+          "name": "KEM Hospital Ambulance",
+          "country": "IN",
+          "distance_km": 16.4485
+        },
+        "brute_top": {
+          "id": "80164206-c48c-4573-a6e0-b468331d22b5",
+          "name": "KEM Hospital Ambulance",
+          "country": "IN",
+          "distance_km": 16.4485
+        },
+        "id_match": true,
+        "match_within_1m": true,
+        "db_top_country_correct": true
+      },
+      {
+        "lat": 51.447247,
+        "lng": -0.244157,
+        "category": "POLICE",
+        "point_country": "GB",
+        "db_top": {
+          "id": "d0cdfcb9-a06d-4a5d-acad-52d752fd79b6",
+          "name": "Metropolitan Police Central",
+          "country": "GB",
+          "distance_km": 9.9192
+        },
+        "brute_top": {
+          "id": "d0cdfcb9-a06d-4a5d-acad-52d752fd79b6",
+          "name": "Metropolitan Police Central",
+          "country": "GB",
+          "distance_km": 9.9192
+        },
+        "id_match": true,
+        "match_within_1m": true,
+        "db_top_country_correct": true
+      },
+      {
+        "lat": 28.421836,
+        "lng": 77.322261,
+        "category": "AMBULANCE",
+        "point_country": "IN",
+        "db_top": {
+          "id": "339b6b05-95f7-4658-be78-dbad8ff34a9f",
+          "name": "Noida Ambulance Unit",
+          "country": "IN",
+          "distance_km": 14.3136
+        },
+        "brute_top": {
+          "id": "339b6b05-95f7-4658-be78-dbad8ff34a9f",
+          "name": "Noida Ambulance Unit",
+          "country": "IN",
+          "distance_km": 14.3136
+        },
+        "id_match": true,
+        "match_within_1m": true,
+        "db_top_country_correct": true
+      },
+      {
+        "lat": 17.469572,
+        "lng": 78.594807,
+        "category": "FIRE",
+        "point_country": "IN",
+        "db_top": {
+          "id": "a1fea72d-771a-4ea8-810f-02c1d8a0ddc4",
+          "name": "Hyderabad Fire Station",
+          "country": "IN",
+          "distance_km": 14.2098
+        },
+        "brute_top": {
+          "id": "a1fea72d-771a-4ea8-810f-02c1d8a0ddc4",
+          "name": "Hyderabad Fire Station",
+          "country": "IN",
+          "distance_km": 14.2098
+        },
+        "id_match": true,
+        "match_within_1m": true,
+        "db_top_country_correct": true
+      },
+      {
+        "lat": 19.047925,
+        "lng": 72.934055,
+        "category": "FIRE",
+        "point_country": "IN",
+        "db_top": {
+          "id": "1844798d-edab-45b0-9264-167ed34c93f8",
+          "name": "Mumbai Fire Brigade HQ",
+          "country": "IN",
+          "distance_km": 14.6687
+        },
+        "brute_top": {
+          "id": "1844798d-edab-45b0-9264-167ed34c93f8",
+          "name": "Mumbai Fire Brigade HQ",
+          "country": "IN",
+          "distance_km": 14.6687
+        },
+        "id_match": true,
+        "match_within_1m": true,
+        "db_top_country_correct": true
+      },
+      {
+        "lat": 25.408302,
+        "lng": 55.431978,
+        "category": "FIRE",
+        "point_country": "AE",
+        "db_top": {
+          "id": "21e58aa2-8dec-46a3-9243-6e625691e4a7",
+          "name": "Sharjah Civil Defence",
+          "country": "AE",
+          "distance_km": 6.8859
+        },
+        "brute_top": {
+          "id": "21e58aa2-8dec-46a3-9243-6e625691e4a7",
+          "name": "Sharjah Civil Defence",
+          "country": "AE",
+          "distance_km": 6.8859
+        },
+        "id_match": true,
+        "match_within_1m": true,
+        "db_top_country_correct": true
+      },
+      {
+        "lat": 34.17658,
+        "lng": -118.14304,
+        "category": "POLICE",
+        "point_country": "US",
+        "db_top": {
+          "id": "94c58b47-f3ff-4821-8293-0c1e0ca1fe21",
+          "name": "LAPD Central Division",
+          "country": "US",
+          "distance_km": 17.1949
+        },
+        "brute_top": {
+          "id": "94c58b47-f3ff-4821-8293-0c1e0ca1fe21",
+          "name": "LAPD Central Division",
+          "country": "US",
+          "distance_km": 17.1949
+        },
+        "id_match": true,
+        "match_within_1m": true,
+        "db_top_country_correct": true
+      },
+      {
+        "lat": 30.948545,
+        "lng": 76.844963,
+        "category": "TOWING",
+        "point_country": "IN",
+        "db_top": {
+          "id": "f683bc86-2fec-40b9-a267-36edda797217",
+          "name": "Delhi Road Towing Service",
+          "country": "IN",
+          "distance_km": 261.179
+        },
+        "brute_top": {
+          "id": "f683bc86-2fec-40b9-a267-36edda797217",
+          "name": "Delhi Road Towing Service",
+          "country": "IN",
+          "distance_km": 261.179
+        },
+        "id_match": true,
+        "match_within_1m": true,
+        "db_top_country_correct": true
+      },
+      {
+        "lat": 34.085446,
+        "lng": -118.475628,
+        "category": "AMBULANCE",
+        "point_country": "US",
+        "db_top": {
+          "id": "9d5b7134-7524-43b4-8cc3-ff7a7e57e97b",
+          "name": "Cedars-Sinai Ambulance",
+          "country": "US",
+          "distance_km": 8.8714
+        },
+        "brute_top": {
+          "id": "9d5b7134-7524-43b4-8cc3-ff7a7e57e97b",
+          "name": "Cedars-Sinai Ambulance",
+          "country": "US",
+          "distance_km": 8.8714
+        },
+        "id_match": true,
+        "match_within_1m": true,
+        "db_top_country_correct": true
+      },
+      {
+        "lat": 28.55631,
+        "lng": 77.216176,
+        "category": "FIRE",
+        "point_country": "IN",
+        "db_top": {
+          "id": "8042a0f4-a8bd-4d41-8659-2d04e986a7e2",
+          "name": "Delhi Fire Service Central",
+          "country": "IN",
+          "distance_km": 7.9763
+        },
+        "brute_top": {
+          "id": "8042a0f4-a8bd-4d41-8659-2d04e986a7e2",
+          "name": "Delhi Fire Service Central",
+          "country": "IN",
+          "distance_km": 7.9763
+        },
+        "id_match": true,
+        "match_within_1m": true,
+        "db_top_country_correct": true
+      },
+      {
+        "lat": 10.871298,
+        "lng": 77.039331,
+        "category": "FIRE",
+        "point_country": "IN",
+        "db_top": {
+          "id": "97bba9ba-a7bb-46a9-8da2-fc3fb233c32a",
+          "name": "Bangalore Fire Station Central",
+          "country": "IN",
+          "distance_km": 241.6057
+        },
+        "brute_top": {
+          "id": "97bba9ba-a7bb-46a9-8da2-fc3fb233c32a",
+          "name": "Bangalore Fire Station Central",
+          "country": "IN",
+          "distance_km": 241.6057
+        },
+        "id_match": true,
+        "match_within_1m": true,
+        "db_top_country_correct": true
+      },
+      {
+        "lat": 13.221626,
+        "lng": 80.407891,
+        "category": "AMBULANCE",
+        "point_country": "IN",
+        "db_top": {
+          "id": "7a77a8ae-4792-421d-baab-805ec681889b",
+          "name": "Chennai Ambulance Service",
+          "country": "IN",
+          "distance_km": 21.4313
+        },
+        "brute_top": {
+          "id": "7a77a8ae-4792-421d-baab-805ec681889b",
+          "name": "Chennai Ambulance Service",
+          "country": "IN",
+          "distance_km": 21.4313
+        },
+        "id_match": true,
+        "match_within_1m": true,
+        "db_top_country_correct": true
+      },
+      {
+        "lat": 33.921401,
+        "lng": -118.149307,
+        "category": "FIRE",
+        "point_country": "US",
+        "db_top": {
+          "id": "9e377913-91aa-4224-8b2d-944f38d7843a",
+          "name": "LAFD Station 9",
+          "country": "US",
+          "distance_km": 17.3547
+        },
+        "brute_top": {
+          "id": "9e377913-91aa-4224-8b2d-944f38d7843a",
+          "name": "LAFD Station 9",
+          "country": "US",
+          "distance_km": 17.3547
+        },
+        "id_match": true,
+        "match_within_1m": true,
+        "db_top_country_correct": true
+      },
+      {
+        "lat": 33.989694,
+        "lng": -118.069346,
+        "category": "TOWING",
+        "point_country": "US",
+        "db_top": {
+          "id": "89e10919-c680-42e7-9577-a11fc5ed4caf",
+          "name": "LA Express Towing",
+          "country": "US",
+          "distance_km": 17.9493
+        },
+        "brute_top": {
+          "id": "89e10919-c680-42e7-9577-a11fc5ed4caf",
+          "name": "LA Express Towing",
+          "country": "US",
+          "distance_km": 17.9493
+        },
+        "id_match": true,
+        "match_within_1m": true,
+        "db_top_country_correct": true
+      },
+      {
+        "lat": 25.285386,
+        "lng": 55.392249,
+        "category": "FIRE",
+        "point_country": "AE",
+        "db_top": {
+          "id": "21e58aa2-8dec-46a3-9243-6e625691e4a7",
+          "name": "Sharjah Civil Defence",
+          "country": "AE",
+          "distance_km": 8.0743
+        },
+        "brute_top": {
+          "id": "21e58aa2-8dec-46a3-9243-6e625691e4a7",
+          "name": "Sharjah Civil Defence",
+          "country": "AE",
+          "distance_km": 8.0743
+        },
+        "id_match": true,
+        "match_within_1m": true,
+        "db_top_country_correct": true
+      },
+      {
+        "lat": 18.379079,
+        "lng": 73.879315,
+        "category": "TOWING",
+        "point_country": "IN",
+        "db_top": {
+          "id": "7378401f-0feb-4cb0-ad83-3803d55c38e9",
+          "name": "Mumbai Express Towing",
+          "country": "IN",
+          "distance_km": 131.5928
+        },
+        "brute_top": {
+          "id": "7378401f-0feb-4cb0-ad83-3803d55c38e9",
+          "name": "Mumbai Express Towing",
+          "country": "IN",
+          "distance_km": 131.5928
+        },
+        "id_match": true,
+        "match_within_1m": true,
+        "db_top_country_correct": true
+      },
+      {
+        "lat": 30.890107,
+        "lng": 75.968723,
+        "category": "AMBULANCE",
+        "point_country": "IN",
+        "db_top": {
+          "id": "c2001b6b-7aca-4196-83fd-fb70810ef0bc",
+          "name": "Patiala Civil Hospital Ambulance",
+          "country": "IN",
+          "distance_km": 73.1147
+        },
+        "brute_top": {
+          "id": "c2001b6b-7aca-4196-83fd-fb70810ef0bc",
+          "name": "Patiala Civil Hospital Ambulance",
+          "country": "IN",
+          "distance_km": 73.1147
+        },
+        "id_match": true,
+        "match_within_1m": true,
+        "db_top_country_correct": true
+      },
+      {
+        "lat": 13.070786,
+        "lng": 80.151791,
+        "category": "AMBULANCE",
+        "point_country": "IN",
+        "db_top": {
+          "id": "50f11467-8322-49b7-8bdd-887d98f48b5d",
+          "name": "Apollo Hospital Ambulance Chennai",
+          "country": "IN",
+          "distance_km": 10.705
+        },
+        "brute_top": {
+          "id": "50f11467-8322-49b7-8bdd-887d98f48b5d",
+          "name": "Apollo Hospital Ambulance Chennai",
+          "country": "IN",
+          "distance_km": 10.705
+        },
+        "id_match": true,
+        "match_within_1m": true,
+        "db_top_country_correct": true
+      },
+      {
+        "lat": 25.107477,
+        "lng": 55.310886,
+        "category": "FIRE",
+        "point_country": "AE",
+        "db_top": {
+          "id": "fbf8a2ae-d268-414d-be61-9ba7c56edc6a",
+          "name": "Dubai Civil Defence HQ",
+          "country": "AE",
+          "distance_km": 10.6312
+        },
+        "brute_top": {
+          "id": "fbf8a2ae-d268-414d-be61-9ba7c56edc6a",
+          "name": "Dubai Civil Defence HQ",
+          "country": "AE",
+          "distance_km": 10.6312
+        },
+        "id_match": true,
+        "match_within_1m": true,
+        "db_top_country_correct": true
+      },
+      {
+        "lat": 30.905046,
+        "lng": 76.488788,
+        "category": "AMBULANCE",
+        "point_country": "IN",
+        "db_top": {
+          "id": "c2001b6b-7aca-4196-83fd-fb70810ef0bc",
+          "name": "Patiala Civil Hospital Ambulance",
+          "country": "IN",
+          "distance_km": 63.6041
+        },
+        "brute_top": {
+          "id": "c2001b6b-7aca-4196-83fd-fb70810ef0bc",
+          "name": "Patiala Civil Hospital Ambulance",
+          "country": "IN",
+          "distance_km": 63.6041
+        },
+        "id_match": true,
+        "match_within_1m": true,
+        "db_top_country_correct": true
+      },
+      {
+        "lat": 31.392407,
+        "lng": 75.70679,
+        "category": "AMBULANCE",
+        "point_country": "IN",
+        "db_top": {
+          "id": "c2001b6b-7aca-4196-83fd-fb70810ef0bc",
+          "name": "Patiala Civil Hospital Ambulance",
+          "country": "IN",
+          "distance_km": 133.8394
+        },
+        "brute_top": {
+          "id": "c2001b6b-7aca-4196-83fd-fb70810ef0bc",
+          "name": "Patiala Civil Hospital Ambulance",
+          "country": "IN",
+          "distance_km": 133.8394
+        },
+        "id_match": true,
+        "match_within_1m": true,
+        "db_top_country_correct": true
+      },
+      {
+        "lat": 13.145643,
+        "lng": 80.212176,
+        "category": "AMBULANCE",
+        "point_country": "IN",
+        "db_top": {
+          "id": "7a77a8ae-4792-421d-baab-805ec681889b",
+          "name": "Chennai Ambulance Service",
+          "country": "IN",
+          "distance_km": 9.4421
+        },
+        "brute_top": {
+          "id": "7a77a8ae-4792-421d-baab-805ec681889b",
+          "name": "Chennai Ambulance Service",
+          "country": "IN",
+          "distance_km": 9.4421
+        },
+        "id_match": true,
+        "match_within_1m": true,
+        "db_top_country_correct": true
+      },
+      {
+        "lat": 17.52791,
+        "lng": 78.604609,
+        "category": "FIRE",
+        "point_country": "IN",
+        "db_top": {
+          "id": "a1fea72d-771a-4ea8-810f-02c1d8a0ddc4",
+          "name": "Hyderabad Fire Station",
+          "country": "IN",
+          "distance_km": 19.5691
+        },
+        "brute_top": {
+          "id": "a1fea72d-771a-4ea8-810f-02c1d8a0ddc4",
+          "name": "Hyderabad Fire Station",
+          "country": "IN",
+          "distance_km": 19.5691
+        },
+        "id_match": true,
+        "match_within_1m": true,
+        "db_top_country_correct": true
+      },
+      {
+        "lat": 30.895692,
+        "lng": 75.814124,
+        "category": "TOWING",
+        "point_country": "IN",
+        "db_top": {
+          "id": "f683bc86-2fec-40b9-a267-36edda797217",
+          "name": "Delhi Road Towing Service",
+          "country": "IN",
+          "distance_km": 286.2245
+        },
+        "brute_top": {
+          "id": "f683bc86-2fec-40b9-a267-36edda797217",
+          "name": "Delhi Road Towing Service",
+          "country": "IN",
+          "distance_km": 286.2245
+        },
+        "id_match": true,
+        "match_within_1m": true,
+        "db_top_country_correct": true
+      },
+      {
+        "lat": 12.999391,
+        "lng": 80.050647,
+        "category": "TOWING",
+        "point_country": "IN",
+        "db_top": {
+          "id": "ecc41125-6f4f-4ca0-a87e-25e948e84341",
+          "name": "Chennai Road Towing",
+          "country": "IN",
+          "distance_km": 25.6167
+        },
+        "brute_top": {
+          "id": "ecc41125-6f4f-4ca0-a87e-25e948e84341",
+          "name": "Chennai Road Towing",
+          "country": "IN",
+          "distance_km": 25.6167
+        },
+        "id_match": true,
+        "match_within_1m": true,
+        "db_top_country_correct": true
+      },
+      {
+        "lat": 25.527955,
+        "lng": 55.485539,
+        "category": "POLICE",
+        "point_country": "AE",
+        "db_top": {
+          "id": "466f801c-ac31-4334-a41e-6bb6c84b126c",
+          "name": "Sharjah Police",
+          "country": "AE",
+          "distance_km": 21.2928
+        },
+        "brute_top": {
+          "id": "466f801c-ac31-4334-a41e-6bb6c84b126c",
+          "name": "Sharjah Police",
+          "country": "AE",
+          "distance_km": 21.2928
+        },
+        "id_match": true,
+        "match_within_1m": true,
+        "db_top_country_correct": true
+      },
+      {
+        "lat": 31.058977,
+        "lng": 76.569152,
+        "category": "TOWING",
+        "point_country": "IN",
+        "db_top": {
+          "id": "f683bc86-2fec-40b9-a267-36edda797217",
+          "name": "Delhi Road Towing Service",
+          "country": "IN",
+          "distance_km": 277.9419
+        },
+        "brute_top": {
+          "id": "f683bc86-2fec-40b9-a267-36edda797217",
+          "name": "Delhi Road Towing Service",
+          "country": "IN",
+          "distance_km": 277.9419
+        },
+        "id_match": true,
+        "match_within_1m": true,
+        "db_top_country_correct": true
+      },
+      {
+        "lat": 19.006969,
+        "lng": 72.71531,
+        "category": "AMBULANCE",
+        "point_country": "IN",
+        "db_top": {
+          "id": "80164206-c48c-4573-a6e0-b468331d22b5",
+          "name": "KEM Hospital Ambulance",
+          "country": "IN",
+          "distance_km": 13.2871
+        },
+        "brute_top": {
+          "id": "80164206-c48c-4573-a6e0-b468331d22b5",
+          "name": "KEM Hospital Ambulance",
+          "country": "IN",
+          "distance_km": 13.2871
+        },
+        "id_match": true,
+        "match_within_1m": true,
+        "db_top_country_correct": true
+      },
+      {
+        "lat": 41.970721,
+        "lng": -87.731713,
+        "category": "POLICE",
+        "point_country": "US",
+        "db_top": {
+          "id": "83e066fe-a4ba-47db-9567-eaffa8f26974",
+          "name": "CPD District 1",
+          "country": "US",
+          "distance_km": 13.2432
+        },
+        "brute_top": {
+          "id": "83e066fe-a4ba-47db-9567-eaffa8f26974",
+          "name": "CPD District 1",
+          "country": "US",
+          "distance_km": 13.2432
+        },
+        "id_match": true,
+        "match_within_1m": true,
+        "db_top_country_correct": true
+      },
+      {
+        "lat": 12.965043,
+        "lng": 80.193037,
+        "category": "FIRE",
+        "point_country": "IN",
+        "db_top": {
+          "id": "367a1e5b-9e1f-4fee-9025-e9221d83aea9",
+          "name": "Chennai Fire Station",
+          "country": "IN",
+          "distance_km": 16.0238
+        },
+        "brute_top": {
+          "id": "367a1e5b-9e1f-4fee-9025-e9221d83aea9",
+          "name": "Chennai Fire Station",
+          "country": "IN",
+          "distance_km": 16.0238
+        },
+        "id_match": true,
+        "match_within_1m": true,
+        "db_top_country_correct": true
+      },
+      {
+        "lat": 13.238234,
+        "lng": 80.074033,
+        "category": "FIRE",
+        "point_country": "IN",
+        "db_top": {
+          "id": "367a1e5b-9e1f-4fee-9025-e9221d83aea9",
+          "name": "Chennai Fire Station",
+          "country": "IN",
+          "distance_km": 27.6369
+        },
+        "brute_top": {
+          "id": "367a1e5b-9e1f-4fee-9025-e9221d83aea9",
+          "name": "Chennai Fire Station",
+          "country": "IN",
+          "distance_km": 27.6369
+        },
+        "id_match": true,
+        "match_within_1m": true,
+        "db_top_country_correct": true
+      },
+      {
+        "lat": 13.128511,
+        "lng": 80.352564,
+        "category": "FIRE",
+        "point_country": "IN",
+        "db_top": {
+          "id": "367a1e5b-9e1f-4fee-9025-e9221d83aea9",
+          "name": "Chennai Fire Station",
+          "country": "IN",
+          "distance_km": 9.6938
+        },
+        "brute_top": {
+          "id": "367a1e5b-9e1f-4fee-9025-e9221d83aea9",
+          "name": "Chennai Fire Station",
+          "country": "IN",
+          "distance_km": 9.6938
+        },
+        "id_match": true,
+        "match_within_1m": true,
+        "db_top_country_correct": true
+      },
+      {
+        "lat": 30.685966,
+        "lng": 76.917086,
+        "category": "FIRE",
+        "point_country": "IN",
+        "db_top": {
+          "id": "b014d64d-fb05-4f0a-ae3f-233218d76567",
+          "name": "Chandigarh Fire Station Sector 17",
+          "country": "IN",
+          "distance_km": 13.7743
+        },
+        "brute_top": {
+          "id": "b014d64d-fb05-4f0a-ae3f-233218d76567",
+          "name": "Chandigarh Fire Station Sector 17",
+          "country": "IN",
+          "distance_km": 13.7743
+        },
+        "id_match": true,
+        "match_within_1m": true,
+        "db_top_country_correct": true
+      },
+      {
+        "lat": 41.928356,
+        "lng": -87.564186,
+        "category": "TOWING",
+        "point_country": "US",
+        "db_top": {
+          "id": "61f6a4b6-7d4a-4369-80c2-8bb64a2f9406",
+          "name": "Chicago Towing Services",
+          "country": "US",
+          "distance_km": 7.7428
+        },
+        "brute_top": {
+          "id": "61f6a4b6-7d4a-4369-80c2-8bb64a2f9406",
+          "name": "Chicago Towing Services",
+          "country": "US",
+          "distance_km": 7.7428
+        },
+        "id_match": true,
+        "match_within_1m": true,
+        "db_top_country_correct": true
+      },
+      {
+        "lat": 41.919568,
+        "lng": -87.655089,
+        "category": "POLICE",
+        "point_country": "US",
+        "db_top": {
+          "id": "83e066fe-a4ba-47db-9567-eaffa8f26974",
+          "name": "CPD District 1",
+          "country": "US",
+          "distance_km": 4.9381
+        },
+        "brute_top": {
+          "id": "83e066fe-a4ba-47db-9567-eaffa8f26974",
+          "name": "CPD District 1",
+          "country": "US",
+          "distance_km": 4.9381
+        },
+        "id_match": true,
+        "match_within_1m": true,
+        "db_top_country_correct": true
+      },
+      {
+        "lat": 22.650918,
+        "lng": 88.344255,
+        "category": "POLICE",
+        "point_country": "IN",
+        "db_top": {
+          "id": "5cf73902-d664-4c1b-86a1-429809ea614f",
+          "name": "Kolkata Police HQ",
+          "country": "IN",
+          "distance_km": 9.1417
+        },
+        "brute_top": {
+          "id": "5cf73902-d664-4c1b-86a1-429809ea614f",
+          "name": "Kolkata Police HQ",
+          "country": "IN",
+          "distance_km": 9.1417
+        },
+        "id_match": true,
+        "match_within_1m": true,
+        "db_top_country_correct": true
+      },
+      {
+        "lat": 30.689263,
+        "lng": 76.84365,
+        "category": "TOWING",
+        "point_country": "IN",
+        "db_top": {
+          "id": "f683bc86-2fec-40b9-a267-36edda797217",
+          "name": "Delhi Road Towing Service",
+          "country": "IN",
+          "distance_km": 232.6534
+        },
+        "brute_top": {
+          "id": "f683bc86-2fec-40b9-a267-36edda797217",
+          "name": "Delhi Road Towing Service",
+          "country": "IN",
+          "distance_km": 232.6534
+        },
+        "id_match": true,
+        "match_within_1m": true,
+        "db_top_country_correct": true
+      },
+      {
+        "lat": 28.728705,
+        "lng": 77.33072,
+        "category": "AMBULANCE",
+        "point_country": "IN",
+        "db_top": {
+          "id": "75930e36-78de-4f98-b926-a05fd75e4d1d",
+          "name": "Delhi Ambulance Network",
+          "country": "IN",
+          "distance_km": 17.4351
+        },
+        "brute_top": {
+          "id": "75930e36-78de-4f98-b926-a05fd75e4d1d",
+          "name": "Delhi Ambulance Network",
+          "country": "IN",
+          "distance_km": 17.4351
+        },
+        "id_match": true,
+        "match_within_1m": true,
+        "db_top_country_correct": true
+      },
+      {
+        "lat": 31.636348,
+        "lng": 74.918898,
+        "category": "AMBULANCE",
+        "point_country": "IN",
+        "db_top": {
+          "id": "c2001b6b-7aca-4196-83fd-fb70810ef0bc",
+          "name": "Patiala Civil Hospital Ambulance",
+          "country": "IN",
+          "distance_km": 200.9107
+        },
+        "brute_top": {
+          "id": "c2001b6b-7aca-4196-83fd-fb70810ef0bc",
+          "name": "Patiala Civil Hospital Ambulance",
+          "country": "IN",
+          "distance_km": 200.9107
+        },
+        "id_match": true,
+        "match_within_1m": true,
+        "db_top_country_correct": true
+      },
+      {
+        "lat": 13.11129,
+        "lng": 80.301765,
+        "category": "FIRE",
+        "point_country": "IN",
+        "db_top": {
+          "id": "367a1e5b-9e1f-4fee-9025-e9221d83aea9",
+          "name": "Chennai Fire Station",
+          "country": "IN",
+          "distance_km": 4.1168
+        },
+        "brute_top": {
+          "id": "367a1e5b-9e1f-4fee-9025-e9221d83aea9",
+          "name": "Chennai Fire Station",
+          "country": "IN",
+          "distance_km": 4.1168
+        },
+        "id_match": true,
+        "match_within_1m": true,
+        "db_top_country_correct": true
+      },
+      {
+        "lat": 29.914259,
+        "lng": -95.286219,
+        "category": "POLICE",
+        "point_country": "US",
+        "db_top": {
+          "id": "50e9ac20-432b-43dc-ace1-f43b2ddf9f77",
+          "name": "Houston Police Department",
+          "country": "US",
+          "distance_km": 18.9202
+        },
+        "brute_top": {
+          "id": "50e9ac20-432b-43dc-ace1-f43b2ddf9f77",
+          "name": "Houston Police Department",
+          "country": "US",
+          "distance_km": 18.9202
+        },
+        "id_match": true,
+        "match_within_1m": true,
+        "db_top_country_correct": true
+      },
+      {
+        "lat": 28.397324,
+        "lng": 77.100123,
+        "category": "POLICE",
+        "point_country": "IN",
+        "db_top": {
+          "id": "6ed47df9-5d4d-4943-90af-90d26fd50f4e",
+          "name": "Delhi Police South District",
+          "country": "IN",
+          "distance_km": 19.5836
+        },
+        "brute_top": {
+          "id": "6ed47df9-5d4d-4943-90af-90d26fd50f4e",
+          "name": "Delhi Police South District",
+          "country": "IN",
+          "distance_km": 19.5836
+        },
+        "id_match": true,
+        "match_within_1m": true,
+        "db_top_country_correct": true
+      },
+      {
+        "lat": 52.645156,
+        "lng": -1.80787,
+        "category": "AMBULANCE",
+        "point_country": "GB",
+        "db_top": {
+          "id": "c63728fd-97e8-4588-92de-c48f322e5988",
+          "name": "West Midlands Ambulance",
+          "country": "GB",
+          "distance_km": 18.5344
+        },
+        "brute_top": {
+          "id": "c63728fd-97e8-4588-92de-c48f322e5988",
+          "name": "West Midlands Ambulance",
+          "country": "GB",
+          "distance_km": 18.5344
+        },
+        "id_match": true,
+        "match_within_1m": true,
+        "db_top_country_correct": true
+      },
+      {
+        "lat": 40.639814,
+        "lng": -73.950983,
+        "category": "FIRE",
+        "point_country": "US",
+        "db_top": {
+          "id": "4a63fa0c-dff3-4dee-8840-64a20b7a0785",
+          "name": "FDNY Engine Company 1",
+          "country": "US",
+          "distance_km": 9.3344
+        },
+        "brute_top": {
+          "id": "4a63fa0c-dff3-4dee-8840-64a20b7a0785",
+          "name": "FDNY Engine Company 1",
+          "country": "US",
+          "distance_km": 9.3344
+        },
+        "id_match": true,
+        "match_within_1m": true,
+        "db_top_country_correct": true
+      },
+      {
+        "lat": 25.284629,
+        "lng": 55.282111,
+        "category": "FIRE",
+        "point_country": "AE",
+        "db_top": {
+          "id": "fbf8a2ae-d268-414d-be61-9ba7c56edc6a",
+          "name": "Dubai Civil Defence HQ",
+          "country": "AE",
+          "distance_km": 9.7525
+        },
+        "brute_top": {
+          "id": "fbf8a2ae-d268-414d-be61-9ba7c56edc6a",
+          "name": "Dubai Civil Defence HQ",
+          "country": "AE",
+          "distance_km": 9.7525
+        },
+        "id_match": true,
+        "match_within_1m": true,
+        "db_top_country_correct": true
+      },
+      {
+        "lat": 26.834527,
+        "lng": 75.713189,
+        "category": "POLICE",
+        "point_country": "IN",
+        "db_top": {
+          "id": "a265776e-8150-4d95-89d6-1dd5418ca0ab",
+          "name": "Jaipur City Police",
+          "country": "IN",
+          "distance_km": 11.3053
+        },
+        "brute_top": {
+          "id": "a265776e-8150-4d95-89d6-1dd5418ca0ab",
+          "name": "Jaipur City Police",
+          "country": "IN",
+          "distance_km": 11.3053
+        },
+        "id_match": true,
+        "match_within_1m": true,
+        "db_top_country_correct": true
+      },
+      {
+        "lat": 22.656249,
+        "lng": 88.505874,
+        "category": "TOWING",
+        "point_country": "IN",
+        "db_top": {
+          "id": "edc63c2f-d0b9-413c-af6d-39838b4cc3d3",
+          "name": "Kolkata Towing Services",
+          "country": "IN",
+          "distance_km": 17.2558
+        },
+        "brute_top": {
+          "id": "edc63c2f-d0b9-413c-af6d-39838b4cc3d3",
+          "name": "Kolkata Towing Services",
+          "country": "IN",
+          "distance_km": 17.2558
+        },
+        "id_match": true,
+        "match_within_1m": true,
+        "db_top_country_correct": true
+      },
+      {
+        "lat": 25.521601,
+        "lng": 55.503831,
+        "category": "AMBULANCE",
+        "point_country": "AE",
+        "db_top": {
+          "id": "a62bf55c-0927-4502-80c7-d689bc4b4cda",
+          "name": "Sharjah Ambulance Service",
+          "country": "AE",
+          "distance_km": 21.4973
+        },
+        "brute_top": {
+          "id": "a62bf55c-0927-4502-80c7-d689bc4b4cda",
+          "name": "Sharjah Ambulance Service",
+          "country": "AE",
+          "distance_km": 21.4973
+        },
+        "id_match": true,
+        "match_within_1m": true,
+        "db_top_country_correct": true
+      },
+      {
+        "lat": 53.477073,
+        "lng": -2.266996,
+        "category": "AMBULANCE",
+        "point_country": "GB",
+        "db_top": {
+          "id": "252dd93d-8f3c-4a1a-8c81-0eff09c03b3e",
+          "name": "NWAS Manchester Ambulance",
+          "country": "GB",
+          "distance_km": 1.6667
+        },
+        "brute_top": {
+          "id": "252dd93d-8f3c-4a1a-8c81-0eff09c03b3e",
+          "name": "NWAS Manchester Ambulance",
+          "country": "GB",
+          "distance_km": 1.6667
+        },
+        "id_match": true,
+        "match_within_1m": true,
+        "db_top_country_correct": true
+      },
+      {
+        "lat": 28.781336,
+        "lng": 77.241134,
+        "category": "POLICE",
+        "point_country": "IN",
+        "db_top": {
+          "id": "220c52aa-fa88-48b9-a2e4-5e72b6c7ba0f",
+          "name": "Connaught Place Police",
+          "country": "IN",
+          "distance_km": 16.8306
+        },
+        "brute_top": {
+          "id": "220c52aa-fa88-48b9-a2e4-5e72b6c7ba0f",
+          "name": "Connaught Place Police",
+          "country": "IN",
+          "distance_km": 16.8306
+        },
+        "id_match": true,
+        "match_within_1m": true,
+        "db_top_country_correct": true
+      },
+      {
+        "lat": 19.172369,
+        "lng": 72.915504,
+        "category": "TOWING",
+        "point_country": "IN",
+        "db_top": {
+          "id": "7378401f-0feb-4cb0-ad83-3803d55c38e9",
+          "name": "Mumbai Express Towing",
+          "country": "IN",
+          "distance_km": 15.2483
+        },
+        "brute_top": {
+          "id": "7378401f-0feb-4cb0-ad83-3803d55c38e9",
+          "name": "Mumbai Express Towing",
+          "country": "IN",
+          "distance_km": 15.2483
+        },
+        "id_match": true,
+        "match_within_1m": true,
+        "db_top_country_correct": true
+      },
+      {
+        "lat": 40.552901,
+        "lng": -74.127427,
+        "category": "FIRE",
+        "point_country": "US",
+        "db_top": {
+          "id": "4a63fa0c-dff3-4dee-8840-64a20b7a0785",
+          "name": "FDNY Engine Company 1",
+          "country": "US",
+          "distance_km": 20.5158
+        },
+        "brute_top": {
+          "id": "4a63fa0c-dff3-4dee-8840-64a20b7a0785",
+          "name": "FDNY Engine Company 1",
+          "country": "US",
+          "distance_km": 20.5158
+        },
+        "id_match": true,
+        "match_within_1m": true,
+        "db_top_country_correct": true
+      },
+      {
+        "lat": 33.960808,
+        "lng": -118.239235,
+        "category": "FIRE",
+        "point_country": "US",
+        "db_top": {
+          "id": "9e377913-91aa-4224-8b2d-944f38d7843a",
+          "name": "LAFD Station 9",
+          "country": "US",
+          "distance_km": 9.4984
+        },
+        "brute_top": {
+          "id": "9e377913-91aa-4224-8b2d-944f38d7843a",
+          "name": "LAFD Station 9",
+          "country": "US",
+          "distance_km": 9.4984
+        },
+        "id_match": true,
+        "match_within_1m": true,
+        "db_top_country_correct": true
+      },
+      {
+        "lat": 30.888234,
+        "lng": 76.442478,
+        "category": "AMBULANCE",
+        "point_country": "IN",
+        "db_top": {
+          "id": "c2001b6b-7aca-4196-83fd-fb70810ef0bc",
+          "name": "Patiala Civil Hospital Ambulance",
+          "country": "IN",
+          "distance_km": 61.2146
+        },
+        "brute_top": {
+          "id": "c2001b6b-7aca-4196-83fd-fb70810ef0bc",
+          "name": "Patiala Civil Hospital Ambulance",
+          "country": "IN",
+          "distance_km": 61.2146
+        },
+        "id_match": true,
+        "match_within_1m": true,
+        "db_top_country_correct": true
+      },
+      {
+        "lat": 29.713023,
+        "lng": -95.475141,
+        "category": "AMBULANCE",
+        "point_country": "US",
+        "db_top": {
+          "id": "b3b8ef6e-ed83-4e04-9032-c3e504cc8bb1",
+          "name": "Houston EMS",
+          "country": "US",
+          "distance_km": 11.4542
+        },
+        "brute_top": {
+          "id": "b3b8ef6e-ed83-4e04-9032-c3e504cc8bb1",
+          "name": "Houston EMS",
+          "country": "US",
+          "distance_km": 11.4542
+        },
+        "id_match": true,
+        "match_within_1m": true,
+        "db_top_country_correct": true
+      },
+      {
+        "lat": 29.884035,
+        "lng": -95.28476,
+        "category": "TOWING",
+        "point_country": "US",
+        "db_top": {
+          "id": "8f1849dc-ad82-4a36-b973-50d6f44adf49",
+          "name": "Houston Towing & Recovery",
+          "country": "US",
+          "distance_km": 15.9849
+        },
+        "brute_top": {
+          "id": "8f1849dc-ad82-4a36-b973-50d6f44adf49",
+          "name": "Houston Towing & Recovery",
+          "country": "US",
+          "distance_km": 15.9849
+        },
+        "id_match": true,
+        "match_within_1m": true,
+        "db_top_country_correct": true
+      },
+      {
+        "lat": 52.574843,
+        "lng": -1.772271,
+        "category": "FIRE",
+        "point_country": "GB",
+        "db_top": {
+          "id": "64f8c100-74c7-4f67-94cb-c10dbec74987",
+          "name": "Birmingham Fire Station",
+          "country": "GB",
+          "distance_km": 13.422
+        },
+        "brute_top": {
+          "id": "64f8c100-74c7-4f67-94cb-c10dbec74987",
+          "name": "Birmingham Fire Station",
+          "country": "GB",
+          "distance_km": 13.422
+        },
+        "id_match": true,
+        "match_within_1m": true,
+        "db_top_country_correct": true
+      },
+      {
+        "lat": 19.242862,
+        "lng": 72.993232,
+        "category": "TOWING",
+        "point_country": "IN",
+        "db_top": {
+          "id": "7378401f-0feb-4cb0-ad83-3803d55c38e9",
+          "name": "Mumbai Express Towing",
+          "country": "IN",
+          "distance_km": 26.1968
+        },
+        "brute_top": {
+          "id": "7378401f-0feb-4cb0-ad83-3803d55c38e9",
+          "name": "Mumbai Express Towing",
+          "country": "IN",
+          "distance_km": 26.1968
+        },
+        "id_match": true,
+        "match_within_1m": true,
+        "db_top_country_correct": true
+      },
+      {
+        "lat": 12.203808,
+        "lng": 76.727346,
+        "category": "TOWING",
+        "point_country": "IN",
+        "db_top": {
+          "id": "051d0358-7a41-486c-a1e0-b556c30670dc",
+          "name": "Bangalore Towing Services",
+          "country": "IN",
+          "distance_km": 127.2114
+        },
+        "brute_top": {
+          "id": "051d0358-7a41-486c-a1e0-b556c30670dc",
+          "name": "Bangalore Towing Services",
+          "country": "IN",
+          "distance_km": 127.2114
+        },
+        "id_match": true,
+        "match_within_1m": true,
+        "db_top_country_correct": true
+      },
+      {
+        "lat": 25.130042,
+        "lng": 55.386212,
+        "category": "AMBULANCE",
+        "point_country": "AE",
+        "db_top": {
+          "id": "93df0573-067d-4985-9a11-149f0b67f8ee",
+          "name": "Rashid Hospital Ambulance",
+          "country": "AE",
+          "distance_km": 12.4501
+        },
+        "brute_top": {
+          "id": "93df0573-067d-4985-9a11-149f0b67f8ee",
+          "name": "Rashid Hospital Ambulance",
+          "country": "AE",
+          "distance_km": 12.4501
+        },
+        "id_match": true,
+        "match_within_1m": true,
+        "db_top_country_correct": true
+      },
+      {
+        "lat": 30.81165,
+        "lng": 76.907578,
+        "category": "FIRE",
+        "point_country": "IN",
+        "db_top": {
+          "id": "b014d64d-fb05-4f0a-ae3f-233218d76567",
+          "name": "Chandigarh Fire Station Sector 17",
+          "country": "IN",
+          "distance_km": 13.8644
+        },
+        "brute_top": {
+          "id": "b014d64d-fb05-4f0a-ae3f-233218d76567",
+          "name": "Chandigarh Fire Station Sector 17",
+          "country": "IN",
+          "distance_km": 13.8644
+        },
+        "id_match": true,
+        "match_within_1m": true,
+        "db_top_country_correct": true
+      },
+      {
+        "lat": 22.594976,
+        "lng": 88.288091,
+        "category": "POLICE",
+        "point_country": "IN",
+        "db_top": {
+          "id": "5cf73902-d664-4c1b-86a1-429809ea614f",
+          "name": "Kolkata Police HQ",
+          "country": "IN",
+          "distance_km": 7.8879
+        },
+        "brute_top": {
+          "id": "5cf73902-d664-4c1b-86a1-429809ea614f",
+          "name": "Kolkata Police HQ",
+          "country": "IN",
+          "distance_km": 7.8879
+        },
+        "id_match": true,
+        "match_within_1m": true,
+        "db_top_country_correct": true
+      },
+      {
+        "lat": 24.416877,
+        "lng": 54.44801,
+        "category": "TOWING",
+        "point_country": "AE",
+        "db_top": {
+          "id": "1a076304-d9e1-4599-a16c-7c2de45e9aee",
+          "name": "Abu Dhabi Towing Authority",
+          "country": "AE",
+          "distance_km": 9.2389
+        },
+        "brute_top": {
+          "id": "1a076304-d9e1-4599-a16c-7c2de45e9aee",
+          "name": "Abu Dhabi Towing Authority",
+          "country": "AE",
+          "distance_km": 9.2389
+        },
+        "id_match": true,
+        "match_within_1m": true,
+        "db_top_country_correct": true
+      },
+      {
+        "lat": 28.633581,
+        "lng": 77.070826,
+        "category": "POLICE",
+        "point_country": "IN",
+        "db_top": {
+          "id": "220c52aa-fa88-48b9-a2e4-5e72b6c7ba0f",
+          "name": "Connaught Place Police",
+          "country": "IN",
+          "distance_km": 14.2387
+        },
+        "brute_top": {
+          "id": "220c52aa-fa88-48b9-a2e4-5e72b6c7ba0f",
+          "name": "Connaught Place Police",
+          "country": "IN",
+          "distance_km": 14.2387
+        },
+        "id_match": true,
+        "match_within_1m": true,
+        "db_top_country_correct": true
+      },
+      {
+        "lat": 29.842445,
+        "lng": -95.430096,
+        "category": "POLICE",
+        "point_country": "US",
+        "db_top": {
+          "id": "50e9ac20-432b-43dc-ace1-f43b2ddf9f77",
+          "name": "Houston Police Department",
+          "country": "US",
+          "distance_km": 10.8993
+        },
+        "brute_top": {
+          "id": "50e9ac20-432b-43dc-ace1-f43b2ddf9f77",
+          "name": "Houston Police Department",
+          "country": "US",
+          "distance_km": 10.8993
+        },
+        "id_match": true,
+        "match_within_1m": true,
+        "db_top_country_correct": true
+      },
+      {
+        "lat": 12.184603,
+        "lng": 76.74112,
+        "category": "FIRE",
+        "point_country": "IN",
+        "db_top": {
+          "id": "97bba9ba-a7bb-46a9-8da2-fc3fb233c32a",
+          "name": "Bangalore Fire Station Central",
+          "country": "IN",
+          "distance_km": 127.7164
+        },
+        "brute_top": {
+          "id": "97bba9ba-a7bb-46a9-8da2-fc3fb233c32a",
+          "name": "Bangalore Fire Station Central",
+          "country": "IN",
+          "distance_km": 127.7164
+        },
+        "id_match": true,
+        "match_within_1m": true,
+        "db_top_country_correct": true
+      },
+      {
+        "lat": 42.03876,
+        "lng": -87.67036,
+        "category": "AMBULANCE",
+        "point_country": "US",
+        "db_top": {
+          "id": "62c118b6-3e84-44ae-8276-b6526d83b951",
+          "name": "Northwestern Hospital Ambulance",
+          "country": "US",
+          "distance_km": 16.4981
+        },
+        "brute_top": {
+          "id": "62c118b6-3e84-44ae-8276-b6526d83b951",
+          "name": "Northwestern Hospital Ambulance",
+          "country": "US",
+          "distance_km": 16.4981
+        },
+        "id_match": true,
+        "match_within_1m": true,
+        "db_top_country_correct": true
+      },
+      {
+        "lat": 51.480369,
+        "lng": -0.031436,
+        "category": "POLICE",
+        "point_country": "GB",
+        "db_top": {
+          "id": "d0cdfcb9-a06d-4a5d-acad-52d752fd79b6",
+          "name": "Metropolitan Police Central",
+          "country": "GB",
+          "distance_km": 7.6752
+        },
+        "brute_top": {
+          "id": "d0cdfcb9-a06d-4a5d-acad-52d752fd79b6",
+          "name": "Metropolitan Police Central",
+          "country": "GB",
+          "distance_km": 7.6752
+        },
+        "id_match": true,
+        "match_within_1m": true,
+        "db_top_country_correct": true
+      }
+    ]
+  },
+  "routing": {
+    "summary": {
+      "runs_per_scenario": 3,
+      "exact_match_accuracy": 0.9888888888888889,
+      "exact_match_accuracy_non_ambiguous": 1.0,
+      "exact_match_accuracy_ambiguous": 0.9444444444444444,
+      "accuracy_by_group": {
+        "TRAUMA": 1.0,
+        "FIRE": 0.9444444444444444,
+        "THREAT": 1.0,
+        "MULTI": 1.0,
+        "POLICE_ESCALATION": 1.0,
+        "TOWING": 1.0
+      },
+      "run_to_run_consistency": 0.9666666666666667,
+      "llm_fallbacks_observed": 0
+    },
+    "scenarios": [
+      {
+        "id": "T01",
+        "group": "TRAUMA",
+        "ambiguous": false,
+        "expected": [
+          "AMBULANCE"
+        ],
+        "runs": [
+          {
+            "run": 1,
+            "ea_seconds": 5.083,
+            "service_types": [
+              "AMBULANCE"
+            ],
+            "category": "TRAUMA",
+            "severity_score": 2,
+            "victim_count": 1,
+            "escalation_police": false,
+            "needs_towing": false,
+            "source": "llm",
+            "exact_match": true
+          },
+          {
+            "run": 2,
+            "ea_seconds": 3.379,
+            "service_types": [
+              "AMBULANCE"
+            ],
+            "category": "TRAUMA",
+            "severity_score": 2,
+            "victim_count": 1,
+            "escalation_police": false,
+            "needs_towing": false,
+            "source": "llm",
+            "exact_match": true
+          },
+          {
+            "run": 3,
+            "ea_seconds": 3.462,
+            "service_types": [
+              "AMBULANCE"
+            ],
+            "category": "TRAUMA",
+            "severity_score": 2,
+            "victim_count": 1,
+            "escalation_police": false,
+            "needs_towing": false,
+            "source": "llm",
+            "exact_match": true
+          }
+        ],
+        "all_runs_agree": true
+      },
+      {
+        "id": "T02",
+        "group": "TRAUMA",
+        "ambiguous": false,
+        "expected": [
+          "AMBULANCE"
+        ],
+        "runs": [
+          {
+            "run": 1,
+            "ea_seconds": 2.985,
+            "service_types": [
+              "AMBULANCE"
+            ],
+            "category": "TRAUMA",
+            "severity_score": 2,
+            "victim_count": 2,
+            "escalation_police": false,
+            "needs_towing": false,
+            "source": "llm",
+            "exact_match": true
+          },
+          {
+            "run": 2,
+            "ea_seconds": 3.962,
+            "service_types": [
+              "AMBULANCE"
+            ],
+            "category": "TRAUMA",
+            "severity_score": 3,
+            "victim_count": 2,
+            "escalation_police": false,
+            "needs_towing": false,
+            "source": "llm",
+            "exact_match": true
+          },
+          {
+            "run": 3,
+            "ea_seconds": 3.365,
+            "service_types": [
+              "AMBULANCE"
+            ],
+            "category": "TRAUMA",
+            "severity_score": 3,
+            "victim_count": 2,
+            "escalation_police": false,
+            "needs_towing": false,
+            "source": "llm",
+            "exact_match": true
+          }
+        ],
+        "all_runs_agree": true
+      },
+      {
+        "id": "T03",
+        "group": "TRAUMA",
+        "ambiguous": false,
+        "expected": [
+          "AMBULANCE"
+        ],
+        "runs": [
+          {
+            "run": 1,
+            "ea_seconds": 3.45,
+            "service_types": [
+              "AMBULANCE"
+            ],
+            "category": "TRAUMA",
+            "severity_score": 3,
+            "victim_count": 1,
+            "escalation_police": false,
+            "needs_towing": false,
+            "source": "llm",
+            "exact_match": true
+          },
+          {
+            "run": 2,
+            "ea_seconds": 2.698,
+            "service_types": [
+              "AMBULANCE"
+            ],
+            "category": "TRAUMA",
+            "severity_score": 3,
+            "victim_count": 1,
+            "escalation_police": false,
+            "needs_towing": false,
+            "source": "llm",
+            "exact_match": true
+          },
+          {
+            "run": 3,
+            "ea_seconds": 3.209,
+            "service_types": [
+              "AMBULANCE"
+            ],
+            "category": "TRAUMA",
+            "severity_score": 2,
+            "victim_count": 1,
+            "escalation_police": false,
+            "needs_towing": false,
+            "source": "llm",
+            "exact_match": true
+          }
+        ],
+        "all_runs_agree": true
+      },
+      {
+        "id": "T04",
+        "group": "TRAUMA",
+        "ambiguous": false,
+        "expected": [
+          "AMBULANCE"
+        ],
+        "runs": [
+          {
+            "run": 1,
+            "ea_seconds": 3.892,
+            "service_types": [
+              "AMBULANCE"
+            ],
+            "category": "TRAUMA",
+            "severity_score": 3,
+            "victim_count": 1,
+            "escalation_police": false,
+            "needs_towing": false,
+            "source": "llm",
+            "exact_match": true
+          },
+          {
+            "run": 2,
+            "ea_seconds": 3.316,
+            "service_types": [
+              "AMBULANCE"
+            ],
+            "category": "TRAUMA",
+            "severity_score": 3,
+            "victim_count": 1,
+            "escalation_police": false,
+            "needs_towing": false,
+            "source": "llm",
+            "exact_match": true
+          },
+          {
+            "run": 3,
+            "ea_seconds": 3.046,
+            "service_types": [
+              "AMBULANCE"
+            ],
+            "category": "TRAUMA",
+            "severity_score": 3,
+            "victim_count": 1,
+            "escalation_police": false,
+            "needs_towing": false,
+            "source": "llm",
+            "exact_match": true
+          }
+        ],
+        "all_runs_agree": true
+      },
+      {
+        "id": "T05",
+        "group": "TRAUMA",
+        "ambiguous": false,
+        "expected": [
+          "AMBULANCE"
+        ],
+        "runs": [
+          {
+            "run": 1,
+            "ea_seconds": 3.513,
+            "service_types": [
+              "AMBULANCE"
+            ],
+            "category": "TRAUMA",
+            "severity_score": 3,
+            "victim_count": 3,
+            "escalation_police": false,
+            "needs_towing": false,
+            "source": "llm",
+            "exact_match": true
+          },
+          {
+            "run": 2,
+            "ea_seconds": 3.323,
+            "service_types": [
+              "AMBULANCE"
+            ],
+            "category": "TRAUMA",
+            "severity_score": 4,
+            "victim_count": 3,
+            "escalation_police": false,
+            "needs_towing": false,
+            "source": "llm",
+            "exact_match": true
+          },
+          {
+            "run": 3,
+            "ea_seconds": 2.729,
+            "service_types": [
+              "AMBULANCE"
+            ],
+            "category": "TRAUMA",
+            "severity_score": 3,
+            "victim_count": 3,
+            "escalation_police": false,
+            "needs_towing": false,
+            "source": "llm",
+            "exact_match": true
+          }
+        ],
+        "all_runs_agree": true
+      },
+      {
+        "id": "T06",
+        "group": "TRAUMA",
+        "ambiguous": true,
+        "expected": [
+          "AMBULANCE"
+        ],
+        "runs": [
+          {
+            "run": 1,
+            "ea_seconds": 3.17,
+            "service_types": [
+              "AMBULANCE"
+            ],
+            "category": "TRAUMA",
+            "severity_score": 5,
+            "victim_count": 1,
+            "escalation_police": false,
+            "needs_towing": false,
+            "source": "llm",
+            "exact_match": true
+          },
+          {
+            "run": 2,
+            "ea_seconds": 3.313,
+            "service_types": [
+              "AMBULANCE"
+            ],
+            "category": "TRAUMA",
+            "severity_score": 4,
+            "victim_count": 1,
+            "escalation_police": false,
+            "needs_towing": false,
+            "source": "llm",
+            "exact_match": true
+          },
+          {
+            "run": 3,
+            "ea_seconds": 3.442,
+            "service_types": [
+              "AMBULANCE"
+            ],
+            "category": "TRAUMA",
+            "severity_score": 5,
+            "victim_count": 1,
+            "escalation_police": false,
+            "needs_towing": false,
+            "source": "llm",
+            "exact_match": true
+          }
+        ],
+        "all_runs_agree": true
+      },
+      {
+        "id": "T07",
+        "group": "TRAUMA",
+        "ambiguous": true,
+        "expected": [
+          "AMBULANCE"
+        ],
+        "runs": [
+          {
+            "run": 1,
+            "ea_seconds": 3.198,
+            "service_types": [
+              "AMBULANCE"
+            ],
+            "category": "TRAUMA",
+            "severity_score": 2,
+            "victim_count": 1,
+            "escalation_police": false,
+            "needs_towing": false,
+            "source": "llm",
+            "exact_match": true
+          },
+          {
+            "run": 2,
+            "ea_seconds": 3.302,
+            "service_types": [
+              "AMBULANCE"
+            ],
+            "category": "TRAUMA",
+            "severity_score": 2,
+            "victim_count": 1,
+            "escalation_police": false,
+            "needs_towing": false,
+            "source": "llm",
+            "exact_match": true
+          },
+          {
+            "run": 3,
+            "ea_seconds": 3.023,
+            "service_types": [
+              "AMBULANCE"
+            ],
+            "category": "TRAUMA",
+            "severity_score": 3,
+            "victim_count": 1,
+            "escalation_police": false,
+            "needs_towing": false,
+            "source": "llm",
+            "exact_match": true
+          }
+        ],
+        "all_runs_agree": true
+      },
+      {
+        "id": "T08",
+        "group": "TRAUMA",
+        "ambiguous": false,
+        "expected": [
+          "AMBULANCE"
+        ],
+        "runs": [
+          {
+            "run": 1,
+            "ea_seconds": 3.346,
+            "service_types": [
+              "AMBULANCE"
+            ],
+            "category": "TRAUMA",
+            "severity_score": 2,
+            "victim_count": 1,
+            "escalation_police": false,
+            "needs_towing": false,
+            "source": "llm",
+            "exact_match": true
+          },
+          {
+            "run": 2,
+            "ea_seconds": 3.127,
+            "service_types": [
+              "AMBULANCE"
+            ],
+            "category": "TRAUMA",
+            "severity_score": 2,
+            "victim_count": 1,
+            "escalation_police": false,
+            "needs_towing": false,
+            "source": "llm",
+            "exact_match": true
+          },
+          {
+            "run": 3,
+            "ea_seconds": 3.027,
+            "service_types": [
+              "AMBULANCE"
+            ],
+            "category": "TRAUMA",
+            "severity_score": 2,
+            "victim_count": 1,
+            "escalation_police": false,
+            "needs_towing": false,
+            "source": "llm",
+            "exact_match": true
+          }
+        ],
+        "all_runs_agree": true
+      },
+      {
+        "id": "F01",
+        "group": "FIRE",
+        "ambiguous": false,
+        "expected": [
+          "AMBULANCE",
+          "FIRE"
+        ],
+        "runs": [
+          {
+            "run": 1,
+            "ea_seconds": 2.892,
+            "service_types": [
+              "AMBULANCE",
+              "FIRE"
+            ],
+            "category": "FIRE",
+            "severity_score": 6,
+            "victim_count": 1,
+            "escalation_police": false,
+            "needs_towing": false,
+            "source": "llm",
+            "exact_match": true
+          },
+          {
+            "run": 2,
+            "ea_seconds": 3.022,
+            "service_types": [
+              "AMBULANCE",
+              "FIRE"
+            ],
+            "category": "FIRE",
+            "severity_score": 4,
+            "victim_count": 1,
+            "escalation_police": false,
+            "needs_towing": false,
+            "source": "llm",
+            "exact_match": true
+          },
+          {
+            "run": 3,
+            "ea_seconds": 3.566,
+            "service_types": [
+              "AMBULANCE",
+              "FIRE"
+            ],
+            "category": "FIRE",
+            "severity_score": 4,
+            "victim_count": 1,
+            "escalation_police": false,
+            "needs_towing": false,
+            "source": "llm",
+            "exact_match": true
+          }
+        ],
+        "all_runs_agree": true
+      },
+      {
+        "id": "F02",
+        "group": "FIRE",
+        "ambiguous": false,
+        "expected": [
+          "AMBULANCE",
+          "FIRE"
+        ],
+        "runs": [
+          {
+            "run": 1,
+            "ea_seconds": 3.436,
+            "service_types": [
+              "AMBULANCE",
+              "FIRE"
+            ],
+            "category": "FIRE",
+            "severity_score": 6,
+            "victim_count": 1,
+            "escalation_police": false,
+            "needs_towing": false,
+            "source": "llm",
+            "exact_match": true
+          },
+          {
+            "run": 2,
+            "ea_seconds": 3.164,
+            "service_types": [
+              "AMBULANCE",
+              "FIRE"
+            ],
+            "category": "FIRE",
+            "severity_score": 7,
+            "victim_count": 1,
+            "escalation_police": false,
+            "needs_towing": false,
+            "source": "llm",
+            "exact_match": true
+          },
+          {
+            "run": 3,
+            "ea_seconds": 3.329,
+            "service_types": [
+              "AMBULANCE",
+              "FIRE"
+            ],
+            "category": "FIRE",
+            "severity_score": 6,
+            "victim_count": 1,
+            "escalation_police": false,
+            "needs_towing": false,
+            "source": "llm",
+            "exact_match": true
+          }
+        ],
+        "all_runs_agree": true
+      },
+      {
+        "id": "F03",
+        "group": "FIRE",
+        "ambiguous": false,
+        "expected": [
+          "AMBULANCE",
+          "FIRE"
+        ],
+        "runs": [
+          {
+            "run": 1,
+            "ea_seconds": 3.629,
+            "service_types": [
+              "AMBULANCE",
+              "FIRE"
+            ],
+            "category": "FIRE",
+            "severity_score": 5,
+            "victim_count": 1,
+            "escalation_police": false,
+            "needs_towing": false,
+            "source": "llm",
+            "exact_match": true
+          },
+          {
+            "run": 2,
+            "ea_seconds": 3.121,
+            "service_types": [
+              "AMBULANCE",
+              "FIRE"
+            ],
+            "category": "FIRE",
+            "severity_score": 6,
+            "victim_count": 1,
+            "escalation_police": false,
+            "needs_towing": false,
+            "source": "llm",
+            "exact_match": true
+          },
+          {
+            "run": 3,
+            "ea_seconds": 3.395,
+            "service_types": [
+              "AMBULANCE",
+              "FIRE"
+            ],
+            "category": "FIRE",
+            "severity_score": 6,
+            "victim_count": 1,
+            "escalation_police": false,
+            "needs_towing": false,
+            "source": "llm",
+            "exact_match": true
+          }
+        ],
+        "all_runs_agree": true
+      },
+      {
+        "id": "F04",
+        "group": "FIRE",
+        "ambiguous": false,
+        "expected": [
+          "AMBULANCE",
+          "FIRE"
+        ],
+        "runs": [
+          {
+            "run": 1,
+            "ea_seconds": 3.498,
+            "service_types": [
+              "AMBULANCE",
+              "FIRE"
+            ],
+            "category": "FIRE",
+            "severity_score": 5,
+            "victim_count": 1,
+            "escalation_police": false,
+            "needs_towing": false,
+            "source": "llm",
+            "exact_match": true
+          },
+          {
+            "run": 2,
+            "ea_seconds": 3.01,
+            "service_types": [
+              "AMBULANCE",
+              "FIRE"
+            ],
+            "category": "FIRE",
+            "severity_score": 5,
+            "victim_count": 1,
+            "escalation_police": false,
+            "needs_towing": false,
+            "source": "llm",
+            "exact_match": true
+          },
+          {
+            "run": 3,
+            "ea_seconds": 3.21,
+            "service_types": [
+              "AMBULANCE",
+              "FIRE"
+            ],
+            "category": "FIRE",
+            "severity_score": 5,
+            "victim_count": 1,
+            "escalation_police": false,
+            "needs_towing": false,
+            "source": "llm",
+            "exact_match": true
+          }
+        ],
+        "all_runs_agree": true
+      },
+      {
+        "id": "F05",
+        "group": "FIRE",
+        "ambiguous": true,
+        "expected": [
+          "AMBULANCE",
+          "FIRE"
+        ],
+        "runs": [
+          {
+            "run": 1,
+            "ea_seconds": 2.833,
+            "service_types": [
+              "AMBULANCE",
+              "FIRE"
+            ],
+            "category": "FIRE",
+            "severity_score": 7,
+            "victim_count": 1,
+            "escalation_police": false,
+            "needs_towing": false,
+            "source": "llm",
+            "exact_match": true
+          },
+          {
+            "run": 2,
+            "ea_seconds": 3.662,
+            "service_types": [
+              "AMBULANCE",
+              "FIRE",
+              "POLICE"
+            ],
+            "category": "FIRE",
+            "severity_score": 8,
+            "victim_count": 1,
+            "escalation_police": true,
+            "needs_towing": false,
+            "source": "llm",
+            "exact_match": false
+          },
+          {
+            "run": 3,
+            "ea_seconds": 3.171,
+            "service_types": [
+              "AMBULANCE",
+              "FIRE"
+            ],
+            "category": "FIRE",
+            "severity_score": 7,
+            "victim_count": 1,
+            "escalation_police": false,
+            "needs_towing": false,
+            "source": "llm",
+            "exact_match": true
+          }
+        ],
+        "all_runs_agree": false
+      },
+      {
+        "id": "F06",
+        "group": "FIRE",
+        "ambiguous": true,
+        "expected": [
+          "AMBULANCE",
+          "FIRE"
+        ],
+        "runs": [
+          {
+            "run": 1,
+            "ea_seconds": 2.983,
+            "service_types": [
+              "AMBULANCE",
+              "FIRE"
+            ],
+            "category": "FIRE",
+            "severity_score": 3,
+            "victim_count": 1,
+            "escalation_police": false,
+            "needs_towing": false,
+            "source": "llm",
+            "exact_match": true
+          },
+          {
+            "run": 2,
+            "ea_seconds": 3.139,
+            "service_types": [
+              "AMBULANCE",
+              "FIRE"
+            ],
+            "category": "FIRE",
+            "severity_score": 4,
+            "victim_count": 1,
+            "escalation_police": false,
+            "needs_towing": false,
+            "source": "llm",
+            "exact_match": true
+          },
+          {
+            "run": 3,
+            "ea_seconds": 3.197,
+            "service_types": [
+              "AMBULANCE",
+              "FIRE"
+            ],
+            "category": "FIRE",
+            "severity_score": 4,
+            "victim_count": 1,
+            "escalation_police": false,
+            "needs_towing": false,
+            "source": "llm",
+            "exact_match": true
+          }
+        ],
+        "all_runs_agree": true
+      },
+      {
+        "id": "H01",
+        "group": "THREAT",
+        "ambiguous": false,
+        "expected": [
+          "POLICE"
+        ],
+        "runs": [
+          {
+            "run": 1,
+            "ea_seconds": 3.129,
+            "service_types": [
+              "POLICE"
+            ],
+            "category": "THREAT",
+            "severity_score": 7,
+            "victim_count": 1,
+            "escalation_police": false,
+            "needs_towing": false,
+            "source": "llm",
+            "exact_match": true
+          },
+          {
+            "run": 2,
+            "ea_seconds": 2.998,
+            "service_types": [
+              "POLICE"
+            ],
+            "category": "THREAT",
+            "severity_score": 7,
+            "victim_count": 1,
+            "escalation_police": false,
+            "needs_towing": false,
+            "source": "llm",
+            "exact_match": true
+          },
+          {
+            "run": 3,
+            "ea_seconds": 3.342,
+            "service_types": [
+              "POLICE"
+            ],
+            "category": "THREAT",
+            "severity_score": 6,
+            "victim_count": 1,
+            "escalation_police": false,
+            "needs_towing": false,
+            "source": "llm",
+            "exact_match": true
+          }
+        ],
+        "all_runs_agree": true
+      },
+      {
+        "id": "H02",
+        "group": "THREAT",
+        "ambiguous": false,
+        "expected": [
+          "POLICE"
+        ],
+        "runs": [
+          {
+            "run": 1,
+            "ea_seconds": 3.24,
+            "service_types": [
+              "POLICE"
+            ],
+            "category": "THREAT",
+            "severity_score": 8,
+            "victim_count": 1,
+            "escalation_police": true,
+            "needs_towing": false,
+            "source": "llm",
+            "exact_match": true
+          },
+          {
+            "run": 2,
+            "ea_seconds": 3.056,
+            "service_types": [
+              "POLICE"
+            ],
+            "category": "THREAT",
+            "severity_score": 9,
+            "victim_count": 1,
+            "escalation_police": true,
+            "needs_towing": false,
+            "source": "llm",
+            "exact_match": true
+          },
+          {
+            "run": 3,
+            "ea_seconds": 2.856,
+            "service_types": [
+              "POLICE"
+            ],
+            "category": "THREAT",
+            "severity_score": 8,
+            "victim_count": 1,
+            "escalation_police": true,
+            "needs_towing": false,
+            "source": "llm",
+            "exact_match": true
+          }
+        ],
+        "all_runs_agree": true
+      },
+      {
+        "id": "H03",
+        "group": "THREAT",
+        "ambiguous": false,
+        "expected": [
+          "POLICE"
+        ],
+        "runs": [
+          {
+            "run": 1,
+            "ea_seconds": 2.69,
+            "service_types": [
+              "POLICE"
+            ],
+            "category": "THREAT",
+            "severity_score": 7,
+            "victim_count": 1,
+            "escalation_police": false,
+            "needs_towing": false,
+            "source": "llm",
+            "exact_match": true
+          },
+          {
+            "run": 2,
+            "ea_seconds": 3.306,
+            "service_types": [
+              "POLICE"
+            ],
+            "category": "THREAT",
+            "severity_score": 8,
+            "victim_count": 1,
+            "escalation_police": true,
+            "needs_towing": false,
+            "source": "llm",
+            "exact_match": true
+          },
+          {
+            "run": 3,
+            "ea_seconds": 2.98,
+            "service_types": [
+              "POLICE"
+            ],
+            "category": "THREAT",
+            "severity_score": 7,
+            "victim_count": 1,
+            "escalation_police": false,
+            "needs_towing": false,
+            "source": "llm",
+            "exact_match": true
+          }
+        ],
+        "all_runs_agree": true
+      },
+      {
+        "id": "H04",
+        "group": "THREAT",
+        "ambiguous": false,
+        "expected": [
+          "POLICE"
+        ],
+        "runs": [
+          {
+            "run": 1,
+            "ea_seconds": 3.684,
+            "service_types": [
+              "POLICE"
+            ],
+            "category": "THREAT",
+            "severity_score": 7,
+            "victim_count": 1,
+            "escalation_police": false,
+            "needs_towing": false,
+            "source": "llm",
+            "exact_match": true
+          },
+          {
+            "run": 2,
+            "ea_seconds": 2.621,
+            "service_types": [
+              "POLICE"
+            ],
+            "category": "THREAT",
+            "severity_score": 7,
+            "victim_count": 1,
+            "escalation_police": false,
+            "needs_towing": false,
+            "source": "llm",
+            "exact_match": true
+          },
+          {
+            "run": 3,
+            "ea_seconds": 2.798,
+            "service_types": [
+              "POLICE"
+            ],
+            "category": "THREAT",
+            "severity_score": 7,
+            "victim_count": 1,
+            "escalation_police": false,
+            "needs_towing": false,
+            "source": "llm",
+            "exact_match": true
+          }
+        ],
+        "all_runs_agree": true
+      },
+      {
+        "id": "H05",
+        "group": "THREAT",
+        "ambiguous": true,
+        "expected": [
+          "POLICE"
+        ],
+        "runs": [
+          {
+            "run": 1,
+            "ea_seconds": 2.819,
+            "service_types": [
+              "POLICE"
+            ],
+            "category": "THREAT",
+            "severity_score": 7,
+            "victim_count": 1,
+            "escalation_police": false,
+            "needs_towing": false,
+            "source": "llm",
+            "exact_match": true
+          },
+          {
+            "run": 2,
+            "ea_seconds": 3.102,
+            "service_types": [
+              "POLICE"
+            ],
+            "category": "THREAT",
+            "severity_score": 7,
+            "victim_count": 1,
+            "escalation_police": false,
+            "needs_towing": false,
+            "source": "llm",
+            "exact_match": true
+          },
+          {
+            "run": 3,
+            "ea_seconds": 2.965,
+            "service_types": [
+              "POLICE"
+            ],
+            "category": "THREAT",
+            "severity_score": 7,
+            "victim_count": 1,
+            "escalation_police": false,
+            "needs_towing": false,
+            "source": "llm",
+            "exact_match": true
+          }
+        ],
+        "all_runs_agree": true
+      },
+      {
+        "id": "M01",
+        "group": "MULTI",
+        "ambiguous": false,
+        "expected": [
+          "AMBULANCE",
+          "FIRE",
+          "POLICE"
+        ],
+        "runs": [
+          {
+            "run": 1,
+            "ea_seconds": 3.083,
+            "service_types": [
+              "AMBULANCE",
+              "FIRE",
+              "POLICE"
+            ],
+            "category": "MULTI",
+            "severity_score": 8,
+            "victim_count": 4,
+            "escalation_police": true,
+            "needs_towing": false,
+            "source": "llm",
+            "exact_match": true
+          },
+          {
+            "run": 2,
+            "ea_seconds": 2.823,
+            "service_types": [
+              "AMBULANCE",
+              "FIRE",
+              "POLICE"
+            ],
+            "category": "MULTI",
+            "severity_score": 9,
+            "victim_count": 4,
+            "escalation_police": true,
+            "needs_towing": false,
+            "source": "llm",
+            "exact_match": true
+          },
+          {
+            "run": 3,
+            "ea_seconds": 2.831,
+            "service_types": [
+              "AMBULANCE",
+              "FIRE",
+              "POLICE"
+            ],
+            "category": "MULTI",
+            "severity_score": 9,
+            "victim_count": 4,
+            "escalation_police": true,
+            "needs_towing": false,
+            "source": "llm",
+            "exact_match": true
+          }
+        ],
+        "all_runs_agree": true
+      },
+      {
+        "id": "M02",
+        "group": "MULTI",
+        "ambiguous": false,
+        "expected": [
+          "AMBULANCE",
+          "FIRE",
+          "POLICE"
+        ],
+        "runs": [
+          {
+            "run": 1,
+            "ea_seconds": 3.101,
+            "service_types": [
+              "AMBULANCE",
+              "FIRE",
+              "POLICE"
+            ],
+            "category": "MULTI",
+            "severity_score": 8,
+            "victim_count": 3,
+            "escalation_police": true,
+            "needs_towing": false,
+            "source": "llm",
+            "exact_match": true
+          },
+          {
+            "run": 2,
+            "ea_seconds": 3.007,
+            "service_types": [
+              "AMBULANCE",
+              "FIRE",
+              "POLICE"
+            ],
+            "category": "MULTI",
+            "severity_score": 8,
+            "victim_count": 3,
+            "escalation_police": true,
+            "needs_towing": false,
+            "source": "llm",
+            "exact_match": true
+          },
+          {
+            "run": 3,
+            "ea_seconds": 3.167,
+            "service_types": [
+              "AMBULANCE",
+              "FIRE",
+              "POLICE"
+            ],
+            "category": "MULTI",
+            "severity_score": 9,
+            "victim_count": 3,
+            "escalation_police": true,
+            "needs_towing": false,
+            "source": "llm",
+            "exact_match": true
+          }
+        ],
+        "all_runs_agree": true
+      },
+      {
+        "id": "M03",
+        "group": "MULTI",
+        "ambiguous": false,
+        "expected": [
+          "AMBULANCE",
+          "FIRE",
+          "POLICE"
+        ],
+        "runs": [
+          {
+            "run": 1,
+            "ea_seconds": 2.989,
+            "service_types": [
+              "AMBULANCE",
+              "FIRE",
+              "POLICE"
+            ],
+            "category": "MULTI",
+            "severity_score": 8,
+            "victim_count": 4,
+            "escalation_police": true,
+            "needs_towing": false,
+            "source": "llm",
+            "exact_match": true
+          },
+          {
+            "run": 2,
+            "ea_seconds": 3.073,
+            "service_types": [
+              "AMBULANCE",
+              "FIRE",
+              "POLICE"
+            ],
+            "category": "MULTI",
+            "severity_score": 8,
+            "victim_count": 4,
+            "escalation_police": true,
+            "needs_towing": false,
+            "source": "llm",
+            "exact_match": true
+          },
+          {
+            "run": 3,
+            "ea_seconds": 2.931,
+            "service_types": [
+              "AMBULANCE",
+              "FIRE",
+              "POLICE"
+            ],
+            "category": "MULTI",
+            "severity_score": 7,
+            "victim_count": 4,
+            "escalation_police": false,
+            "needs_towing": false,
+            "source": "llm",
+            "exact_match": true
+          }
+        ],
+        "all_runs_agree": true
+      },
+      {
+        "id": "M04",
+        "group": "MULTI",
+        "ambiguous": false,
+        "expected": [
+          "AMBULANCE",
+          "FIRE",
+          "POLICE"
+        ],
+        "runs": [
+          {
+            "run": 1,
+            "ea_seconds": 3.19,
+            "service_types": [
+              "AMBULANCE",
+              "FIRE",
+              "POLICE"
+            ],
+            "category": "MULTI",
+            "severity_score": 7,
+            "victim_count": 5,
+            "escalation_police": false,
+            "needs_towing": false,
+            "source": "llm",
+            "exact_match": true
+          },
+          {
+            "run": 2,
+            "ea_seconds": 3.809,
+            "service_types": [
+              "AMBULANCE",
+              "FIRE",
+              "POLICE"
+            ],
+            "category": "MULTI",
+            "severity_score": 7,
+            "victim_count": 5,
+            "escalation_police": false,
+            "needs_towing": false,
+            "source": "llm",
+            "exact_match": true
+          },
+          {
+            "run": 3,
+            "ea_seconds": 3.067,
+            "service_types": [
+              "AMBULANCE",
+              "FIRE",
+              "POLICE"
+            ],
+            "category": "MULTI",
+            "severity_score": 8,
+            "victim_count": 5,
+            "escalation_police": true,
+            "needs_towing": false,
+            "source": "llm",
+            "exact_match": true
+          }
+        ],
+        "all_runs_agree": true
+      },
+      {
+        "id": "M05",
+        "group": "MULTI",
+        "ambiguous": true,
+        "expected": [
+          "AMBULANCE",
+          "FIRE",
+          "POLICE"
+        ],
+        "runs": [
+          {
+            "run": 1,
+            "ea_seconds": 3.161,
+            "service_types": [
+              "AMBULANCE",
+              "FIRE",
+              "POLICE"
+            ],
+            "category": "MULTI",
+            "severity_score": 9,
+            "victim_count": 2,
+            "escalation_police": true,
+            "needs_towing": false,
+            "source": "llm",
+            "exact_match": true
+          },
+          {
+            "run": 2,
+            "ea_seconds": 3.939,
+            "service_types": [
+              "AMBULANCE",
+              "FIRE",
+              "POLICE"
+            ],
+            "category": "MULTI",
+            "severity_score": 9,
+            "victim_count": 2,
+            "escalation_police": true,
+            "needs_towing": false,
+            "source": "llm",
+            "exact_match": true
+          },
+          {
+            "run": 3,
+            "ea_seconds": 3.152,
+            "service_types": [
+              "AMBULANCE",
+              "FIRE",
+              "POLICE"
+            ],
+            "category": "MULTI",
+            "severity_score": 9,
+            "victim_count": 2,
+            "escalation_police": true,
+            "needs_towing": false,
+            "source": "llm",
+            "exact_match": true
+          }
+        ],
+        "all_runs_agree": true
+      },
+      {
+        "id": "P01",
+        "group": "POLICE_ESCALATION",
+        "ambiguous": false,
+        "expected": [
+          "AMBULANCE",
+          "POLICE"
+        ],
+        "runs": [
+          {
+            "run": 1,
+            "ea_seconds": 3.281,
+            "service_types": [
+              "AMBULANCE",
+              "POLICE"
+            ],
+            "category": "TRAUMA",
+            "severity_score": 10,
+            "victim_count": 1,
+            "escalation_police": true,
+            "needs_towing": false,
+            "source": "llm",
+            "exact_match": true
+          },
+          {
+            "run": 2,
+            "ea_seconds": 3.73,
+            "service_types": [
+              "AMBULANCE",
+              "POLICE"
+            ],
+            "category": "TRAUMA",
+            "severity_score": 9,
+            "victim_count": 1,
+            "escalation_police": true,
+            "needs_towing": false,
+            "source": "llm",
+            "exact_match": true
+          },
+          {
+            "run": 3,
+            "ea_seconds": 3.098,
+            "service_types": [
+              "AMBULANCE",
+              "POLICE"
+            ],
+            "category": "TRAUMA",
+            "severity_score": 9,
+            "victim_count": 1,
+            "escalation_police": true,
+            "needs_towing": false,
+            "source": "llm",
+            "exact_match": true
+          }
+        ],
+        "all_runs_agree": true
+      },
+      {
+        "id": "P02",
+        "group": "POLICE_ESCALATION",
+        "ambiguous": false,
+        "expected": [
+          "AMBULANCE",
+          "POLICE"
+        ],
+        "runs": [
+          {
+            "run": 1,
+            "ea_seconds": 3.224,
+            "service_types": [
+              "AMBULANCE",
+              "POLICE"
+            ],
+            "category": "TRAUMA",
+            "severity_score": 9,
+            "victim_count": 1,
+            "escalation_police": true,
+            "needs_towing": false,
+            "source": "llm",
+            "exact_match": true
+          },
+          {
+            "run": 2,
+            "ea_seconds": 2.978,
+            "service_types": [
+              "AMBULANCE",
+              "POLICE"
+            ],
+            "category": "TRAUMA",
+            "severity_score": 10,
+            "victim_count": 1,
+            "escalation_police": true,
+            "needs_towing": false,
+            "source": "llm",
+            "exact_match": true
+          },
+          {
+            "run": 3,
+            "ea_seconds": 3.198,
+            "service_types": [
+              "AMBULANCE",
+              "POLICE"
+            ],
+            "category": "TRAUMA",
+            "severity_score": 9,
+            "victim_count": 1,
+            "escalation_police": true,
+            "needs_towing": false,
+            "source": "llm",
+            "exact_match": true
+          }
+        ],
+        "all_runs_agree": true
+      },
+      {
+        "id": "P03",
+        "group": "POLICE_ESCALATION",
+        "ambiguous": false,
+        "expected": [
+          "AMBULANCE",
+          "POLICE"
+        ],
+        "runs": [
+          {
+            "run": 1,
+            "ea_seconds": 2.764,
+            "service_types": [
+              "AMBULANCE",
+              "POLICE"
+            ],
+            "category": "TRAUMA",
+            "severity_score": 9,
+            "victim_count": 1,
+            "escalation_police": true,
+            "needs_towing": false,
+            "source": "llm",
+            "exact_match": true
+          },
+          {
+            "run": 2,
+            "ea_seconds": 3.543,
+            "service_types": [
+              "AMBULANCE",
+              "POLICE"
+            ],
+            "category": "TRAUMA",
+            "severity_score": 9,
+            "victim_count": 1,
+            "escalation_police": true,
+            "needs_towing": false,
+            "source": "llm",
+            "exact_match": true
+          },
+          {
+            "run": 3,
+            "ea_seconds": 3.075,
+            "service_types": [
+              "AMBULANCE",
+              "POLICE"
+            ],
+            "category": "TRAUMA",
+            "severity_score": 9,
+            "victim_count": 1,
+            "escalation_police": true,
+            "needs_towing": false,
+            "source": "llm",
+            "exact_match": true
+          }
+        ],
+        "all_runs_agree": true
+      },
+      {
+        "id": "W01",
+        "group": "TOWING",
+        "ambiguous": false,
+        "expected": [
+          "AMBULANCE",
+          "TOWING"
+        ],
+        "runs": [
+          {
+            "run": 1,
+            "ea_seconds": 3.107,
+            "service_types": [
+              "AMBULANCE",
+              "TOWING"
+            ],
+            "category": "TRAUMA",
+            "severity_score": 3,
+            "victim_count": 1,
+            "escalation_police": false,
+            "needs_towing": true,
+            "source": "llm",
+            "exact_match": true
+          },
+          {
+            "run": 2,
+            "ea_seconds": 3.327,
+            "service_types": [
+              "AMBULANCE",
+              "TOWING"
+            ],
+            "category": "TRAUMA",
+            "severity_score": 3,
+            "victim_count": 1,
+            "escalation_police": false,
+            "needs_towing": true,
+            "source": "llm",
+            "exact_match": true
+          },
+          {
+            "run": 3,
+            "ea_seconds": 3.45,
+            "service_types": [
+              "AMBULANCE",
+              "TOWING"
+            ],
+            "category": "TRAUMA",
+            "severity_score": 4,
+            "victim_count": 1,
+            "escalation_police": false,
+            "needs_towing": true,
+            "source": "llm",
+            "exact_match": true
+          }
+        ],
+        "all_runs_agree": true
+      },
+      {
+        "id": "W02",
+        "group": "TOWING",
+        "ambiguous": false,
+        "expected": [
+          "AMBULANCE",
+          "TOWING"
+        ],
+        "runs": [
+          {
+            "run": 1,
+            "ea_seconds": 3.822,
+            "service_types": [
+              "AMBULANCE",
+              "TOWING"
+            ],
+            "category": "TRAUMA",
+            "severity_score": 4,
+            "victim_count": 1,
+            "escalation_police": false,
+            "needs_towing": true,
+            "source": "llm",
+            "exact_match": true
+          },
+          {
+            "run": 2,
+            "ea_seconds": 3.1,
+            "service_types": [
+              "AMBULANCE",
+              "TOWING"
+            ],
+            "category": "TRAUMA",
+            "severity_score": 4,
+            "victim_count": 1,
+            "escalation_police": false,
+            "needs_towing": true,
+            "source": "llm",
+            "exact_match": true
+          },
+          {
+            "run": 3,
+            "ea_seconds": 3.675,
+            "service_types": [
+              "AMBULANCE",
+              "TOWING"
+            ],
+            "category": "TRAUMA",
+            "severity_score": 4,
+            "victim_count": 1,
+            "escalation_police": false,
+            "needs_towing": true,
+            "source": "llm",
+            "exact_match": true
+          }
+        ],
+        "all_runs_agree": true
+      },
+      {
+        "id": "W03",
+        "group": "TOWING",
+        "ambiguous": false,
+        "expected": [
+          "AMBULANCE",
+          "TOWING"
+        ],
+        "runs": [
+          {
+            "run": 1,
+            "ea_seconds": 3.268,
+            "service_types": [
+              "AMBULANCE",
+              "TOWING"
+            ],
+            "category": "TRAUMA",
+            "severity_score": 4,
+            "victim_count": 1,
+            "escalation_police": false,
+            "needs_towing": true,
+            "source": "llm",
+            "exact_match": true
+          },
+          {
+            "run": 2,
+            "ea_seconds": 3.263,
+            "service_types": [
+              "AMBULANCE",
+              "TOWING"
+            ],
+            "category": "TRAUMA",
+            "severity_score": 3,
+            "victim_count": 1,
+            "escalation_police": false,
+            "needs_towing": true,
+            "source": "llm",
+            "exact_match": true
+          },
+          {
+            "run": 3,
+            "ea_seconds": 3.038,
+            "service_types": [
+              "AMBULANCE",
+              "TOWING"
+            ],
+            "category": "TRAUMA",
+            "severity_score": 3,
+            "victim_count": 1,
+            "escalation_police": false,
+            "needs_towing": true,
+            "source": "llm",
+            "exact_match": true
+          }
+        ],
+        "all_runs_agree": true
+      }
+    ]
+  },
+  "latency": {
+    "ea_step_s": {
+      "n": 90,
+      "p50": 3.168627815990476,
+      "p95": 3.8160335372987904,
+      "max": 5.083195900020655
+    },
+    "summary": {
+      "submit_to_first_services_notified_s": {
+        "n": 30,
+        "p50": 5.9885,
+        "p95": 6.75405,
+        "max": 7.33
+      },
+      "runs_without_any_notification": 0,
+      "pipeline_dispatched_correct_types_pct": 96.66666666666667
+    },
+    "scenarios": [
+      {
+        "report_id": "6b1276e359ff5905f1810f91",
+        "submit_to_first_notified_s": 5.925,
+        "dispatched_service_types": [
+          "AMBULANCE"
+        ],
+        "expected": [
+          "AMBULANCE"
+        ],
+        "dispatched_correct": true,
+        "assessment_source": "llm",
+        "assessment_category": "TRAUMA",
+        "assessment_severity": 2,
+        "id": "T01"
+      },
+      {
+        "report_id": "6b1276ee59ff5905f1810f92",
+        "submit_to_first_notified_s": 7.33,
+        "dispatched_service_types": [
+          "AMBULANCE"
+        ],
+        "expected": [
+          "AMBULANCE"
+        ],
+        "dispatched_correct": true,
+        "assessment_source": "llm",
+        "assessment_category": "TRAUMA",
+        "assessment_severity": 2,
+        "id": "T02"
+      },
+      {
+        "report_id": "6b1276fb59ff5905f1810f93",
+        "submit_to_first_notified_s": 6.159,
+        "dispatched_service_types": [
+          "AMBULANCE"
+        ],
+        "expected": [
+          "AMBULANCE"
+        ],
+        "dispatched_correct": true,
+        "assessment_source": "llm",
+        "assessment_category": "TRAUMA",
+        "assessment_severity": 2,
+        "id": "T03"
+      },
+      {
+        "report_id": "6b12770659ff5905f1810f94",
+        "submit_to_first_notified_s": 6.02,
+        "dispatched_service_types": [
+          "AMBULANCE"
+        ],
+        "expected": [
+          "AMBULANCE"
+        ],
+        "dispatched_correct": true,
+        "assessment_source": "llm",
+        "assessment_category": "TRAUMA",
+        "assessment_severity": 3,
+        "id": "T04"
+      },
+      {
+        "report_id": "6b12771159ff5905f1810f95",
+        "submit_to_first_notified_s": 5.972,
+        "dispatched_service_types": [
+          "AMBULANCE"
+        ],
+        "expected": [
+          "AMBULANCE"
+        ],
+        "dispatched_correct": true,
+        "assessment_source": "llm",
+        "assessment_category": "TRAUMA",
+        "assessment_severity": 3,
+        "id": "T05"
+      },
+      {
+        "report_id": "6b12771c59ff5905f1810f96",
+        "submit_to_first_notified_s": 5.806,
+        "dispatched_service_types": [
+          "AMBULANCE"
+        ],
+        "expected": [
+          "AMBULANCE"
+        ],
+        "dispatched_correct": true,
+        "assessment_source": "llm",
+        "assessment_category": "TRAUMA",
+        "assessment_severity": 4,
+        "id": "T06"
+      },
+      {
+        "report_id": "6b12772759ff5905f1810f97",
+        "submit_to_first_notified_s": 5.913,
+        "dispatched_service_types": [
+          "AMBULANCE"
+        ],
+        "expected": [
+          "AMBULANCE"
+        ],
+        "dispatched_correct": true,
+        "assessment_source": "llm",
+        "assessment_category": "TRAUMA",
+        "assessment_severity": 3,
+        "id": "T07"
+      },
+      {
+        "report_id": "6b12773259ff5905f1810f98",
+        "submit_to_first_notified_s": 6.024,
+        "dispatched_service_types": [
+          "AMBULANCE"
+        ],
+        "expected": [
+          "AMBULANCE"
+        ],
+        "dispatched_correct": true,
+        "assessment_source": "llm",
+        "assessment_category": "TRAUMA",
+        "assessment_severity": 2,
+        "id": "T08"
+      },
+      {
+        "report_id": "6b12773d59ff5905f1810f99",
+        "submit_to_first_notified_s": 6.127,
+        "dispatched_service_types": [
+          "AMBULANCE",
+          "FIRE"
+        ],
+        "expected": [
+          "AMBULANCE",
+          "FIRE"
+        ],
+        "dispatched_correct": true,
+        "assessment_source": "llm",
+        "assessment_category": "FIRE",
+        "assessment_severity": 4,
+        "id": "F01"
+      },
+      {
+        "report_id": "6b12774859ff5905f1810f9a",
+        "submit_to_first_notified_s": 6.241,
+        "dispatched_service_types": [
+          "AMBULANCE",
+          "FIRE"
+        ],
+        "expected": [
+          "AMBULANCE",
+          "FIRE"
+        ],
+        "dispatched_correct": true,
+        "assessment_source": "llm",
+        "assessment_category": "FIRE",
+        "assessment_severity": 5,
+        "id": "F02"
+      },
+      {
+        "report_id": "6b12775359ff5905f1810f9b",
+        "submit_to_first_notified_s": 5.911,
+        "dispatched_service_types": [
+          "AMBULANCE",
+          "FIRE"
+        ],
+        "expected": [
+          "AMBULANCE",
+          "FIRE"
+        ],
+        "dispatched_correct": true,
+        "assessment_source": "llm",
+        "assessment_category": "FIRE",
+        "assessment_severity": 6,
+        "id": "F03"
+      },
+      {
+        "report_id": "6b12775e59ff5905f1810f9c",
+        "submit_to_first_notified_s": 5.686,
+        "dispatched_service_types": [
+          "AMBULANCE",
+          "FIRE"
+        ],
+        "expected": [
+          "AMBULANCE",
+          "FIRE"
+        ],
+        "dispatched_correct": true,
+        "assessment_source": "llm",
+        "assessment_category": "FIRE",
+        "assessment_severity": 6,
+        "id": "F04"
+      },
+      {
+        "report_id": "6b12776859ff5905f1810f9d",
+        "submit_to_first_notified_s": 6.704,
+        "dispatched_service_types": [
+          "AMBULANCE"
+        ],
+        "expected": [
+          "AMBULANCE",
+          "FIRE"
+        ],
+        "dispatched_correct": false,
+        "assessment_source": "llm",
+        "assessment_category": "TRAUMA",
+        "assessment_severity": 6,
+        "id": "F05"
+      },
+      {
+        "report_id": "6b12777459ff5905f1810f9e",
+        "submit_to_first_notified_s": 5.587,
+        "dispatched_service_types": [
+          "AMBULANCE",
+          "FIRE"
+        ],
+        "expected": [
+          "AMBULANCE",
+          "FIRE"
+        ],
+        "dispatched_correct": true,
+        "assessment_source": "llm",
+        "assessment_category": "FIRE",
+        "assessment_severity": 3,
+        "id": "F06"
+      },
+      {
+        "report_id": "6b12777f59ff5905f1810f9f",
+        "submit_to_first_notified_s": 6.435,
+        "dispatched_service_types": [
+          "POLICE"
+        ],
+        "expected": [
+          "POLICE"
+        ],
+        "dispatched_correct": true,
+        "assessment_source": "llm",
+        "assessment_category": "THREAT",
+        "assessment_severity": 6,
+        "id": "H01"
+      },
+      {
+        "report_id": "6b12778a59ff5905f1810fa0",
+        "submit_to_first_notified_s": 5.636,
+        "dispatched_service_types": [
+          "POLICE"
+        ],
+        "expected": [
+          "POLICE"
+        ],
+        "dispatched_correct": true,
+        "assessment_source": "llm",
+        "assessment_category": "THREAT",
+        "assessment_severity": 8,
+        "id": "H02"
+      },
+      {
+        "report_id": "6b12779559ff5905f1810fa1",
+        "submit_to_first_notified_s": 5.643,
+        "dispatched_service_types": [
+          "POLICE"
+        ],
+        "expected": [
+          "POLICE"
+        ],
+        "dispatched_correct": true,
+        "assessment_source": "llm",
+        "assessment_category": "THREAT",
+        "assessment_severity": 7,
+        "id": "H03"
+      },
+      {
+        "report_id": "6b1277a059ff5905f1810fa2",
+        "submit_to_first_notified_s": 5.918,
+        "dispatched_service_types": [
+          "POLICE"
+        ],
+        "expected": [
+          "POLICE"
+        ],
+        "dispatched_correct": true,
+        "assessment_source": "llm",
+        "assessment_category": "THREAT",
+        "assessment_severity": 7,
+        "id": "H04"
+      },
+      {
+        "report_id": "6b1277aa59ff5905f1810fa3",
+        "submit_to_first_notified_s": 6.022,
+        "dispatched_service_types": [
+          "POLICE"
+        ],
+        "expected": [
+          "POLICE"
+        ],
+        "dispatched_correct": true,
+        "assessment_source": "llm",
+        "assessment_category": "THREAT",
+        "assessment_severity": 6,
+        "id": "H05"
+      },
+      {
+        "report_id": "6b1277b559ff5905f1810fa4",
+        "submit_to_first_notified_s": 6.003,
+        "dispatched_service_types": [
+          "AMBULANCE",
+          "FIRE",
+          "POLICE"
+        ],
+        "expected": [
+          "AMBULANCE",
+          "FIRE",
+          "POLICE"
+        ],
+        "dispatched_correct": true,
+        "assessment_source": "llm",
+        "assessment_category": "MULTI",
+        "assessment_severity": 9,
+        "id": "M01"
+      },
+      {
+        "report_id": "6b1277c059ff5905f1810fa5",
+        "submit_to_first_notified_s": 5.974,
+        "dispatched_service_types": [
+          "AMBULANCE",
+          "FIRE",
+          "POLICE"
+        ],
+        "expected": [
+          "AMBULANCE",
+          "FIRE",
+          "POLICE"
+        ],
+        "dispatched_correct": true,
+        "assessment_source": "llm",
+        "assessment_category": "MULTI",
+        "assessment_severity": 9,
+        "id": "M02"
+      },
+      {
+        "report_id": "6b1277cb59ff5905f1810fa6",
+        "submit_to_first_notified_s": 6.795,
+        "dispatched_service_types": [
+          "AMBULANCE",
+          "FIRE",
+          "POLICE"
+        ],
+        "expected": [
+          "AMBULANCE",
+          "FIRE",
+          "POLICE"
+        ],
+        "dispatched_correct": true,
+        "assessment_source": "llm",
+        "assessment_category": "MULTI",
+        "assessment_severity": 8,
+        "id": "M03"
+      },
+      {
+        "report_id": "6b1277d659ff5905f1810fa7",
+        "submit_to_first_notified_s": 5.94,
+        "dispatched_service_types": [
+          "AMBULANCE",
+          "FIRE",
+          "POLICE"
+        ],
+        "expected": [
+          "AMBULANCE",
+          "FIRE",
+          "POLICE"
+        ],
+        "dispatched_correct": true,
+        "assessment_source": "llm",
+        "assessment_category": "MULTI",
+        "assessment_severity": 6,
+        "id": "M04"
+      },
+      {
+        "report_id": "6b1277e159ff5905f1810fa8",
+        "submit_to_first_notified_s": 6.544,
+        "dispatched_service_types": [
+          "AMBULANCE",
+          "FIRE",
+          "POLICE"
+        ],
+        "expected": [
+          "AMBULANCE",
+          "FIRE",
+          "POLICE"
+        ],
+        "dispatched_correct": true,
+        "assessment_source": "llm",
+        "assessment_category": "MULTI",
+        "assessment_severity": 9,
+        "id": "M05"
+      },
+      {
+        "report_id": "6b1277ed59ff5905f1810fa9",
+        "submit_to_first_notified_s": 6.226,
+        "dispatched_service_types": [
+          "AMBULANCE",
+          "POLICE"
+        ],
+        "expected": [
+          "AMBULANCE",
+          "POLICE"
+        ],
+        "dispatched_correct": true,
+        "assessment_source": "llm",
+        "assessment_category": "TRAUMA",
+        "assessment_severity": 10,
+        "id": "P01"
+      },
+      {
+        "report_id": "6b1277f859ff5905f1810faa",
+        "submit_to_first_notified_s": 6.348,
+        "dispatched_service_types": [
+          "AMBULANCE",
+          "POLICE"
+        ],
+        "expected": [
+          "AMBULANCE",
+          "POLICE"
+        ],
+        "dispatched_correct": true,
+        "assessment_source": "llm",
+        "assessment_category": "TRAUMA",
+        "assessment_severity": 9,
+        "id": "P02"
+      },
+      {
+        "report_id": "6b12780359ff5905f1810fab",
+        "submit_to_first_notified_s": 5.866,
+        "dispatched_service_types": [
+          "AMBULANCE",
+          "POLICE"
+        ],
+        "expected": [
+          "AMBULANCE",
+          "POLICE"
+        ],
+        "dispatched_correct": true,
+        "assessment_source": "llm",
+        "assessment_category": "TRAUMA",
+        "assessment_severity": 9,
+        "id": "P03"
+      },
+      {
+        "report_id": "6b12780e59ff5905f1810fac",
+        "submit_to_first_notified_s": 5.909,
+        "dispatched_service_types": [
+          "AMBULANCE",
+          "TOWING"
+        ],
+        "expected": [
+          "AMBULANCE",
+          "TOWING"
+        ],
+        "dispatched_correct": true,
+        "assessment_source": "llm",
+        "assessment_category": "TRAUMA",
+        "assessment_severity": 3,
+        "id": "W01"
+      },
+      {
+        "report_id": "6b12781959ff5905f1810fad",
+        "submit_to_first_notified_s": 6.223,
+        "dispatched_service_types": [
+          "AMBULANCE",
+          "TOWING"
+        ],
+        "expected": [
+          "AMBULANCE",
+          "TOWING"
+        ],
+        "dispatched_correct": true,
+        "assessment_source": "llm",
+        "assessment_category": "TRAUMA",
+        "assessment_severity": 4,
+        "id": "W02"
+      },
+      {
+        "report_id": "6b12782459ff5905f1810fae",
+        "submit_to_first_notified_s": 5.805,
+        "dispatched_service_types": [
+          "AMBULANCE",
+          "TOWING"
+        ],
+        "expected": [
+          "AMBULANCE",
+          "TOWING"
+        ],
+        "dispatched_correct": true,
+        "assessment_source": "llm",
+        "assessment_category": "TRAUMA",
+        "assessment_severity": 3,
+        "id": "W03"
+      }
+    ]
+  },
+  "fallback": {
+    "summary": {
+      "scenarios": 10,
+      "fallback_used_pct": 100.0,
+      "dispatched_anything_pct": 100.0,
+      "dispatched_correct_types_pct": 80.0,
+      "submit_to_first_services_notified_s": {
+        "n": 10,
+        "p50": 4.5005,
+        "p95": 4.81945,
+        "max": 4.855
+      }
+    },
+    "scenarios": [
+      {
+        "report_id": "6b12782f59ff5905f1810faf",
+        "submit_to_first_notified_s": 4.473,
+        "dispatched_service_types": [
+          "AMBULANCE"
+        ],
+        "expected": [
+          "AMBULANCE"
+        ],
+        "dispatched_correct": true,
+        "assessment_source": "fallback",
+        "assessment_category": "TRAUMA",
+        "assessment_severity": 5,
+        "id": "T01"
+      },
+      {
+        "report_id": "6b12783859ff5905f1810fb0",
+        "submit_to_first_notified_s": 4.855,
+        "dispatched_service_types": [
+          "AMBULANCE"
+        ],
+        "expected": [
+          "AMBULANCE"
+        ],
+        "dispatched_correct": true,
+        "assessment_source": "fallback",
+        "assessment_category": "TRAUMA",
+        "assessment_severity": 5,
+        "id": "T04"
+      },
+      {
+        "report_id": "6b12784259ff5905f1810fb1",
+        "submit_to_first_notified_s": 4.431,
+        "dispatched_service_types": [
+          "AMBULANCE",
+          "POLICE"
+        ],
+        "expected": [
+          "AMBULANCE"
+        ],
+        "dispatched_correct": false,
+        "assessment_source": "fallback",
+        "assessment_category": "TRAUMA",
+        "assessment_severity": 8,
+        "id": "T07"
+      },
+      {
+        "report_id": "6b12784b59ff5905f1810fb2",
+        "submit_to_first_notified_s": 4.42,
+        "dispatched_service_types": [
+          "AMBULANCE",
+          "FIRE"
+        ],
+        "expected": [
+          "AMBULANCE",
+          "FIRE"
+        ],
+        "dispatched_correct": true,
+        "assessment_source": "fallback",
+        "assessment_category": "FIRE",
+        "assessment_severity": 5,
+        "id": "F02"
+      },
+      {
+        "report_id": "6b12785559ff5905f1810fb3",
+        "submit_to_first_notified_s": 4.705,
+        "dispatched_service_types": [
+          "AMBULANCE"
+        ],
+        "expected": [
+          "AMBULANCE",
+          "FIRE"
+        ],
+        "dispatched_correct": false,
+        "assessment_source": "fallback",
+        "assessment_category": "TRAUMA",
+        "assessment_severity": 5,
+        "id": "F05"
+      },
+      {
+        "report_id": "6b12785e59ff5905f1810fb4",
+        "submit_to_first_notified_s": 4.528,
+        "dispatched_service_types": [
+          "POLICE"
+        ],
+        "expected": [
+          "POLICE"
+        ],
+        "dispatched_correct": true,
+        "assessment_source": "fallback",
+        "assessment_category": "THREAT",
+        "assessment_severity": 5,
+        "id": "H02"
+      },
+      {
+        "report_id": "6b12786859ff5905f1810fb5",
+        "submit_to_first_notified_s": 4.361,
+        "dispatched_service_types": [
+          "POLICE"
+        ],
+        "expected": [
+          "POLICE"
+        ],
+        "dispatched_correct": true,
+        "assessment_source": "fallback",
+        "assessment_category": "THREAT",
+        "assessment_severity": 5,
+        "id": "H05"
+      },
+      {
+        "report_id": "6b12787159ff5905f1810fb6",
+        "submit_to_first_notified_s": 4.686,
+        "dispatched_service_types": [
+          "AMBULANCE",
+          "FIRE",
+          "POLICE"
+        ],
+        "expected": [
+          "AMBULANCE",
+          "FIRE",
+          "POLICE"
+        ],
+        "dispatched_correct": true,
+        "assessment_source": "fallback",
+        "assessment_category": "MULTI",
+        "assessment_severity": 8,
+        "id": "M03"
+      },
+      {
+        "report_id": "6b12787b59ff5905f1810fb7",
+        "submit_to_first_notified_s": 4.212,
+        "dispatched_service_types": [
+          "AMBULANCE",
+          "POLICE"
+        ],
+        "expected": [
+          "AMBULANCE",
+          "POLICE"
+        ],
+        "dispatched_correct": true,
+        "assessment_source": "fallback",
+        "assessment_category": "TRAUMA",
+        "assessment_severity": 8,
+        "id": "P01"
+      },
+      {
+        "report_id": "6b12788459ff5905f1810fb8",
+        "submit_to_first_notified_s": 4.776,
+        "dispatched_service_types": [
+          "AMBULANCE",
+          "TOWING"
+        ],
+        "expected": [
+          "AMBULANCE",
+          "TOWING"
+        ],
+        "dispatched_correct": true,
+        "assessment_source": "fallback",
+        "assessment_category": "TRAUMA",
+        "assessment_severity": 5,
+        "id": "W01"
+      }
+    ]
+  },
+  "cleanup": {
+    "reports_created": 130,
+    "reports_deleted": 130
+  }
+}

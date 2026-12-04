@@ -19,7 +19,7 @@ CATEGORY_TO_SERVICES = {
     "MULTI":  ["AMBULANCE", "FIRE", "POLICE"]
 }
 
-
+# TODO: Replace with real Twilio SMS when TWILIO_FROM_NUMBER is configured
 @mcp.tool()
 async def send_sms(phone: str, message: str) -> bool:
     """Send an SMS to a responder. *stub — prints to console*"""

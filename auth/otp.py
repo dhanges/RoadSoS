@@ -46,12 +46,10 @@ def verify_otp(phone: str, code: str) -> bool:
     client = _get_client()
     
     try:
-        print(f"[OTP Verify] Checking phone={phone} code={code}")
         check = client.verify.v2.services(TWILIO_VERIFY_SID) \
             .verification_checks \
             .create(to=phone, code=code)
         
-        print(f"[OTP Verify] Status={check.status}")
         return check.status == 'approved'
     
     except Exception as e:

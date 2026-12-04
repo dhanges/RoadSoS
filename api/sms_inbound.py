@@ -19,6 +19,9 @@ def parse_sms(body: str) -> dict | None:
     parts = body.strip().split("|")
     if len(parts) < 2 or parts[0].upper() != "ROADSOS":
         return None
+    if len(parts) > 9:
+        # extra "|" inside the address (older offline clients): rejoin the middle
+        parts = parts[:2] + ["/".join(parts[2:-6])] + parts[-6:]
 
     try:
         category  = parts[1].upper() if len(parts) > 1 else "TRAUMA"
@@ -57,6 +60,17 @@ def parse_sms(body: str) -> dict | None:
         return None
 
 
+# sender's phone prefix -> universal emergency number (longest prefix first)
+_PREFIX_EMERGENCY = [("+971", "999"), ("+91", "112"), ("+44", "999"), ("+1", "911")]
+
+
+def _local_emergency_number(phone: str) -> str:
+    for prefix, number in _PREFIX_EMERGENCY:
+        if (phone or "").startswith(prefix):
+            return number
+    return "112"
+
+
 @router.post("/inbound")
 async def inbound_sms(request: Request):
     """
@@ -72,6 +86,17 @@ async def inbound_sms(request: Request):
     parsed = parse_sms(body)
 
     if not parsed:
+        if body.upper().startswith("ROADSOS"):
+            # looked like a RoadSOS report but couldn't be parsed — tell the sender to call
+            number = _local_emergency_number(from_number)
+            print(f"[SMS Inbound] Unparseable RoadSOS message — replying with call-{number} advice")
+            return Response(
+                content=f'''<?xml version="1.0"?>
+<Response>
+  <Message>RoadSOS could not read your emergency report. Please call {number} now.</Message>
+</Response>''',
+                media_type="application/xml"
+            )
         print("[SMS Inbound] Not a RoadSOS message — ignoring")
         # return empty TwiML so Twilio doesn't retry
         return Response(

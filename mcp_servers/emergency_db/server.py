@@ -38,9 +38,10 @@ async def push_to_report(report_id: str, field: str, value: str) -> bool:
 
 
 @mcp.tool()
-async def tool_query_services(category: str, lat: float, lng: float) -> list:
-    """Run the ranked Postgres services query. Returns top 3 services."""
-    results = await query_services(category, lat, lng)
+async def tool_query_services(category: str, lat: float, lng: float, country: str | None = None) -> list:
+    """Run the ranked Postgres services query. Returns top 3 services.
+    If country is given (e.g. 'IN'), only services in that country are returned."""
+    results = await query_services(category, lat, lng, country=country)
     return [
         {k: str(v) if not isinstance(v, (int, float, bool, str, type(None))) else v
          for k, v in row.items()}
